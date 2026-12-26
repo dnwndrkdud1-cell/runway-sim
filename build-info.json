@@ -1,17 +1,21 @@
 {
   "name": "RUNWAY(가칭)",
-  "version": "2.0.1",
-  "sha256": "1886f7143711e8a830cfbbac70b0596d508050684eb34f297a00bc48fd9ebacd",
+  "version": "2.2.0",
+  "sha256": "9d4c923186dfb5b1b964a54fcaa6f8f30bee109a4d5deea7da26c7702e312dd7",
   "sizeKB": {
-    "html": 1152,
-    "htmlGzip": 457,
-    "jsGzip": 251,
+    "html": 1201,
+    "htmlGzip": 477,
+    "jsGzip": 270,
     "textGzip": 86,
     "cssGzipWithoutFonts": 22,
     "fonts": 94
   },
   "textHosts": [
     "www.w3.org",
+    "kind.krx.co.kr",
+    "www.konantech.com",
+    "www.saltlux.com",
+    "www.sec.gov",
     "m.korea.kr",
     "www.mods.go.kr",
     "hai.stanford.edu",
