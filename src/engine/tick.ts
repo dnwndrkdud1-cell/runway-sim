@@ -4,6 +4,7 @@ import { EffectCtx, EventInstance, STAR_DEAL, applyEffects, betOdds, effectTags,
 import { applyHr, hrOf, removePerson, scoutAnswers, settleOf, type HrSeason } from './hr'
 import { applyMoves, keepPromise, movesOf, type MoveSeason } from './move'
 import { type Candidate, dealDeck, offerAccepted, postingIds, resolveCandidate } from './candidates'
+import { openBoard, runBoard, closeBoardMonth, copyBoard } from './governance'
 import { drivers, log } from './log'
 import { marketAt, marketSeedOf, modMul } from './market'
 import { reviewYear, settle, severanceOf, windDownEstimate } from './outcome'
@@ -21,7 +22,7 @@ import {
   type HrPick, type OfferKind, type Person, type PivotId, type Role, type SetupPlan, type Skill, type SkillVec, type UltId,
 } from './types'
 import { dilute, mrrOf, termOffer, valuation } from './valuation'
-import { ENGINE_VERSION, RNG_VERSION, SCHEMA_VERSION, isOld, isStormy, lastOf } from './version'
+import { ENGINE_VERSION, RNG_VERSION, SCHEMA_VERSION, hasGovernance, isOld, isStormy, lastOf } from './version'
 
 /* ───────────── 시작 ───────────── */
 
@@ -82,6 +83,7 @@ export function createGame(config: GameConfig, setup: SetupPlan, scenario: { fou
     if (!offerAccepted(config, h.id, h.offer)) { issues.push({ what: c.alias, why: '낮춘 조건을 수락하지 않음' }); continue }
     hireInto(s, c, h.offer, 0)
   }
+  if (hasGovernance(config)) openBoard(s, setup.appointment)
   // 뽑지 않은 지원자는 몇 달 동안 연락이 닿는다
   if (!config.fixture) {
     const deck = dealDeck(config, setup.context).ids
@@ -142,7 +144,7 @@ function setAllocs(s: GameState, alloc: Record<string, unknown> | undefined, iss
 const clonePerson = (p: Person): Person => ({ ...p, skills: { ...p.skills }, alloc: { ...p.alloc } })
 export function cloneState(s: GameState): GameState {
   return {
-    ...s, founder: clonePerson(s.founder), staff: s.staff.map(clonePerson), alumni: s.alumni.slice(), pool: s.pool.slice(),
+    ...s, ...(s.governance ? { governance: copyBoard(s.governance) } : {}), founder: clonePerson(s.founder), staff: s.staff.map(clonePerson), alumni: s.alumni.slice(), pool: s.pool.slice(),
     schedule: s.schedule.map(x => ({ ...x })), payables: s.payables.map(x => ({ ...x })), loans: s.loans.map(x => ({ ...x })),
     contracts: s.contracts.map(x => ({ ...x })), closed: s.closed.slice(), maintenance: s.maintenance.slice(), saas: { ...s.saas }, product: { ...s.product },
     market: { ...s.market }, mods: s.mods.slice(), flags: { ...s.flags }, policies: { ...s.policies }, funding: { ...s.funding }, cap: s.cap.map(h => ({ ...h })),
@@ -384,6 +386,8 @@ export function tick(prev: GameState, plan: MonthPlan, preview: boolean | 'late'
   if (brief.raiseDue) applyRaise(s, plan.raise ?? 3, t)
   if (brief.move) applyMoves(s, plan, t, brief.move, fall)
 
+  if (s.governance && hasGovernance(s.config)) runBoard(s, prev, plan, book, holds)
+
   // 계약 제안 결정
   let m = teamMetrics(s, t, preBonus.rampAdd, holds)
   let room = pol.autoSign === 'capacity' ? signRoom(prev) : Infinity
@@ -460,6 +464,7 @@ export function tick(prev: GameState, plan: MonthPlan, preview: boolean | 'late'
   // ⑨ 회복·학습·이탈
   if (!fx) updatePeople(s, t, m, b, book)
   if (brief.hr) scoutAnswers(s, t, brief.hr, hrDone, book, brief.raiseDue ? plan.raise ?? 3 : 3)
+  if (s.governance && hasGovernance(s.config)) closeBoardMonth(s)
   // 다음 달이 인사 시즌이면 공고를 내지 않아도 이력서가 온다
   const known = [s.founder, ...s.staff].map(p => p.id).concat(s.alumni.map(a => a.id), s.pool.map(p => p.id))
   if (!fx && HR_MONTHS.includes(t + 1)) for (const id of postingIds(s.config, s.context, `hr${t + 1}`, known)) s.pool.push({ id, until: t + 2, source: 'season' })
