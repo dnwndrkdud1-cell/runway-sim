@@ -47,12 +47,14 @@ Node.js 22에서 만들었다.
 ```sh
 npm ci            # 잠금 파일 그대로 설치
 npm run dev       # 개발 화면
-npm run build     # dist/index.html 만들기
+npm run build     # 오프라인 파일 dist/index.html과 Pages 폴더 dist/pages 생성
 npm run typecheck
 npm test          # 단위 시험
 npm run test:e2e  # 브라우저 시험. 크롬이 있으면 그것을 쓰고, 없으면 npx playwright install chromium
 npm run verify    # 위의 것을 차례로 모두
 ```
+
+빌드의 기본 공개 주소는 `https://dnwndrkdud1-cell.github.io/runway-sim/`이다. 빌드만으로 게시되지는 않는다. 다른 주소로 미리 보려면 빌드 뒤 `npm run site -- https://계정.github.io/runway-sim/`을 실행해 `_site/`를 만든다.
 
 | 더 있는 명령 | 하는 일 | 결과 |
 |---|---|---|

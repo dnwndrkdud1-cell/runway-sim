@@ -1,0 +1,497 @@
+{
+ "375": {
+  "tests": [
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 12개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 21066
+   },
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 60개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 66978
+   },
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 12개월 · 기만 피해 일반 유형 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 19746
+   },
+   {
+    "file": "insolvency-comparison.spec.ts",
+    "title": "신규 일반 판에서 지급불능을 겪으면 결말과 부검에 기업명·별칭·공시가 없다",
+    "status": "passed",
+    "ms": 8875
+   }
+  ],
+  "runs": {
+   "12": {
+    "viewport": {
+     "width": 375,
+     "height": 812
+    },
+    "code": "R5-NOVC-2045-S3Y",
+    "scenario": "season1-v2.2",
+    "months": 12,
+    "title": "소금룩스",
+    "score": 818,
+    "ending": "oneYear",
+    "path": {
+     "months": 12,
+     "sector": "b2b",
+     "projects": 14,
+     "collected": 13,
+     "pilots": 13,
+     "repeats": 0,
+     "projectAmount": 23100,
+     "largest": 3300,
+     "clients": 13,
+     "launch": null,
+     "version": null,
+     "interviews": 33,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 5,
+     "cashMonths": 2,
+     "operatingCash": -21224,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 5,
+     "peakTeam": 5
+    },
+    "losses": 0,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "1sdjscryi9f10zajyhnxlm",
+    "errors": [],
+    "outside": []
+   },
+   "60": {
+    "viewport": {
+     "width": 375,
+     "height": 812
+    },
+    "code": "R5-NOVC-2045-S3",
+    "scenario": "season1-v2.2",
+    "months": 60,
+    "title": "코난은 살아있다 테크놀로지",
+    "score": 673,
+    "ending": "bootstrap",
+    "path": {
+     "months": 60,
+     "sector": "gov",
+     "projects": 38,
+     "collected": 38,
+     "pilots": 36,
+     "repeats": 2,
+     "projectAmount": 87062,
+     "largest": 7021,
+     "clients": 32,
+     "launch": 18,
+     "version": 1,
+     "interviews": 70,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 54,
+     "cashMonths": 3,
+     "operatingCash": -7729,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 1,
+     "peakTeam": 5
+    },
+    "losses": 0,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "19oj3k0e2vc1p9tpb235wk",
+    "errors": [],
+    "outside": []
+   },
+   "loss": {
+    "viewport": {
+     "width": 375,
+     "height": 812
+    },
+    "code": "R5-NOVC-2045-S3Y",
+    "scenario": "season1-v2.2",
+    "months": 12,
+    "title": "구축·유지관리형",
+    "score": 841,
+    "ending": "oneYear",
+    "path": {
+     "months": 12,
+     "sector": "b2b",
+     "projects": 15,
+     "collected": 14,
+     "pilots": 14,
+     "repeats": 0,
+     "projectAmount": 23800,
+     "largest": 3550,
+     "clients": 13,
+     "launch": null,
+     "version": null,
+     "interviews": 30,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 5,
+     "cashMonths": 4,
+     "operatingCash": -19607,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 5,
+     "peakTeam": 5
+    },
+    "losses": 260,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "1ur43dwee621cfi91aehtd",
+    "errors": [],
+    "outside": []
+   }
+  }
+ },
+ "1366": {
+  "tests": [
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 12개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 22095
+   },
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 60개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 66892
+   },
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 12개월 · 기만 피해 일반 유형 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 19714
+   },
+   {
+    "file": "insolvency-comparison.spec.ts",
+    "title": "신규 일반 판에서 지급불능을 겪으면 결말과 부검에 기업명·별칭·공시가 없다",
+    "status": "passed",
+    "ms": 9136
+   }
+  ],
+  "runs": {
+   "12": {
+    "viewport": {
+     "width": 1366,
+     "height": 768
+    },
+    "code": "R5-NOVC-2045-S3Y",
+    "scenario": "season1-v2.2",
+    "months": 12,
+    "title": "소금룩스",
+    "score": 818,
+    "ending": "oneYear",
+    "path": {
+     "months": 12,
+     "sector": "b2b",
+     "projects": 14,
+     "collected": 13,
+     "pilots": 13,
+     "repeats": 0,
+     "projectAmount": 23100,
+     "largest": 3300,
+     "clients": 13,
+     "launch": null,
+     "version": null,
+     "interviews": 33,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 5,
+     "cashMonths": 2,
+     "operatingCash": -21224,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 5,
+     "peakTeam": 5
+    },
+    "losses": 0,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "1sdjscryi9f10zajyhnxlm",
+    "errors": [],
+    "outside": []
+   },
+   "60": {
+    "viewport": {
+     "width": 1366,
+     "height": 768
+    },
+    "code": "R5-NOVC-2045-S3",
+    "scenario": "season1-v2.2",
+    "months": 60,
+    "title": "코난은 살아있다 테크놀로지",
+    "score": 673,
+    "ending": "bootstrap",
+    "path": {
+     "months": 60,
+     "sector": "gov",
+     "projects": 38,
+     "collected": 38,
+     "pilots": 36,
+     "repeats": 2,
+     "projectAmount": 87062,
+     "largest": 7021,
+     "clients": 32,
+     "launch": 18,
+     "version": 1,
+     "interviews": 70,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 54,
+     "cashMonths": 3,
+     "operatingCash": -7729,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 1,
+     "peakTeam": 5
+    },
+    "losses": 0,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "19oj3k0e2vc1p9tpb235wk",
+    "errors": [],
+    "outside": []
+   },
+   "loss": {
+    "viewport": {
+     "width": 1366,
+     "height": 768
+    },
+    "code": "R5-NOVC-2045-S3Y",
+    "scenario": "season1-v2.2",
+    "months": 12,
+    "title": "구축·유지관리형",
+    "score": 841,
+    "ending": "oneYear",
+    "path": {
+     "months": 12,
+     "sector": "b2b",
+     "projects": 15,
+     "collected": 14,
+     "pilots": 14,
+     "repeats": 0,
+     "projectAmount": 23800,
+     "largest": 3550,
+     "clients": 13,
+     "launch": null,
+     "version": null,
+     "interviews": 30,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 5,
+     "cashMonths": 4,
+     "operatingCash": -19607,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 5,
+     "peakTeam": 5
+    },
+    "losses": 260,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "1ur43dwee621cfi91aehtd",
+    "errors": [],
+    "outside": []
+   }
+  }
+ },
+ "1440": {
+  "tests": [
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 12개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 21442
+   },
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 60개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 65875
+   },
+   {
+    "file": "comparison-integration.spec.ts",
+    "title": "신규 12개월 · 기만 피해 일반 유형 · 창업, 개인 순위, 저장 복원, 부검",
+    "status": "passed",
+    "ms": 20252
+   },
+   {
+    "file": "insolvency-comparison.spec.ts",
+    "title": "신규 일반 판에서 지급불능을 겪으면 결말과 부검에 기업명·별칭·공시가 없다",
+    "status": "passed",
+    "ms": 9474
+   }
+  ],
+  "runs": {
+   "12": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "code": "R5-NOVC-2045-S3Y",
+    "scenario": "season1-v2.2",
+    "months": 12,
+    "title": "소금룩스",
+    "score": 818,
+    "ending": "oneYear",
+    "path": {
+     "months": 12,
+     "sector": "b2b",
+     "projects": 14,
+     "collected": 13,
+     "pilots": 13,
+     "repeats": 0,
+     "projectAmount": 23100,
+     "largest": 3300,
+     "clients": 13,
+     "launch": null,
+     "version": null,
+     "interviews": 33,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 5,
+     "cashMonths": 2,
+     "operatingCash": -21224,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 5,
+     "peakTeam": 5
+    },
+    "losses": 0,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "1sdjscryi9f10zajyhnxlm",
+    "errors": [],
+    "outside": []
+   },
+   "60": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "code": "R5-NOVC-2045-S3",
+    "scenario": "season1-v2.2",
+    "months": 60,
+    "title": "코난은 살아있다 테크놀로지",
+    "score": 673,
+    "ending": "bootstrap",
+    "path": {
+     "months": 60,
+     "sector": "gov",
+     "projects": 38,
+     "collected": 38,
+     "pilots": 36,
+     "repeats": 2,
+     "projectAmount": 87062,
+     "largest": 7021,
+     "clients": 32,
+     "launch": 18,
+     "version": 1,
+     "interviews": 70,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 54,
+     "cashMonths": 3,
+     "operatingCash": -7729,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 1,
+     "peakTeam": 5
+    },
+    "losses": 0,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "19oj3k0e2vc1p9tpb235wk",
+    "errors": [],
+    "outside": []
+   },
+   "loss": {
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "code": "R5-NOVC-2045-S3Y",
+    "scenario": "season1-v2.2",
+    "months": 12,
+    "title": "구축·유지관리형",
+    "score": 841,
+    "ending": "oneYear",
+    "path": {
+     "months": 12,
+     "sector": "b2b",
+     "projects": 15,
+     "collected": 14,
+     "pilots": 14,
+     "repeats": 0,
+     "projectAmount": 23800,
+     "largest": 3550,
+     "clients": 13,
+     "launch": null,
+     "version": null,
+     "interviews": 30,
+     "trials": 0,
+     "conversions": 0,
+     "paidMonths": 0,
+     "subscriptionMonths": 0,
+     "maintenanceMonths": 5,
+     "cashMonths": 4,
+     "operatingCash": -19607,
+     "investment": 0,
+     "loan": 5000,
+     "grant": 0,
+     "firstTeam": 5,
+     "lastTeam": 5,
+     "peakTeam": 5
+    },
+    "losses": 260,
+    "scams": 0,
+    "rankingRows": 1,
+    "digest": "1ur43dwee621cfi91aehtd",
+    "errors": [],
+    "outside": []
+   }
+  }
+ }
+}
