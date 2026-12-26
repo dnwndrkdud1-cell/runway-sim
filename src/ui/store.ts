@@ -155,7 +155,9 @@ export function advance(g: Game, plan: MonthPlan, months: number): { game: Game;
 
 export function persist(v: Vault, g: Game): boolean {
   v.setCurrent(g.state.phase === 'ended' ? null : g.id)
-  return v.put(makeSave(g.run, g.state, g.id, new Date().toISOString(), g.parent, g.pace), { score: g.state.outcome?.score })
+  const saved = v.put(makeSave(g.run, g.state, g.id, new Date().toISOString(), g.parent, g.pace), { score: g.state.outcome?.score })
+  if (!g.parent && g.state.phase === 'ended') v.ranking.record(g.id, g.state)
+  return saved
 }
 export const newId = () => 'g' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)
 

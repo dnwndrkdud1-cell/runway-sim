@@ -6,18 +6,19 @@ import { DailySheet } from '../components/Daily'
 import { dayKey, readDaily, streakOf } from '../daily'
 import { Pix, TitleScene, Typed } from '../pixel/Scenes'
 import { newDraft, useApp } from '../store'
+import { RankingSheet } from './Ranking'
 import { changedText, rulesNote, wonShort } from '../text'
 
 /** 시작 화면에 서 있는 사람들. 날마다 다른 지원자 셋이 나온다. */
 const today = dealDeck({ seed: `DAY-${Math.floor(Date.now() / 86400000) % 9000 + 1000}`, difficulty: 'normal', capital: 10000 }, 1).ids
 const CREW = [today[1], today[4], today[7]]
-const MORE = [{ to: 'rules', name: '1분 규칙', art: 'book' }, { to: 'records', name: '지난 기록', art: 'cal' }, { to: 'codex', name: '도감', art: 'trophy' }, { to: 'sources', name: '출처', full: '계산법과 출처', art: 'calc' }] as const
+const MORE = [{ to: 'rules', name: '1분 규칙', art: 'book' }, { to: 'records', name: '지난 기록', art: 'cal' }, { to: 'codex', name: '도감', art: 'scroll' }, { to: 'sources', name: '출처', full: '계산법과 출처', art: 'calc' }] as const
 
 /** 주소에 담겨 온 창은 처음 한 번만 연다. 판을 마치고 돌아왔을 때 다시 뜨지 않는다. */
 let greeted = false
 export function Start({ code, daily }: { code?: string; daily?: boolean }) {
   const { app, set, go, vault } = useApp()
-  const [ask, setAsk] = useState<'code' | 'challenge' | 'daily' | null>(() => { const x = greeted ? null : code ? 'code' : daily ? 'daily' : null; greeted = true; return x })
+  const [ask, setAsk] = useState<'code' | 'challenge' | 'daily' | 'ranking' | null>(() => { const x = greeted ? null : code ? 'code' : daily ? 'daily' : null; greeted = true; return x })
   const [text, setText] = useState(code ?? '')
   const [err, setErr] = useState('')
   const cur = vault.current()
@@ -77,12 +78,14 @@ export function Start({ code, daily }: { code?: string; daily?: boolean }) {
           <Btn wide onClick={() => { setErr(''); setAsk('challenge') }}>도전 과제</Btn>
         </div>
         <nav className="icons" aria-label="더 보기">
+          <button type="button" className="rank-open" onClick={() => setAsk('ranking')}><Pix a="trophy" />랭킹</button>
           {MORE.map(m => <button key={m.to} type="button" aria-label={'full' in m ? m.full : undefined} onClick={() => go(m.to)}><Pix a={m.art} />{m.name}</button>)}
           <button type="button" aria-pressed={app.prefs.sound} onClick={() => set(a => ({ ...a, prefs: { ...a.prefs, sound: !a.prefs.sound } }))}><Icon n={app.prefs.sound ? 'sound' : 'mute'} />소리 {app.prefs.sound ? '켜짐' : '꺼짐'}</button>
         </nav>
         <claude-share />
         <p className="tiny">인물·회사·금액은 모두 만든 이야기입니다<br />기획 세종AI연구센터</p>
       </div>
+      {ask === 'ranking' && <RankingSheet onClose={() => setAsk(null)} />}
       {ask === 'daily' && <DailySheet today={now} onStart={beginDaily} onClose={() => setAsk(null)} />}
       {ask === 'challenge' && (
         <Sheet title="도전 과제" onClose={() => setAsk(null)}>

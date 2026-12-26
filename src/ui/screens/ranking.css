@@ -1,0 +1,11 @@
+.menu .icons{grid-template-columns:repeat(6,1fr)}
+.menu .icons .rank-open{font:15px/1.2 var(--dot);color:var(--lamp)}
+.sheetup:has(.ranking){z-index:71}
+.ranking .seg{grid-template-columns:1fr 1fr 1.3fr}
+.ranking .seg + .seg{grid-template-columns:1fr 1fr 1fr 1.55fr 1fr}
+.scores li{display:grid;align-items:center;grid-template-columns:46px 1fr auto;gap:8px;padding:8px 4px;border-bottom:2px dotted var(--line)}
+.scores li:first-child{background:var(--amber2)}
+.scores .place{display:grid;justify-items:center;color:var(--amber);font:var(--f3)}
+.scores .sub{display:block;font:12px/1.6 var(--mini)}
+.scores .price{font-size:var(--f2);color:var(--navy)}
+@media(max-width:360px){.scores li{grid-template-columns:36px 1fr auto;gap:5px}.ranking .seg button{font:12px/1.4 var(--mini)}}

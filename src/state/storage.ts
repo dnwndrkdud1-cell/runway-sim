@@ -1,3 +1,4 @@
+import { Ranking } from './ranking'
 import { decodeSave, encodeSave, type Decoded, type SaveFile } from './save'
 
 /** 브라우저 저장소가 막혀 있어도 게임은 돌아가야 한다. 그때는 이 창이 열려 있는 동안만 기억한다. */
@@ -26,7 +27,8 @@ export const MAX_SLOTS = 24
 export type Note = 'codex' | 'prefs' | 'draft' | 'played' | 'daily'
 
 export class Vault {
-  constructor(public kv: Kv) {}
+  readonly ranking: Ranking
+  constructor(public kv: Kv) { this.ranking = new Ranking(kv) }
   private json<T>(k: string, or: T): T { try { const v = this.kv.getItem(k); return v ? (JSON.parse(v) as T) : or } catch { return or } }
   list(): SlotInfo[] { const l = this.json<SlotInfo[]>(INDEX, []); return Array.isArray(l) ? l : [] }
   /** 저장을 다 풀지 않고 어떤 규칙의 판인지만 읽는다 */
@@ -71,6 +73,7 @@ export class Vault {
     if (this.current() === id) this.setCurrent(null)
   }
   wipe() {
+    this.ranking.clear()
     for (const x of this.list()) this.drop(x.id)
     for (const k of [INDEX, CUR, 'runway.codex', 'runway.prefs', 'runway.draft', 'runway.played', 'runway.daily']) this.kv.removeItem(k)
   }
