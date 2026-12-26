@@ -1,0 +1,46 @@
+{
+  "name": "runway-sim",
+  "version": "2.0.1",
+  "private": true,
+  "type": "module",
+  "description": "RUNWAY(가칭): 창업자 생존일지 — 가상 창업 시뮬레이션",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && node scripts/postbuild.mjs && node scripts/site.mjs https://runway-owner.github.io/runway-sim/ dist/pages",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "candidates": "tsx scripts/generate-candidates.ts",
+    "decks": "tsx scripts/deck-diversity.ts",
+    "balance": "tsx scripts/balance.ts",
+    "fixtures": "tsx scripts/fixtures.ts",
+    "fonts": "node scripts/fonts.mjs",
+    "verify": "npm run typecheck && npm run test && npm run build && npm run test:e2e",
+    "balance:suite": "tsx scripts/balance.ts suite",
+    "diversity": "tsx scripts/diversity.ts 200 docs/qa/diversity.json",
+    "events": "tsx scripts/events.ts",
+    "endings": "tsx scripts/representatives.ts",
+    "teams": "tsx scripts/all-teams.ts",
+    "sides": "tsx scripts/side-check.ts",
+    "report": "tsx scripts/report.ts",
+    "licences": "node scripts/licences.mjs",
+    "site": "node scripts/site.mjs",
+    "site:art": "tsx scripts/site-art.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "galmuri": "^2.40.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  }
+}

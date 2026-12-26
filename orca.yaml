@@ -1,0 +1,5 @@
+# 오르카에서 작업 공간을 새로 만들 때 한 번 실행된다. 윈도우 기본 셸(cmd) 문법이다.
+scripts:
+  setup: |
+    if not exist node_modules npm ci --no-audit --no-fund
+setupAgentStartupPolicy: wait-for-setup

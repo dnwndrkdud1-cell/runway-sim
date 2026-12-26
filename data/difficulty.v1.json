@@ -1,0 +1,10 @@
+{
+  "version": "difficulty-2.0",
+  "note": "난이도는 외부 시장 변동 폭·매출 성사·현금 제약만 조정합니다. 후보 정보를 속이거나 반드시 망하는 덱을 만들지 않습니다. bold는 폭풍이 있는 판(season1-v2.0부터)에서만 덮어쓰는 값입니다.",
+  "levels": [
+    { "id": "story", "name": "입문", "desc": "시장이 조금 너그럽고, 사건이 적습니다. 규칙을 익히는 판.", "demand": 1.12, "win": 0.05, "eventRate": 0.2, "internalRate": 0.8, "volatility": 0.75, "costMult": 0.95, "delayMult": 0.8, "loanProb": 0.12, "wave": 0.6, "storm": 0.8, "rival": 0.8 },
+    { "id": "normal", "name": "표준", "desc": "기준이 되는 판. 급여일이 생각보다 빨리 옵니다.", "demand": 1.0, "win": 0, "eventRate": 0.28, "internalRate": 1.0, "volatility": 1.0, "costMult": 1.0, "delayMult": 1.0, "loanProb": 0, "wave": 1, "storm": 1.5, "rival": 1, "bold": { "demand": 0.95, "win": -0.01, "delayMult": 1.25 } },
+    { "id": "hard", "name": "하드코어", "desc": "시장이 더 출렁이고 계약은 더 어렵습니다. 정보를 숨기지는 않습니다.", "demand": 0.9, "win": -0.04, "eventRate": 0.36, "internalRate": 1.15, "volatility": 1.35, "costMult": 1.05, "delayMult": 1.25, "loanProb": -0.1, "wave": 1.2, "storm": 1.7, "rival": 1, "bold": { "delayMult": 1.4 } },
+    { "id": "nightmare", "name": "악몽", "desc": "악재가 둘씩 몰리고, 돈은 더 늦게 들어오고, 맞수는 잠을 안 잡니다. 동아줄은 한 번뿐입니다.", "demand": 0.86, "win": -0.06, "eventRate": 0.38, "internalRate": 1.25, "volatility": 1.5, "costMult": 1.1, "delayMult": 1.45, "loanProb": -0.15, "wave": 1.3, "storm": 1.9, "rival": 1.1 }
+  ]
+}

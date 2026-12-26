@@ -1,0 +1,15 @@
+{
+  "name": "RUNWAY 창업자 생존일지",
+  "short_name": "RUNWAY",
+  "description": "이력서 10장, 현금 1억. 당신의 회사는 몇 개월 버틸까?",
+  "lang": "ko",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0E1230",
+  "theme_color": "#0E1230",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

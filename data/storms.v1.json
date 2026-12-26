@@ -1,0 +1,108 @@
+{
+  "version": "storms-1.0",
+  "note": "2.0부터 쓰는 자료: 폭풍의 변수, 맞대결, 동아줄, 비법, 맞수. 모두 가상입니다.",
+  "k": {
+    "steps": [1, 1.15, 1.3],
+    "year": { "blow": [1, 1.4, 1.8, 2.2, 2.6], "chance": [1, 1.05, 1.1, 1.15, 1.2], "twist": [1, 1.4, 1.8, 2.2, 2.6] },
+    "cash": 4, "hit": 50, "pay": 0.3,
+    "cap": { "force": 3, "spend": 1.2, "wealth": 0.14, "most": 2.6 },
+    "vc": 0.5,
+    "unit": 1.8,
+    "churn": 0.03,
+    "purse": { "consumer": 1.5, "b2b": 1, "gov": 0.1, "mfg": 0.75, "research": 1 }, "flow": { "consumer": 0.8, "b2b": 1, "gov": 2.2, "mfg": 1.05, "research": 1 },
+    "stance": { "guard": { "blow": 0.65, "chance": 0.7 }, "hold": { "blow": 1, "chance": 1 }, "bet": { "blow": 1.3, "chance": 1.6 } },
+    "seat": 350,
+    "eventRate": 0.62,
+    "internalRate": 0.8,
+    "blows": { "story": [1, 1, 1], "normal": [1, 1, 1], "hard": [1, 2, 1], "nightmare": [2, 2, 2] },
+    "months": { "story": 2, "normal": 3, "hard": 3, "nightmare": 3 },
+    "life": { "max": { "story": 3, "normal": 2, "hard": 1, "nightmare": 1 }, "gap": 10, "light": 1500, "rest": 0.25 },
+    "stand": { "max": { "story": 1, "normal": 1, "hard": 1, "nightmare": 0 }, "line": { "story": 58, "normal": 72, "hard": 80, "nightmare": 84 }, "light": 1700, "heavy": 0.06, "top": 97, "over": 0.008, "short": 0.45, "auto": 45 },
+    "duel": { "foe": { "story": [44, 72], "normal": [60, 92], "hard": [68, 100], "nightmare": [74, 108] }, "year": 1.5, "auto": 55, "bonus": 25, "gap": 0.05 },
+    "haggle": { "up": [0.04, 0.09, 0.15, 0.22, 0.3], "leave": [0.04, 0.1, 0.19, 0.31, 0.46], "rep": 0.45 },
+    "heat": { "betWon": 12, "accepted": 2.5, "acceptedMax": 5, "duelWon": 20, "duelLost": 8, "raceWon": 12, "release": 20, "synergy": 4, "crisisOver": 25, "storm": 6, "month": 1 },
+    "ult": { "effort": 0.5, "fatigue": 12 },
+    "rarity": [0.7, 0.24],
+    "race": { "stat": 4, "morale": 4 }
+  },
+  "vars": [
+    { "id": "V1", "name": "입금 대란", "headline": "\"이번 달 결제가 밀렸습니다\" 전화가 하루에 세 통씩 온다", "body": "다들 돈을 늦게 줍니다. 급한 고객은 대신 값을 더 쳐줍니다.", "effects": [{ "k": "mod", "m": "payDelay", "mul": 1.9 }, { "k": "mod", "m": "price", "mul": 1.14 }], "saas": [{ "k": "mod", "m": "churn", "add": 0.018 }, { "k": "mod", "m": "trial", "mul": 1.5 }] },
+    { "id": "V2", "name": "가격 전쟁", "headline": "업계 1위가 값을 반으로 내렸다. 모두 따라 내린다", "body": "단가는 떨어지고 문의는 쏟아집니다.", "effects": [{ "k": "mod", "m": "price", "mul": 0.86 }, { "k": "mod", "m": "lead", "mul": 1.55 }], "saas": [{ "k": "mod", "m": "churn", "add": 0.02 }, { "k": "mod", "m": "trial", "mul": 1.6 }] },
+    { "id": "V3", "name": "인재 쟁탈전", "headline": "우리 팀 전화가 자꾸 울린다. 옆 건물도 그렇다", "body": "모두가 사람을 구합니다. 우리 팀은 흔들리고, 우리에게 오려는 사람도 늘었습니다.", "effects": [{ "k": "stat", "s": "morale", "v": -9 }, { "k": "do", "id": "introThree" }] },
+    { "id": "V4", "name": "검사 철", "headline": "고객사마다 감사팀이 내려왔다. 기준이 한 뼘 높아졌다", "body": "검수는 깐깐해지고, 준비된 회사에는 계약이 몰립니다.", "effects": [{ "k": "mod", "m": "acceptQa", "add": 8 }, { "k": "mod", "m": "acceptSecure", "add": 8 }, { "k": "mod", "m": "win", "add": 0.12 }], "saas": [{ "k": "mod", "m": "churn", "add": 0.014 }, { "k": "mod", "m": "demand", "mul": 1.25 }] },
+    { "id": "V5", "name": "서버값 폭등", "headline": "서버 요금 고지서에 0이 하나 더 붙었다", "body": "쓰는 만큼 아픕니다. 그런데 모두가 쓰기 시작했습니다.", "effects": [{ "k": "mod", "m": "cloudCost", "mul": 1.9 }, { "k": "mod", "m": "modelCost", "mul": 1.7 }, { "k": "mod", "m": "demand", "mul": 1.22 }] },
+    { "id": "V6", "name": "모두가 우리를 본다", "headline": "우리 이름이 검색어에 올랐다. 이유는 아직 모른다", "body": "이 폭풍 동안 평판은 두 배로 오르고 두 배로 떨어집니다.", "effects": [{ "k": "do", "id": "spot" }, { "k": "mod", "m": "demand", "mul": 1.12 }] },
+    { "id": "V7", "name": "변덕스러운 고객", "headline": "어제 좋다던 고객이 오늘은 아니라고 한다", "body": "결정은 빨라지고 마음은 쉽게 바뀝니다.", "effects": [{ "k": "mod", "m": "win", "add": -0.07 }, { "k": "mod", "m": "lead", "mul": 1.6 }], "saas": [{ "k": "mod", "m": "churn", "add": 0.024 }, { "k": "mod", "m": "trial", "mul": 1.8 }] },
+    { "id": "V8", "name": "금리 급등", "headline": "은행이 먼저 전화했다. 좋은 소식은 아니었다", "body": "빌린 돈은 비싸지고, 투자사는 버티는 회사를 찾아다닙니다.", "effects": [{ "k": "mod", "m": "loanRate", "add": 0.04 }, { "k": "mod", "m": "demand", "mul": 0.92 }, { "k": "mod", "m": "vc", "mul": 1.6 }] },
+    { "id": "V9", "name": "밤낮 없는 석 달", "headline": "사무실 불이 꺼지지 않는다. 아무도 끄자고 하지 않는다", "body": "일은 빨라지고 사람은 닳습니다.", "effects": [{ "k": "stat", "s": "fatigue", "v": 14 }, { "k": "mod", "m": "build", "mul": 1.28 }] },
+    { "id": "V10", "name": "옆집 세일", "headline": "비슷한 회사가 한 달 사이에 네 곳 생겼다", "body": "경쟁은 거세지고, 우리가 무엇이 다른지는 또렷해집니다.", "effects": [{ "k": "mod", "m": "competition", "add": 14 }, { "k": "stat", "s": "diff", "v": 10 }] }
+  ],
+  "duels": [
+    { "id": "D1", "name": "공개 입찰", "game": "find", "by": ["docs", "finance"], "headline": "같은 입찰에 {foe}도 들어왔다", "body": "서류 여섯 장 가운데 숫자가 틀린 한 장을 먼저 찾는 쪽이 이깁니다.", "win": [{ "k": "job", "title": "입찰로 따낸 일", "amount": 2200, "build": 0, "deliver": 1.4, "direct": 0.06, "lag": 1, "advance": 50 }, { "k": "mod", "m": "trial", "mul": 1.7, "months": 5 }, { "k": "stat", "s": "reputation", "v": 5 }], "lose": [{ "k": "mod", "m": "competition", "add": 6, "months": 4 }, { "k": "stat", "s": "reputation", "v": -4 }], "won": "개찰장에서 우리 이름이 불렸다.", "lost": "두 번째로 싼 회사였다." },
+    { "id": "D2", "name": "시연회 맞대결", "game": "beat", "by": ["sell", "reputation"], "headline": "시연 순서가 {foe} 바로 다음이다", "body": "객석의 박수가 터지는 순간을 놓치지 마세요.", "win": [{ "k": "lead", "n": 3, "boost": 0.2 }, { "k": "mod", "m": "trial", "mul": 1.8, "months": 5 }, { "k": "stat", "s": "reputation", "v": 6 }], "lose": [{ "k": "stat", "s": "morale", "v": -6 }, { "k": "mod", "m": "win", "add": -0.04, "months": 4 }, { "k": "mod", "m": "churn", "add": 0.01, "months": 3 }], "won": "박수가 우리 차례에서 더 길었다.", "lost": "객석이 시계를 봤다." },
+    { "id": "D3", "name": "같은 날 난 장애", "game": "fire", "by": ["secure", "reliability"], "headline": "{foe}와 우리 서버가 같은 시각에 멈췄다", "body": "먼저 불을 끄는 쪽으로 고객이 옮겨 갑니다.", "win": [{ "k": "lead", "n": 2, "boost": 0.15 }, { "k": "mod", "m": "churn", "add": -0.015, "months": 6 }, { "k": "stat", "s": "reputation", "v": 7 }], "lose": [{ "k": "stat", "s": "reputation", "v": -6 }, { "k": "stat", "s": "defect", "v": 6 }], "won": "우리 화면이 먼저 켜졌다.", "lost": "고객이 옆 화면으로 갔다." },
+    { "id": "D4", "name": "단골 쟁탈전", "game": "find", "by": ["care", "docs"], "headline": "{foe}가 우리 단골에게 견적을 넣었다", "body": "상대 견적에서 숨은 비용을 찾아내세요.", "win": [{ "k": "lead", "n": 2, "boost": 0.3 }, { "k": "mod", "m": "price", "mul": 1.08, "months": 6 }, { "k": "mod", "m": "churn", "add": -0.018, "months": 6 }], "lose": [{ "k": "mod", "m": "lead", "mul": 0.78, "months": 4 }, { "k": "mod", "m": "trial", "mul": 0.78, "months": 4 }], "won": "단골이 견적서를 접어 돌려보냈다.", "lost": "단골이 미안하다고 했다." },
+    { "id": "D5", "name": "생방송 토론", "game": "beat", "by": ["sell", "diff"], "headline": "진행자가 {foe} 대표를 우리 옆자리에 앉혔다", "body": "말은 짧게, 때는 정확하게.", "win": [{ "k": "stat", "s": "reputation", "v": 9 }, { "k": "mod", "m": "lead", "mul": 1.35, "months": 5 }, { "k": "mod", "m": "trial", "mul": 1.6, "months": 5 }], "lose": [{ "k": "stat", "s": "reputation", "v": -7 }], "won": "내일 아침 짧은 영상은 우리 것이다.", "lost": "내일 아침 짧은 영상은 저쪽 것이다." },
+    { "id": "D6", "name": "후기 전쟁", "game": "fire", "by": ["care", "secure"], "headline": "별 하나짜리 후기가 한 시간에 서른 개 달렸다. {foe} 쪽 글씨체다", "body": "번지기 전에 하나씩 답을 답니다.", "win": [{ "k": "stat", "s": "reputation", "v": 6 }, { "k": "stat", "s": "morale", "v": 6 }, { "k": "mod", "m": "churn", "add": -0.012, "months": 5 }, { "k": "mod", "m": "win", "add": 0.05, "months": 5 }], "lose": [{ "k": "stat", "s": "reputation", "v": -8 }, { "k": "mod", "m": "churn", "add": 0.012, "months": 3 }], "won": "답글이 후기보다 유명해졌다.", "lost": "별점이 반 칸 내려앉았다." }
+  ],
+  "life": {
+    "id": "L0", "name": "동아줄", "headline": "급여일이 코앞인데, 줄 세 가닥이 내려왔다", "body": "잡으면 이번 달은 넘깁니다. 줄마다 매듭이 있습니다.",
+    "choices": [
+      { "id": "prepay", "label": "단골의 선금을 받는다", "trade": "당장 돈이 되고, 여섯 달 동안 값을 깎아 줍니다.", "cash": 1.15, "title": "단골이 미리 준 돈", "effects": [{ "k": "mod", "m": "price", "mul": 0.86, "months": 6 }], "saas": [{ "k": "mod", "m": "churn", "add": 0.015, "months": 6 }] },
+      { "id": "rival", "label": "맞수가 내민 손을 잡는다", "trade": "가장 큰 돈이지만, 소문이 납니다.", "cash": 1.7, "title": "맞수가 건넨 돈", "effects": [{ "k": "stat", "s": "reputation", "v": -9 }, { "k": "mod", "m": "competition", "add": 9, "months": 12 }, { "k": "do", "id": "rivalUp" }] },
+      { "id": "sell", "label": "만들어 둔 부품을 판다", "trade": "빚은 없지만, 다시 만들어야 합니다.", "cash": 0.9, "title": "부품을 판 돈", "effects": [{ "k": "stat", "s": "modules", "v": -16 }, { "k": "stat", "s": "diff", "v": -6 }, { "k": "stat", "s": "reliability", "v": -5 }] },
+      { "id": "no", "label": "줄을 놓고 버틴다", "trade": "매듭 없이 갑니다. 받을 돈이 제때 와야 합니다.", "cash": 0, "title": "", "effects": [{ "k": "stat", "s": "morale", "v": 5 }, { "k": "stat", "s": "clarity", "v": 4 }] }
+    ]
+  },
+  "stand": [
+    { "id": "beat", "name": "밤샘 발표", "desc": "투자자 앞에서 마지막 십 분. 박수를 맞춥니다.", "by": ["sell", "reputation"] },
+    { "id": "find", "name": "마지막 수금", "desc": "못 받은 돈의 근거를 서류 더미에서 찾습니다.", "by": ["finance", "docs"] },
+    { "id": "fire", "name": "불난 서버", "desc": "오늘 밤 살려 내면 고객이 돈을 냅니다.", "by": ["secure", "reliability"] }
+  ],
+  "suits": [
+    { "id": "coin", "name": "돈", "set": "마르지 않는 주머니", "text": "사무실·도구비 −12%, 동아줄 한 번 더", "hook": { "fixed": -0.12, "life": 1 } },
+    { "id": "heart", "name": "사람", "set": "한솥밥", "text": "의욕 +6, 팀의 노력 +4%", "hook": { "morale": 6, "effort": 0.04 } },
+    { "id": "gear", "name": "기술", "set": "잘 맞물린 톱니", "text": "개발 속도 +8%, 승부 점수 +8", "hook": { "build": 0.08, "play": 8 } },
+    { "id": "star", "name": "이름", "set": "온 동네가 아는 이름", "text": "걸어 보는 답 +5%p, 기세가 30% 빨리 참", "hook": { "bet": 0.05, "heat": 0.3 } }
+  ],
+  "relics": [
+    { "id": "K01", "suit": "coin", "rare": 0, "name": "동전 지갑", "text": "사무실·도구비 −12%", "hook": { "fixed": -0.12 } },
+    { "id": "K02", "suit": "coin", "rare": 0, "name": "빨간 독촉장", "text": "잔금이 늦어질 확률 −20%", "effects": [{ "k": "mod", "m": "payDelay", "mul": 0.8 }], "saas": { "text": "이탈 −0.5%p", "effects": [{ "k": "mod", "m": "churn", "add": -0.005 }] } },
+    { "id": "K03", "suit": "coin", "rare": 0, "name": "선금 습관", "text": "새 계약의 선금 +8%p", "hook": { "advance": 8 }, "saas": { "text": "체험 유입 +9%", "effects": [{ "k": "mod", "m": "trial", "mul": 1.09 }] } },
+    { "id": "K04", "suit": "coin", "rare": 1, "name": "두 번 접은 영수증", "text": "폭풍의 악재 −20%", "hook": { "blow": -0.2 } },
+    { "id": "K05", "suit": "coin", "rare": 1, "name": "판돈 주머니", "text": "폭풍의 기회에서 얻는 것 +30%", "hook": { "chance": 0.3 } },
+    { "id": "K06", "suit": "coin", "rare": 2, "name": "묻어 둔 항아리", "text": "마지막 승부를 한 번 더 할 수 있다", "hook": { "stand": 1 } },
+    { "id": "K07", "suit": "heart", "rare": 0, "name": "공용 간식 통", "text": "모두의 의욕 +4", "hook": { "morale": 4 } },
+    { "id": "K08", "suit": "heart", "rare": 0, "name": "낮잠 담요", "text": "달마다 피로 −1.5", "hook": { "fatigue": -1.5 } },
+    { "id": "K09", "suit": "heart", "rare": 0, "name": "손때 묻은 교본", "text": "일하며 배우는 속도 +35%", "hook": { "learn": 0.35 } },
+    { "id": "K10", "suit": "heart", "rare": 1, "name": "퇴근 종", "text": "폭풍 동안 피로가 쌓이지 않는다", "hook": { "stormRest": 1 } },
+    { "id": "K11", "suit": "heart", "rare": 1, "name": "사직서 세단기", "text": "아무도 스스로 떠나지 않는다", "hook": { "stay": 1 } },
+    { "id": "K12", "suit": "heart", "rare": 2, "name": "첫 월급 봉투", "text": "팀의 노력 +8%", "hook": { "effort": 0.08 } },
+    { "id": "K13", "suit": "gear", "rare": 0, "name": "고무 오리", "text": "바로 신뢰도 +10, 결함 −10", "effects": [{ "k": "stat", "s": "reliability", "v": 10 }, { "k": "stat", "s": "defect", "v": -10 }] },
+    { "id": "K14", "suit": "gear", "rare": 0, "name": "예비 열쇠", "text": "바로 보안 증거 +12", "effects": [{ "k": "stat", "s": "secure", "v": 12 }] },
+    { "id": "K15", "suit": "gear", "rare": 0, "name": "절전 스위치", "text": "서버·모델 비용 −18%", "effects": [{ "k": "mod", "m": "cloudCost", "mul": 0.82 }, { "k": "mod", "m": "modelCost", "mul": 0.82 }] },
+    { "id": "K16", "suit": "gear", "rare": 1, "name": "밤샘 커피", "text": "개발 속도 +12%, 달마다 피로 +1", "hook": { "build": 0.12, "fatigue": 1 } },
+    { "id": "K17", "suit": "gear", "rare": 1, "name": "부품 상자", "text": "바로 공통 모듈 +14, 차별화 +6", "effects": [{ "k": "stat", "s": "modules", "v": 14 }, { "k": "stat", "s": "diff", "v": 6 }] },
+    { "id": "K18", "suit": "gear", "rare": 2, "name": "열세 번째 설계도", "text": "개발 속도 +8%, 승부 점수 +12", "hook": { "build": 0.08, "play": 12 } },
+    { "id": "K19", "suit": "star", "rare": 0, "name": "두꺼운 명함", "text": "문의 +11%", "effects": [{ "k": "mod", "m": "lead", "mul": 1.11 }], "saas": { "text": "체험 유입 +11%", "effects": [{ "k": "mod", "m": "trial", "mul": 1.11 }] } },
+    { "id": "K20", "suit": "star", "rare": 0, "name": "단골 장부", "text": "계약 확률 +3%p", "effects": [{ "k": "mod", "m": "win", "add": 0.03 }], "saas": { "text": "이탈 −0.5%p", "effects": [{ "k": "mod", "m": "churn", "add": -0.005 }] } },
+    { "id": "K21", "suit": "star", "rare": 0, "name": "확성기", "text": "기세가 35% 빨리 찬다", "hook": { "heat": 0.35 } },
+    { "id": "K22", "suit": "star", "rare": 1, "name": "웃는 얼굴 스티커", "text": "값을 더 불러도 떠날 확률이 절반", "hook": { "haggle": 0.5 }, "saas": { "text": "체험 유입 +16%", "effects": [{ "k": "mod", "m": "trial", "mul": 1.16 }] } },
+    { "id": "K23", "suit": "star", "rare": 1, "name": "네잎클로버", "text": "걸어 보는 답의 확률 +9%p", "hook": { "bet": 0.09 } },
+    { "id": "K24", "suit": "star", "rare": 2, "name": "맞수의 비밀노트", "text": "맞대결 점수 +18", "hook": { "duel": 18 } }
+  ],
+  "rivals": [
+    { "id": "R1", "name": "로켓두부", "boss": "강속구", "way": "빠르고 시끄럽다", "grow": [1.25, 1.2, 1.0, 0.9, 0.85], "bold": 6, "lines": { "hi": "우리는 어제 시작했는데 벌써 바빠요!", "ahead": "느린 게 아니라 신중하신 거죠?", "behind": "이번 달만 봐드리는 겁니다.", "eve": "폭풍이요? 우산은 느린 사람이 쓰죠.", "duel": "준비되셨죠? 저는 어제부터요.", "won": "박수는 저쪽으로 치세요!", "lost": "…바람이 불었어요. 바람이.", "low": "사무실 싸게 내놓으시면 제가 삽니다.", "end": "다음엔 같이 달려요. 진심으로." } },
+    { "id": "R2", "name": "돌다리상사", "boss": "두드림", "way": "느리지만 멈추지 않는다", "grow": [0.7, 0.85, 1.05, 1.2, 1.35], "bold": 0, "lines": { "hi": "천천히 하시지요. 저희는 오래 합니다.", "ahead": "저희는 아직 걷는 중입니다만.", "behind": "앞서가시는군요. 다리는 두드려 보셨습니까.", "eve": "비는 옵니다. 늘 왔지요.", "duel": "세 번 확인하고 왔습니다.", "won": "서두르지 않았을 뿐입니다.", "lost": "좋은 승부였습니다. 적어 두겠습니다.", "low": "저희도 그런 달이 있었습니다.", "end": "차 한잔하시지요. 이제 시간이 있으니." } },
+    { "id": "R3", "name": "복붙연구소", "boss": "똑같음", "way": "우리가 한 것을 다음 달에 한다", "grow": [0.9, 1.0, 1.1, 1.1, 1.05], "bold": 3, "lines": { "hi": "반갑습니다! 화면 색이 참 예쁘네요. 저희 것도요.", "ahead": "원조가 뒤에 계시네요?", "behind": "다음 달에 저희도 그거 냅니다.", "eve": "저희도 같은 우산을 샀어요.", "duel": "방금 하신 말씀, 저도 하려고 했어요.", "won": "베낀 게 아니라 개선입니다.", "lost": "이건 못 베끼겠네…", "low": "그 기능 안 쓰실 거면 저희가…", "end": "솔직히 매일 보고 배웠습니다." } },
+    { "id": "R4", "name": "황금명함", "boss": "인맥왕", "way": "모르는 사람이 없다", "grow": [1.05, 1.1, 1.05, 1.0, 1.0], "bold": 4, "lines": { "hi": "아, 거기 대표님! 제 친구의 친구시죠?", "ahead": "어제 그 고객이요? 저랑 등산 가요.", "behind": "소개 한 번이면 뒤집힙니다.", "eve": "우산 파는 분 제가 압니다.", "duel": "심사위원 두 분이 제 번호를 아세요. 부정은 아니고요.", "won": "역시 세상은 사람이죠.", "lost": "실력이라… 그건 소개가 안 되더군요.", "low": "좋은 분 소개해 드릴까요? 청산 쪽으로.", "end": "명함 새로 나오면 한 장 주세요. 진짜로." } },
+    { "id": "R5", "name": "새벽네시", "boss": "안자요", "way": "잠을 자지 않는다", "grow": [1.0, 1.15, 1.2, 1.05, 0.9], "bold": 5, "lines": { "hi": "지금 새벽 네 시인데 답장하셨네요. 동지군요.", "ahead": "주무시는 동안 여섯 건 했습니다.", "behind": "괜찮아요. 밤은 기니까요.", "eve": "폭풍이면 더 좋죠. 조용하잖아요.", "duel": "커피 아홉 잔째입니다.", "won": "이제 한 시간만 잘게요.", "lost": "…잠을 자면 이길 수 있을까요.", "low": "불이 꺼졌길래 걱정했습니다.", "end": "대표님 덕에 처음으로 일찍 퇴근했어요." } }
+  ],
+  "revenue": {
+    "consumer": [800, 3700, 5400, 6300, 6800],
+    "b2b": [1150, 2600, 3400, 4500, 5600],
+    "gov": [950, 2300, 3400, 6500, 8800],
+    "mfg": [1350, 2900, 4400, 6000, 7300],
+    "research": [1100, 2700, 4600, 6500, 8000]
+  }
+}

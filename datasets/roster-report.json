@@ -1,0 +1,24 @@
+{
+  "core": 900,
+  "variants": 9000,
+  "errors": 0,
+  "coreSha256": "7825f193ac353e296329a4aa85d985b2c47b3b2b0efe27cba36ced0d29255bfb",
+  "variantsSha256": "e4f56d1ef423a443d54f5d71d7f07b0faf49e93fde48c9abc54ed8645b3b44f0",
+  "resumeLength": {
+    "min": 496,
+    "median": 552,
+    "max": 627
+  },
+  "pay": {
+    "min": 240,
+    "median": 460,
+    "max": 680
+  },
+  "grades": {
+    "fit": 2462,
+    "transfer": 3120,
+    "unverified": 3418
+  },
+  "uniqueSkillVectors": 900,
+  "uniqueStories": 900
+}

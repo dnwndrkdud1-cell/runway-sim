@@ -1,0 +1,15 @@
+신중     policy      consumer  63%  b2b  70%  gov  45%  mfg  80%  research  85%
+신중     none        consumer  55%  b2b  62%  gov  65%  mfg  85%  research  78%
+신중     education   consumer  67%  b2b  62%  gov  48%  mfg  82%  research  83%
+신중     diagnosis   consumer  62%  b2b  70%  gov  45%  mfg  80%  research  85%
+신중     consulting  consumer  57%  b2b  48%  gov  37%  mfg  58%  research  63%
+숙련     policy      consumer  97%  b2b  97%  gov  93%  mfg  95%  research  88%
+숙련     none        consumer  98%  b2b  98%  gov  95%  mfg  97%  research  88%
+숙련     education   consumer  95%  b2b  98%  gov  88%  mfg  95%  research  92%
+숙련     diagnosis   consumer  97%  b2b  98%  gov  92%  mfg  97%  research  92%
+숙련     consulting  consumer  90%  b2b  98%  gov  88%  mfg  95%  research  85%
+용역 우선  policy      consumer  85%  b2b  92%  gov  73%  mfg  83%  research  70%
+용역 우선  none        consumer  90%  b2b  87%  gov  70%  mfg  82%  research  75%
+용역 우선  education   consumer  92%  b2b  85%  gov  70%  mfg  85%  research  77%
+용역 우선  diagnosis   consumer  85%  b2b  88%  gov  57%  mfg  92%  research  80%
+용역 우선  consulting  consumer  88%  b2b  92%  gov  73%  mfg  83%  research  70%

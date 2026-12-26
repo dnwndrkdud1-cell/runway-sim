@@ -1,0 +1,558 @@
+{
+  "version": "sectors-1.1",
+  "note": "모든 금액·확률·노력 단위는 게임 밸런스용 가상 수치입니다. 실제 견적이나 계약 확률이 아닙니다. 금액 단위: 만원.",
+  "sectors": [
+    {
+      "id": "consumer",
+      "name": "소비자 AI SaaS",
+      "short": "소비자 SaaS",
+      "pitch": "앱을 내고, 써 본 사람이 매달 결제하게 만든다.",
+      "why": "고객은 매달 아끼는 시간과 덜 귀찮아진 하루에 돈을 냅니다.",
+      "risk": "이탈, API 비용, 유료 전환. 가입자가 늘수록 적자가 커질 수도 있습니다.",
+      "model": "saas",
+      "buildRequired": 16,
+      "releaseReliability": 45,
+      "releaseEvidence": 18,
+      "releaseSecure": 25,
+      "cycle": [
+        1,
+        3
+      ],
+      "amount": [
+        300,
+        700
+      ],
+      "direct": [
+        0.25,
+        0.7
+      ],
+      "leadBase": 0.5,
+      "workBuild": 0.84,
+      "workDeliver": 1.0,
+      "acceptQa": 45,
+      "acceptSecure": 25,
+      "payLag": [
+        1,
+        1
+      ],
+      "delayRisk": 0.08,
+      "advance": [
+        0,
+        30,
+        50
+      ],
+      "maintProb": 0,
+      "maintRate": [
+        0,
+        0
+      ],
+      "repeatProb": 0.15,
+      "roleNeed": {
+        "build": 5.0,
+        "sell": 3.2,
+        "deliver": 1.2,
+        "secure": 1.8,
+        "care": 2.2,
+        "finance": 1.0
+      },
+      "weights": {
+        "build": {
+          "ENG": 0.55,
+          "AI": 0.25,
+          "QA": 0.2
+        },
+        "sell": {
+          "SALES": 0.5,
+          "UX": 0.3,
+          "QA": 0.2
+        }
+      },
+      "saas": {
+        "trialBase": 1300,
+        "priceTiers": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "unitCost": 0.9,
+        "trialCost": 0.06,
+        "hosting": 45,
+        "marketCap": 2300
+      },
+      "contexts": [
+        0,
+        7
+      ],
+      "keySkills": [
+        "ENG",
+        "UX",
+        "AI",
+        "SALES"
+      ]
+    },
+    {
+      "id": "b2b",
+      "name": "기업 AX 자동화",
+      "short": "기업 AX",
+      "pitch": "회사의 반복 업무를 줄이고, 줄어든 시간을 증명한다.",
+      "why": "고객은 'AI 도입'이 아니라 줄어든 처리 시간과 틀리지 않는 결과에 돈을 냅니다.",
+      "risk": "계약 범위, 납기, 수금. 일은 끝났는데 돈이 늦게 옵니다.",
+      "model": "contract",
+      "buildRequired": 20,
+      "releaseReliability": 50,
+      "releaseEvidence": 25,
+      "releaseSecure": 32,
+      "cycle": [
+        2,
+        5
+      ],
+      "amount": [
+        800,
+        2800
+      ],
+      "direct": [
+        0.2,
+        0.45
+      ],
+      "leadBase": 1.15,
+      "workBuild": 0.92,
+      "workDeliver": 0.71,
+      "acceptQa": 48,
+      "acceptSecure": 30,
+      "payLag": [
+        1,
+        2
+      ],
+      "delayRisk": 0.24,
+      "advance": [
+        0,
+        20,
+        30
+      ],
+      "maintProb": 0.6,
+      "maintRate": [
+        0.022,
+        0.036
+      ],
+      "repeatProb": 0.42,
+      "roleNeed": {
+        "build": 5.2,
+        "sell": 3.1,
+        "deliver": 3.0,
+        "secure": 2.1,
+        "care": 1.7,
+        "finance": 1.15
+      },
+      "weights": {
+        "build": {
+          "ENG": 0.55,
+          "AI": 0.25,
+          "QA": 0.2
+        },
+        "sell": {
+          "SALES": 0.6,
+          "DOMAIN": 0.25,
+          "PM": 0.15
+        }
+      },
+      "contexts": [
+        1,
+        6
+      ],
+      "keySkills": [
+        "ENG",
+        "SALES",
+        "PM",
+        "QA"
+      ]
+    },
+    {
+      "id": "gov",
+      "name": "공공 GovTech·로컬 AI",
+      "short": "공공·규제",
+      "pitch": "내부망 안에서 도는 AI를, 검수 문서와 함께 납품한다.",
+      "why": "기관은 기능보다 책임 구조, 권한 관리, 검수 가능한 기록에 돈을 냅니다.",
+      "risk": "승인·보안·검수·예산 시기. 영업이 길어 첫 계약 전에 현금이 마릅니다.",
+      "model": "contract",
+      "buildRequired": 26,
+      "releaseReliability": 58,
+      "releaseEvidence": 28,
+      "releaseSecure": 55,
+      "cycle": [
+        4,
+        9
+      ],
+      "amount": [
+        1000,
+        4000
+      ],
+      "direct": [
+        0.2,
+        0.5
+      ],
+      "leadBase": 1.65,
+      "workBuild": 0.71,
+      "workDeliver": 0.84,
+      "acceptQa": 65,
+      "acceptSecure": 60,
+      "payLag": [
+        1,
+        1
+      ],
+      "delayRisk": 0.05,
+      "advance": [
+        30,
+        40,
+        50
+      ],
+      "maintProb": 0.7,
+      "maintRate": [
+        0.018,
+        0.03
+      ],
+      "repeatProb": 0.5,
+      "roleNeed": {
+        "build": 4.8,
+        "sell": 3.0,
+        "deliver": 3.4,
+        "secure": 3.4,
+        "care": 1.5,
+        "finance": 1.1
+      },
+      "weights": {
+        "build": {
+          "ENG": 0.5,
+          "AI": 0.2,
+          "QA": 0.2,
+          "SEC": 0.1
+        },
+        "sell": {
+          "DOMAIN": 0.4,
+          "SALES": 0.25,
+          "PM": 0.2,
+          "DOC": 0.15
+        }
+      },
+      "contexts": [
+        2,
+        8
+      ],
+      "keySkills": [
+        "DOMAIN",
+        "PM",
+        "SEC",
+        "QA",
+        "ENG"
+      ]
+    },
+    {
+      "id": "mfg",
+      "name": "산업·제조 스마트 AX",
+      "short": "산업·제조",
+      "pitch": "현장 장비와 사람 사이에 AI를 끼워 넣고 불량을 줄인다.",
+      "why": "공장은 멈추지 않는 라인과 줄어든 불량률에 돈을 냅니다.",
+      "risk": "장비값을 먼저 냅니다. 큰 계약일수록 현금이 먼저 나가고 늦게 들어옵니다.",
+      "model": "contract",
+      "buildRequired": 28,
+      "releaseReliability": 55,
+      "releaseEvidence": 28,
+      "releaseSecure": 40,
+      "cycle": [
+        3,
+        7
+      ],
+      "amount": [
+        2000,
+        6000
+      ],
+      "direct": [
+        0.3,
+        0.55
+      ],
+      "leadBase": 0.8,
+      "workBuild": 0.55,
+      "workDeliver": 0.5,
+      "acceptQa": 58,
+      "acceptSecure": 42,
+      "payLag": [
+        2,
+        3
+      ],
+      "delayRisk": 0.26,
+      "advance": [
+        10,
+        20,
+        30
+      ],
+      "maintProb": 0.55,
+      "maintRate": [
+        0.014,
+        0.024
+      ],
+      "repeatProb": 0.45,
+      "roleNeed": {
+        "build": 5.2,
+        "sell": 2.9,
+        "deliver": 3.3,
+        "secure": 2.6,
+        "care": 1.5,
+        "finance": 1.4
+      },
+      "weights": {
+        "build": {
+          "ENG": 0.42,
+          "OPS": 0.28,
+          "DOMAIN": 0.15,
+          "QA": 0.15
+        },
+        "sell": {
+          "DOMAIN": 0.42,
+          "SALES": 0.4,
+          "PM": 0.18
+        }
+      },
+      "contexts": [
+        3,
+        9
+      ],
+      "keySkills": [
+        "DOMAIN",
+        "OPS",
+        "ENG",
+        "PM",
+        "SEC"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "모델·인프라 연구",
+      "short": "모델·연구",
+      "pitch": "남이 못 재는 것을 재고, 검증 결과를 라이선스로 판다.",
+      "why": "고객은 '성능이 좋다'가 아니라 재현되는 검증과 줄어든 추론비에 돈을 냅니다.",
+      "risk": "컴퓨팅 비용, 늦은 매출, 기술 변화. 좋은 논문이 급여를 주지는 않습니다.",
+      "model": "contract",
+      "buildRequired": 34,
+      "releaseReliability": 55,
+      "releaseEvidence": 24,
+      "releaseSecure": 30,
+      "cycle": [
+        6,
+        12
+      ],
+      "amount": [
+        1500,
+        5000
+      ],
+      "direct": [
+        0.35,
+        0.7
+      ],
+      "leadBase": 0.78,
+      "workBuild": 0.8,
+      "workDeliver": 0.34,
+      "acceptQa": 55,
+      "acceptSecure": 30,
+      "payLag": [
+        1,
+        2
+      ],
+      "delayRisk": 0.12,
+      "advance": [
+        20,
+        30,
+        40
+      ],
+      "maintProb": 0.62,
+      "maintRate": [
+        0.03,
+        0.055
+      ],
+      "repeatProb": 0.45,
+      "roleNeed": {
+        "build": 6.0,
+        "sell": 2.3,
+        "deliver": 2.0,
+        "secure": 2.1,
+        "care": 1.2,
+        "finance": 1.0
+      },
+      "weights": {
+        "build": {
+          "AI": 0.48,
+          "ENG": 0.27,
+          "OPS": 0.1,
+          "QA": 0.15
+        },
+        "sell": {
+          "AI": 0.3,
+          "DOMAIN": 0.25,
+          "SALES": 0.25,
+          "DOC": 0.2
+        }
+      },
+      "contexts": [
+        4,
+        5
+      ],
+      "keySkills": [
+        "AI",
+        "OPS",
+        "ENG",
+        "QA"
+      ]
+    }
+  ],
+  "contexts": [
+    {
+      "id": 0,
+      "name": "개인 생산성 앱",
+      "origin": "소비자 SaaS",
+      "sector": "consumer",
+      "blurb": "누구나 바로 쓰는 앱. 유입은 많고 지갑은 늦게 열립니다.",
+      "price": 1.0,
+      "demand": 1.0,
+      "cycleAdd": 0,
+      "qaAdd": 0,
+      "secureAdd": 0,
+      "work": 1.0,
+      "lagAdd": 0,
+      "churnAdd": 0
+    },
+    {
+      "id": 1,
+      "name": "사내 업무 자동화",
+      "origin": "B2B 내부 생산성",
+      "sector": "b2b",
+      "blurb": "표준에 가까운 시장. 경쟁도 표준에 가깝습니다.",
+      "price": 1.0,
+      "demand": 1.0,
+      "cycleAdd": 0,
+      "qaAdd": 0,
+      "secureAdd": 0,
+      "work": 1.0,
+      "lagAdd": 0,
+      "churnAdd": 0
+    },
+    {
+      "id": 2,
+      "name": "공공기관 로컬 AI",
+      "origin": "공공 AX",
+      "sector": "gov",
+      "blurb": "내부망 설치와 검수. 선금이 있고 지급은 정확합니다.",
+      "price": 1.0,
+      "demand": 1.0,
+      "cycleAdd": 0,
+      "qaAdd": 0,
+      "secureAdd": 0,
+      "work": 1.0,
+      "lagAdd": 0,
+      "churnAdd": 0
+    },
+    {
+      "id": 3,
+      "name": "스마트팩토리",
+      "origin": "제조 스마트팩토리",
+      "sector": "mfg",
+      "blurb": "계약이 크고 장비값도 큽니다.",
+      "price": 1.0,
+      "demand": 1.0,
+      "cycleAdd": 0,
+      "qaAdd": 0,
+      "secureAdd": 0,
+      "work": 1.0,
+      "lagAdd": 0,
+      "churnAdd": 0
+    },
+    {
+      "id": 4,
+      "name": "모델 평가·연구",
+      "origin": "AI 모델 연구",
+      "sector": "research",
+      "blurb": "검증 기술을 팝니다. 첫 계약까지 가장 오래 걸립니다.",
+      "price": 1.0,
+      "demand": 1.0,
+      "cycleAdd": 0,
+      "qaAdd": 0,
+      "secureAdd": 0,
+      "work": 1.0,
+      "lagAdd": 0,
+      "churnAdd": 0
+    },
+    {
+      "id": 5,
+      "name": "데이터 플랫폼",
+      "origin": "데이터 플랫폼",
+      "sector": "research",
+      "blurb": "단가는 조금 낮고 문의는 조금 빠릅니다. 데이터 정합성이 생명입니다.",
+      "price": 0.86,
+      "demand": 1.18,
+      "cycleAdd": -1,
+      "qaAdd": 5,
+      "secureAdd": 5,
+      "work": 1.0,
+      "lagAdd": 0,
+      "churnAdd": 0
+    },
+    {
+      "id": 6,
+      "name": "보안·관리 업무",
+      "origin": "사이버보안·관리",
+      "sector": "b2b",
+      "blurb": "단가가 높은 대신 보안 증거가 없으면 문이 열리지 않습니다.",
+      "price": 1.18,
+      "demand": 0.88,
+      "cycleAdd": 1,
+      "qaAdd": 6,
+      "secureAdd": 24,
+      "work": 1.0,
+      "lagAdd": 0,
+      "churnAdd": 0
+    },
+    {
+      "id": 7,
+      "name": "학습·교육 앱",
+      "origin": "교육·EdTech",
+      "sector": "consumer",
+      "blurb": "천천히 늘고 덜 떠납니다. 학기마다 수요가 출렁입니다.",
+      "price": 0.94,
+      "demand": 0.88,
+      "cycleAdd": 0,
+      "qaAdd": 4,
+      "secureAdd": 5,
+      "work": 1.0,
+      "lagAdd": 0,
+      "churnAdd": -0.012
+    },
+    {
+      "id": 8,
+      "name": "검증이 많은 규제 분야",
+      "origin": "의료·금융 등 가상 규제 도메인",
+      "sector": "gov",
+      "blurb": "단가가 가장 높고 검증도 가장 많습니다. 실제 진단·투자 판단은 다루지 않습니다.",
+      "price": 1.2,
+      "demand": 0.84,
+      "cycleAdd": 1,
+      "qaAdd": 5,
+      "secureAdd": 3,
+      "work": 1.05,
+      "lagAdd": 0,
+      "churnAdd": 0
+    },
+    {
+      "id": 9,
+      "name": "지역 소기업 자동화",
+      "origin": "소규모 지역기업 자동화",
+      "sector": "mfg",
+      "blurb": "계약은 작지만 결정이 빠르고 장비 부담이 덜합니다.",
+      "price": 0.58,
+      "demand": 1.55,
+      "cycleAdd": -1,
+      "qaAdd": -8,
+      "secureAdd": -6,
+      "work": 1.0,
+      "lagAdd": -1,
+      "churnAdd": 0
+    }
+  ]
+}

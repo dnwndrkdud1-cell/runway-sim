@@ -1,0 +1,194 @@
+{
+  "version": "coef-1.3",
+  "note": "엔진 계수. 밸런스 조정은 이 파일만 바꾸고 docs/BALANCE_REPORT.md에 전후를 기록합니다. 금액 만원.",
+  "effort": {
+    "founder": 4,
+    "staff": 5,
+    "crunch": 1.15,
+    "rest": 0.85
+  },
+  "ramp": {
+    "std": [
+      0.55,
+      0.8,
+      1.0
+    ],
+    "adaptive": [
+      0.45,
+      0.75,
+      1.0
+    ]
+  },
+  "fatigue": {
+    "recover": 7,
+    "pressure": 10,
+    "crunch": 18,
+    "rest": 20,
+    "divisor": 180
+  },
+  "morale": {
+    "min": 0.75,
+    "span": 0.35
+  },
+  "cost": {
+    "rent": 80,
+    "cloud": 40,
+    "misc": 40,
+    "burden": 0.12,
+    "onboarding": 50,
+    "founderPay": 250,
+    "extraSeat": 20,
+    "seatFree": 4,
+    "post": 100,
+    "taxRate": 0.1
+  },
+  "qa": {
+    "defectScale": 0.9,
+    "coverDiv": 15
+  },
+  "sign": {
+    "base": 0.14,
+    "sell": 0.27,
+    "fit": 0.22,
+    "rep": 0.12,
+    "domain": 0.08,
+    "comp": 0.18,
+    "premium": 0.12,
+    "min": 0.03,
+    "max": 0.75
+  },
+  "churn": {
+    "base": 0.06,
+    "defect": 0.0015,
+    "comp": 0.001,
+    "care": 0.0005,
+    "fit": 0.0005,
+    "min": 0.01,
+    "max": 0.4
+  },
+  "reuseMax": 0.4,
+  "synergyCap": 0.28,
+  "loan": {
+    "amount": 5000,
+    "rate": 0.036,
+    "grace": 24,
+    "months": 36,
+    "review": 2,
+    "prob": 0.75,
+    "max": 3
+  },
+  "bridge": {
+    "amount": 2500,
+    "rate": 0.095,
+    "grace": 3,
+    "months": 12
+  },
+  "factoring": {
+    "haircut": 0.12
+  },
+  "vc": {
+    "minWins": 2,
+    "prep": 2,
+    "close": 1
+  },
+  "side": {
+    "education": {
+      "amount": [
+        250,
+        800
+      ],
+      "work": 2.4,
+      "lead": 0.62,
+      "evidence": 3.5,
+      "weights": {
+        "DOMAIN": 0.3,
+        "DOC": 0.25,
+        "SALES": 0.25,
+        "UX": 0.2
+      }
+    },
+    "diagnosis": {
+      "amount": [
+        200,
+        620
+      ],
+      "work": 2.1,
+      "lead": 0.56,
+      "evidence": 6,
+      "weights": {
+        "DOMAIN": 0.4,
+        "QA": 0.2,
+        "PM": 0.2,
+        "SALES": 0.2
+      }
+    },
+    "consulting": {
+      "amount": [
+        450,
+        1050
+      ],
+      "work": 3.6,
+      "lead": 0.5,
+      "evidence": 2.5,
+      "weights": {
+        "PM": 0.35,
+        "DOMAIN": 0.35,
+        "DOC": 0.15,
+        "SALES": 0.15
+      }
+    }
+  },
+  "press": {
+    "from": 25,
+    "k": 0.018,
+    "diff": 0.42,
+    "max": 0.4
+  },
+  "upkeep": {
+    "base": 0.014,
+    "defect": 0.0007,
+    "fit": 0.004,
+    "careLine": 75,
+    "gap": 0.06,
+    "mod": 0.4,
+    "min": 0.004,
+    "max": 0.2
+  },
+  "compete": {
+    "start": 14,
+    "slope": 0.72
+  },
+  "wave": {
+    "years": [
+      0.6,
+      1.4,
+      2.0,
+      2.5
+    ]
+  },
+  "flex": { "floor": 0.5, "hand": 3 },
+  "idle": {
+    "line": 30,
+    "churn": 0.2,
+    "oldChurn": 0.11,
+    "conv": 0.85,
+    "upkeep": 0.07
+  },
+  "flash": {
+    "size": 1800,
+    "max": 5,
+    "wealth": 16000,
+    "maxBlow": 12
+  },
+  "hire": { "walkin": 0.2 },
+  "net": { "odds": [0.92, 0.7, 0.38, 0.1], "check": 0.5, "late": 0.8, "back": 0.6 },
+  "move": { "tenure": 3, "pace": 0.85, "months": 2, "zeal": { "months": 10, "up": 0.18 }, "share": 40, "fill": 30, "slow": 0.004, "like": 0.006, "wish": 0.62, "grow": [10, 6], "sent": [10, 6], "morale": 11, "match": 3, "moved": 0, "denied": -6, "broken": -8, "promise": 30 },
+  "hr": {
+    "promote": { "pay": 0.08, "morale": 14, "pm": 6, "doc": 5, "tenure": 6, "overhead": 0.4 },
+    "bonus": { "months": 1, "morale": 10, "fatigue": -6 },
+    "train": { "cost": 100, "effort": 0.5, "morale": 6, "grow": 7 },
+    "keep": { "morale": -2, "scouted": -8 },
+    "leave": { "keep": 0.5, "train": 0.32, "bonus": 0.15, "promote": 0.05, "raise": 0.06 },
+    "scout": { "base": 0.24, "labor": 0.005, "star": 0.12, "low": 0.15, "war": 0.2, "max": 0.6, "most": 2, "tenure": 3 }
+  }
+}

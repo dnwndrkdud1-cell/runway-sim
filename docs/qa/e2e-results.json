@@ -1,0 +1,886 @@
+{
+ "note": "브라우저 시험 결과. 기기마다 마지막으로 모두 돌린 것",
+ "pc": {
+  "passed": 64,
+  "failed": 1,
+  "skipped": 5,
+  "minutes": 14.4,
+  "tests": [
+   {
+    "file": "accessibility.spec.ts",
+    "title": "모든 화면 axe 검사: 심각·중대 위반 0건",
+    "status": "passed",
+    "ms": 152111,
+    "note": "95개 화면, 가벼운 위반 종류: 없음"
+   },
+   {
+    "file": "accessibility.spec.ts",
+    "title": "키보드만으로 시작해서 한 달을 결재한다",
+    "status": "passed",
+    "ms": 5154
+   },
+   {
+    "file": "accessibility.spec.ts",
+    "title": "창은 Esc로 닫히고 초점이 돌아오며, 라디오는 화살표로 움직인다",
+    "status": "passed",
+    "ms": 980
+   },
+   {
+    "file": "accessibility.spec.ts",
+    "title": "움직임 줄이기 설정이면 애니메이션이 없다",
+    "status": "passed",
+    "ms": 340
+   },
+   {
+    "file": "fail.spec.ts",
+    "title": "폐업 결말 → 부검 → 되감기 비교 → 같은 시드로 다시",
+    "status": "passed",
+    "ms": 20051
+   },
+   {
+    "file": "fail.spec.ts",
+    "title": "압축 진행으로 60개월까지: 회고 4번, 결말, 60개월 장부",
+    "status": "passed",
+    "ms": 94595,
+    "note": "42"
+   },
+   {
+    "file": "fail.spec.ts",
+    "title": "갈림길에서 직접 이어 하면 그 달 다음부터 새 판으로 진행된다",
+    "status": "passed",
+    "ms": 20169
+   },
+   {
+    "file": "first-run.spec.ts",
+    "title": "처음 3분: 시작 → 이력서 10장 모두 열기 → 면접 3회 → 샘플 2회",
+    "status": "passed",
+    "ms": 7361
+   },
+   {
+    "file": "first-run.spec.ts",
+    "title": "화살표 키로 이력서를 넘기고 새로고침해도 책상이 남는다",
+    "status": "passed",
+    "ms": 1483
+   },
+   {
+    "file": "first-run.spec.ts",
+    "title": "첫 판의 열 명은 서로 다른 종이로 오고, 어느 종이에서도 글이 넘치지 않는다",
+    "status": "passed",
+    "ms": 8369
+   },
+   {
+    "file": "hire.spec.ts",
+    "title": "팀 짜기: 충족률, 배분 100% 한도, 조합식, 처우 제안",
+    "status": "passed",
+    "ms": 3032
+   },
+   {
+    "file": "hire.spec.ts",
+    "title": "아무도 뽑지 않으면 막고, 넷부터는 더 넓은 사무실 값을 알려 준다",
+    "status": "passed",
+    "ms": 1762
+   },
+   {
+    "file": "hire.spec.ts",
+    "title": "추가 모집은 두 번까지, 비용이 예산에 반영된다",
+    "status": "passed",
+    "ms": 1381
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "다섯 달 결재, 장부 상세, 새로고침 뒤 이어하기",
+    "status": "passed",
+    "ms": 10664,
+    "note": "522, 1381, 1392, 523, 842"
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "사건에 답하기 전에는 결재되지 않는다",
+    "status": "passed",
+    "ms": 2175
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "빠르게 여러 번 눌러도 한 달만 지나간다",
+    "status": "passed",
+    "ms": 2791
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "압축에서 다섯 번 빠르게 눌러도 새 결산을 보기 전에는 더 지나가지 않는다",
+    "status": "passed",
+    "ms": 2651
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "결산표의 금액은 인쇄가 끝난 뒤 모두 보인다",
+    "status": "passed",
+    "ms": 6299
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "위기 화면이 알려 준 대로 된다",
+    "status": "passed",
+    "ms": 1845
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "떠날 수 있는 사람이 있는 위기: 서류는 퇴직 정산까지 나간 바닥을 말하고, 사람 서류에 이달에 떠날 확률이 적힌다",
+    "status": "passed",
+    "ms": 1527
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "돈을 다 못 준 달의 결산은 번 돈과 쓴 돈이 같다고 말하지 않는다",
+    "status": "passed",
+    "ms": 809
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "제안이 여럿이면 한 장에서 고르고, 고를 때마다 일감이 더해진다",
+    "status": "passed",
+    "ms": 1165
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "사건의 선택지와 제안의 답이 넓은 화면에서 한눈에 보인다",
+    "status": "passed",
+    "ms": 2499
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "낮은 PC 창에서도 기회와 악재의 확률과 두 결말이 스크롤 없이 보인다",
+    "status": "failed",
+    "ms": 2291
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "깨질 수 있는 계약은 미리 알리고, 대신 서명한 계약은 결산에 적는다",
+    "status": "passed",
+    "ms": 1564
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "떠난 사람은 결산 첫 줄과 대사에 나온다",
+    "status": "passed",
+    "ms": 775
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "해가 바뀌면 파도가 예고되고, 답해야 넘어가며, 연말에 넘었는지 알려 준다",
+    "status": "passed",
+    "ms": 4984
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "압축 진행에서도 파도의 답은 내가 고른다",
+    "status": "passed",
+    "ms": 1355
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "기회는 화면을 가르고 들어오고, 적힌 확률은 엔진이 굴리는 값이며, 결과를 기다리게 된다",
+    "status": "passed",
+    "ms": 4579
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "악재는 경고 띠와 함께 터지고, 답을 고르기 전에는 넘어가지 않는다",
+    "status": "passed",
+    "ms": 5844
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "인사 시즌에는 한 사람씩 정하고, 팀장은 한 명만 세우며, 떠날 확률이 바로 바뀐다",
+    "status": "passed",
+    "ms": 5898
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "모임에서 만난 사람: 단서 셋을 보고 세어 보게 하고, 다음 달에 진짜인지 드러난다",
+    "status": "passed",
+    "ms": 6118
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "사기를 당한 달: 띠와 장면으로 알리고, 이어서 무엇을 할지 묻는다",
+    "status": "passed",
+    "ms": 3220
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "7월에는 인사이동: 희망서를 보고 자리를 정하면 충족률이 미리 바뀌고, 옮긴 자리가 배분과 이력에 남는다",
+    "status": "passed",
+    "ms": 6734
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "압축 진행에서는 인사이동만 추천대로 채워 두고, 바꾸고 싶으면 바꿀 수 있다",
+    "status": "passed",
+    "ms": 1129
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "걸어 둔 기회의 결과는 띠와 대사와 결산 첫 줄에서 알려 준다",
+    "status": "passed",
+    "ms": 1353
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "움직임을 끄면 띠 없이 서류만 펼쳐진다",
+    "status": "passed",
+    "ms": 1656
+   },
+   {
+    "file": "offline.spec.ts",
+    "title": "첫 로드 뒤 네트워크를 끊어도 새 판·저장·장부·공유가 된다",
+    "status": "passed",
+    "ms": 5554
+   },
+   {
+    "file": "offline.spec.ts",
+    "title": "파일을 두 번 눌러 연 것처럼 file://로 열어도 되고, 밖으로 나가는 요청이 없다",
+    "status": "passed",
+    "ms": 1620
+   },
+   {
+    "file": "offline.spec.ts",
+    "title": "첫 화면과 결재 반응 속도를 잰다",
+    "status": "passed",
+    "ms": 3193,
+    "note": "LCP 188ms, 결재 반영 28/29/30/23/18ms"
+   },
+   {
+    "file": "save.spec.ts",
+    "title": "내보내기 → 모두 지우기 → 불러오기 → 이어하기, 잘못된 파일은 거절",
+    "status": "passed",
+    "ms": 27103
+   },
+   {
+    "file": "save.spec.ts",
+    "title": "진행 속도는 새로 고쳐도 남고, 차림표에서 바꿀 수 있다",
+    "status": "passed",
+    "ms": 2207
+   },
+   {
+    "file": "save.spec.ts",
+    "title": "저장이 깨지면 바로 전 달 백업으로 되돌린다",
+    "status": "passed",
+    "ms": 5242
+   },
+   {
+    "file": "save.spec.ts",
+    "title": "회사 이름에 태그를 넣어도 실행되지 않고 30자로 잘린다",
+    "status": "passed",
+    "ms": 954
+   },
+   {
+    "file": "share.spec.ts",
+    "title": "공유 이미지 3종을 실제로 내려받고, 글과 코드를 복사하고, 코드로 같은 이력서를 받는다",
+    "status": "passed",
+    "ms": 31387
+   },
+   {
+    "file": "share.spec.ts",
+    "title": "잘못된 도전 코드는 이유를 말한다",
+    "status": "passed",
+    "ms": 504
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "1440×900: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "passed",
+    "ms": 18510,
+    "note": "54"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "1366×768: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "passed",
+    "ms": 114038,
+    "note": "95"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "1024×768: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "passed",
+    "ms": 17679,
+    "note": "54"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "768×1024: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "passed",
+    "ms": 112373,
+    "note": "95"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "390×844: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "skipped",
+    "ms": 95,
+    "note": "다른 기기 설정에서 확인"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "375×812: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "skipped",
+    "ms": 91,
+    "note": "다른 기기 설정에서 확인"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "360×740: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "skipped",
+    "ms": 84,
+    "note": "다른 기기 설정에서 확인"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "작은 휴대폰의 어느 높이에서도 사무실이 그려진다",
+    "status": "skipped",
+    "ms": 81,
+    "note": "휴대폰에서만"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "휴대폰을 눕히면 무대를 접고 서류에 자리를 준다",
+    "status": "skipped",
+    "ms": 82,
+    "note": "휴대폰에서만"
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "폭풍 전야: 무엇이 몇 번 오는지 미리 알려 주고, 자세를 고르기 전에는 넘어가지 않는다",
+    "status": "passed",
+    "ms": 3407
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "맞대결을 직접 겨룬다: 적힌 범위의 상대와 견주고, 새로고침해도 점수가 그대로이며, 결재하면 그 결과가 남는다",
+    "status": "passed",
+    "ms": 14438
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "박수 맞추기와 불 끄기: 키보드로 끝까지 할 수 있고 점수는 바닥에서 100 사이다",
+    "status": "passed",
+    "ms": 27472
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "승부를 시작하고 새로고침하면 바닥 점수로 치고, 다시 겨룰 수 없다",
+    "status": "passed",
+    "ms": 3859
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "가로로 든 휴대폰에서도 시작과 맡기기가 한 화면에 있고, 불 끄기 아홉 칸이 엄지로 누를 만하고, 서류의 숫자가 꺾이지 않는다",
+    "status": "passed",
+    "ms": 20767
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "맡기면 55점으로 치고, 천천히를 켜도 그대로 할 수 있다",
+    "status": "passed",
+    "ms": 3000
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "동아줄: 줄마다 이번 달 통장이 어떻게 되는지 바로 보이고, 적힌 돈이 그대로 들어온다",
+    "status": "passed",
+    "ms": 6648
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "비법: 고른 것이 무대 위에 놓이고, 무엇에 듣는지 언제든 볼 수 있다",
+    "status": "passed",
+    "ms": 4768
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "더 부르기: 단추의 확률은 엔진 값이고, 한 번 부른 값은 새로고침해도 돌아오지 않는다",
+    "status": "passed",
+    "ms": 2812
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "기세가 가득 차면 악재를 없던 일로 만들 수 있다",
+    "status": "passed",
+    "ms": 2848
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "오늘의 한 판: 열두 달 안에 끝나고, 결과와 이어 한 날이 남고, 글로 복사된다",
+    "status": "passed",
+    "ms": 20148
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "악몽과 한 해짜리 판을 고를 수 있고, 도전 코드에도 담긴다",
+    "status": "passed",
+    "ms": 1706
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "급여일의 봉투: 빠듯한 달에만 나오고, 누르면 바로 넘어가며, 움직임을 끄면 나오지 않는다",
+    "status": "passed",
+    "ms": 6157
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "1.6에서 하던 판을 열면 폭풍과 맞수 없이 그때 그대로 이어진다",
+    "status": "passed",
+    "ms": 1593
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "예전 규칙으로 둔 판과 연습판은 무엇이 나오지 않는지 알려 주고, 목록에도 이름표가 붙는다",
+    "status": "passed",
+    "ms": 3959
+   }
+  ]
+ },
+ "phone": {
+  "passed": 63,
+  "failed": 0,
+  "skipped": 7,
+  "minutes": 14.1,
+  "tests": [
+   {
+    "file": "accessibility.spec.ts",
+    "title": "모든 화면 axe 검사: 심각·중대 위반 0건",
+    "status": "passed",
+    "ms": 162074,
+    "note": "95개 화면, 가벼운 위반 종류: 없음"
+   },
+   {
+    "file": "accessibility.spec.ts",
+    "title": "키보드만으로 시작해서 한 달을 결재한다",
+    "status": "skipped",
+    "ms": 94,
+    "note": "PC에서만 확인"
+   },
+   {
+    "file": "accessibility.spec.ts",
+    "title": "창은 Esc로 닫히고 초점이 돌아오며, 라디오는 화살표로 움직인다",
+    "status": "passed",
+    "ms": 1142
+   },
+   {
+    "file": "accessibility.spec.ts",
+    "title": "움직임 줄이기 설정이면 애니메이션이 없다",
+    "status": "passed",
+    "ms": 389
+   },
+   {
+    "file": "fail.spec.ts",
+    "title": "폐업 결말 → 부검 → 되감기 비교 → 같은 시드로 다시",
+    "status": "passed",
+    "ms": 24321
+   },
+   {
+    "file": "fail.spec.ts",
+    "title": "압축 진행으로 60개월까지: 회고 4번, 결말, 60개월 장부",
+    "status": "passed",
+    "ms": 93300,
+    "note": "42"
+   },
+   {
+    "file": "fail.spec.ts",
+    "title": "갈림길에서 직접 이어 하면 그 달 다음부터 새 판으로 진행된다",
+    "status": "passed",
+    "ms": 19495
+   },
+   {
+    "file": "first-run.spec.ts",
+    "title": "처음 3분: 시작 → 이력서 10장 모두 열기 → 면접 3회 → 샘플 2회",
+    "status": "passed",
+    "ms": 7452
+   },
+   {
+    "file": "first-run.spec.ts",
+    "title": "화살표 키로 이력서를 넘기고 새로고침해도 책상이 남는다",
+    "status": "passed",
+    "ms": 1515
+   },
+   {
+    "file": "first-run.spec.ts",
+    "title": "첫 판의 열 명은 서로 다른 종이로 오고, 어느 종이에서도 글이 넘치지 않는다",
+    "status": "passed",
+    "ms": 8218
+   },
+   {
+    "file": "hire.spec.ts",
+    "title": "팀 짜기: 충족률, 배분 100% 한도, 조합식, 처우 제안",
+    "status": "passed",
+    "ms": 3015
+   },
+   {
+    "file": "hire.spec.ts",
+    "title": "아무도 뽑지 않으면 막고, 넷부터는 더 넓은 사무실 값을 알려 준다",
+    "status": "passed",
+    "ms": 1380
+   },
+   {
+    "file": "hire.spec.ts",
+    "title": "추가 모집은 두 번까지, 비용이 예산에 반영된다",
+    "status": "passed",
+    "ms": 1405
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "다섯 달 결재, 장부 상세, 새로고침 뒤 이어하기",
+    "status": "passed",
+    "ms": 10487,
+    "note": "488, 1383, 1382, 499, 838"
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "사건에 답하기 전에는 결재되지 않는다",
+    "status": "passed",
+    "ms": 1818
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "빠르게 여러 번 눌러도 한 달만 지나간다",
+    "status": "passed",
+    "ms": 2045
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "압축에서 다섯 번 빠르게 눌러도 새 결산을 보기 전에는 더 지나가지 않는다",
+    "status": "passed",
+    "ms": 2591
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "결산표의 금액은 인쇄가 끝난 뒤 모두 보인다",
+    "status": "passed",
+    "ms": 6025
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "위기 화면이 알려 준 대로 된다",
+    "status": "passed",
+    "ms": 2055
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "떠날 수 있는 사람이 있는 위기: 서류는 퇴직 정산까지 나간 바닥을 말하고, 사람 서류에 이달에 떠날 확률이 적힌다",
+    "status": "passed",
+    "ms": 1357
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "돈을 다 못 준 달의 결산은 번 돈과 쓴 돈이 같다고 말하지 않는다",
+    "status": "passed",
+    "ms": 705
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "제안이 여럿이면 한 장에서 고르고, 고를 때마다 일감이 더해진다",
+    "status": "passed",
+    "ms": 992
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "사건의 선택지와 제안의 답이 넓은 화면에서 한눈에 보인다",
+    "status": "skipped",
+    "ms": 84,
+    "note": "넓은 화면에서만"
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "낮은 PC 창에서도 기회와 악재의 확률과 두 결말이 스크롤 없이 보인다",
+    "status": "skipped",
+    "ms": 78,
+    "note": "넓은 화면에서만"
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "깨질 수 있는 계약은 미리 알리고, 대신 서명한 계약은 결산에 적는다",
+    "status": "passed",
+    "ms": 1080
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "떠난 사람은 결산 첫 줄과 대사에 나온다",
+    "status": "passed",
+    "ms": 700
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "해가 바뀌면 파도가 예고되고, 답해야 넘어가며, 연말에 넘었는지 알려 준다",
+    "status": "passed",
+    "ms": 4630
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "압축 진행에서도 파도의 답은 내가 고른다",
+    "status": "passed",
+    "ms": 1334
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "기회는 화면을 가르고 들어오고, 적힌 확률은 엔진이 굴리는 값이며, 결과를 기다리게 된다",
+    "status": "passed",
+    "ms": 4490
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "악재는 경고 띠와 함께 터지고, 답을 고르기 전에는 넘어가지 않는다",
+    "status": "passed",
+    "ms": 5504
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "인사 시즌에는 한 사람씩 정하고, 팀장은 한 명만 세우며, 떠날 확률이 바로 바뀐다",
+    "status": "passed",
+    "ms": 5075
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "모임에서 만난 사람: 단서 셋을 보고 세어 보게 하고, 다음 달에 진짜인지 드러난다",
+    "status": "passed",
+    "ms": 5711
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "사기를 당한 달: 띠와 장면으로 알리고, 이어서 무엇을 할지 묻는다",
+    "status": "passed",
+    "ms": 2919
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "7월에는 인사이동: 희망서를 보고 자리를 정하면 충족률이 미리 바뀌고, 옮긴 자리가 배분과 이력에 남는다",
+    "status": "passed",
+    "ms": 6602
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "압축 진행에서는 인사이동만 추천대로 채워 두고, 바꾸고 싶으면 바꿀 수 있다",
+    "status": "passed",
+    "ms": 828
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "걸어 둔 기회의 결과는 띠와 대사와 결산 첫 줄에서 알려 준다",
+    "status": "passed",
+    "ms": 1191
+   },
+   {
+    "file": "month.spec.ts",
+    "title": "움직임을 끄면 띠 없이 서류만 펼쳐진다",
+    "status": "passed",
+    "ms": 1566
+   },
+   {
+    "file": "offline.spec.ts",
+    "title": "첫 로드 뒤 네트워크를 끊어도 새 판·저장·장부·공유가 된다",
+    "status": "passed",
+    "ms": 5922
+   },
+   {
+    "file": "offline.spec.ts",
+    "title": "파일을 두 번 눌러 연 것처럼 file://로 열어도 되고, 밖으로 나가는 요청이 없다",
+    "status": "passed",
+    "ms": 1598
+   },
+   {
+    "file": "offline.spec.ts",
+    "title": "첫 화면과 결재 반응 속도를 잰다",
+    "status": "passed",
+    "ms": 2904,
+    "note": "LCP 184ms, 결재 반영 21/17/18/24/20/23ms"
+   },
+   {
+    "file": "save.spec.ts",
+    "title": "내보내기 → 모두 지우기 → 불러오기 → 이어하기, 잘못된 파일은 거절",
+    "status": "passed",
+    "ms": 25808
+   },
+   {
+    "file": "save.spec.ts",
+    "title": "진행 속도는 새로 고쳐도 남고, 차림표에서 바꿀 수 있다",
+    "status": "passed",
+    "ms": 1887
+   },
+   {
+    "file": "save.spec.ts",
+    "title": "저장이 깨지면 바로 전 달 백업으로 되돌린다",
+    "status": "passed",
+    "ms": 4933
+   },
+   {
+    "file": "save.spec.ts",
+    "title": "회사 이름에 태그를 넣어도 실행되지 않고 30자로 잘린다",
+    "status": "passed",
+    "ms": 1058
+   },
+   {
+    "file": "share.spec.ts",
+    "title": "공유 이미지 3종을 실제로 내려받고, 글과 코드를 복사하고, 코드로 같은 이력서를 받는다",
+    "status": "passed",
+    "ms": 29781
+   },
+   {
+    "file": "share.spec.ts",
+    "title": "잘못된 도전 코드는 이유를 말한다",
+    "status": "passed",
+    "ms": 491
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "1440×900: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "skipped",
+    "ms": 83,
+    "note": "다른 기기 설정에서 확인"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "1366×768: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "skipped",
+    "ms": 75,
+    "note": "다른 기기 설정에서 확인"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "1024×768: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "skipped",
+    "ms": 84,
+    "note": "다른 기기 설정에서 확인"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "768×1024: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "skipped",
+    "ms": 78,
+    "note": "다른 기기 설정에서 확인"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "390×844: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "passed",
+    "ms": 18096,
+    "note": "54"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "375×812: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "passed",
+    "ms": 112228,
+    "note": "95"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "360×740: 가로 넘침 없음, 버튼 글자 잘림 없음, 누르는 곳 44px",
+    "status": "passed",
+    "ms": 112093,
+    "note": "95"
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "작은 휴대폰의 어느 높이에서도 사무실이 그려진다",
+    "status": "passed",
+    "ms": 5528
+   },
+   {
+    "file": "small-screen.spec.ts",
+    "title": "휴대폰을 눕히면 무대를 접고 서류에 자리를 준다",
+    "status": "passed",
+    "ms": 1807
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "폭풍 전야: 무엇이 몇 번 오는지 미리 알려 주고, 자세를 고르기 전에는 넘어가지 않는다",
+    "status": "passed",
+    "ms": 3394
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "맞대결을 직접 겨룬다: 적힌 범위의 상대와 견주고, 새로고침해도 점수가 그대로이며, 결재하면 그 결과가 남는다",
+    "status": "passed",
+    "ms": 14529
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "박수 맞추기와 불 끄기: 키보드로 끝까지 할 수 있고 점수는 바닥에서 100 사이다",
+    "status": "passed",
+    "ms": 27494
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "승부를 시작하고 새로고침하면 바닥 점수로 치고, 다시 겨룰 수 없다",
+    "status": "passed",
+    "ms": 3996
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "가로로 든 휴대폰에서도 시작과 맡기기가 한 화면에 있고, 불 끄기 아홉 칸이 엄지로 누를 만하고, 서류의 숫자가 꺾이지 않는다",
+    "status": "passed",
+    "ms": 21296
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "맡기면 55점으로 치고, 천천히를 켜도 그대로 할 수 있다",
+    "status": "passed",
+    "ms": 2956
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "동아줄: 줄마다 이번 달 통장이 어떻게 되는지 바로 보이고, 적힌 돈이 그대로 들어온다",
+    "status": "passed",
+    "ms": 6731
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "비법: 고른 것이 무대 위에 놓이고, 무엇에 듣는지 언제든 볼 수 있다",
+    "status": "passed",
+    "ms": 4890
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "더 부르기: 단추의 확률은 엔진 값이고, 한 번 부른 값은 새로고침해도 돌아오지 않는다",
+    "status": "passed",
+    "ms": 3173
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "기세가 가득 차면 악재를 없던 일로 만들 수 있다",
+    "status": "passed",
+    "ms": 3080
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "오늘의 한 판: 열두 달 안에 끝나고, 결과와 이어 한 날이 남고, 글로 복사된다",
+    "status": "passed",
+    "ms": 20075
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "악몽과 한 해짜리 판을 고를 수 있고, 도전 코드에도 담긴다",
+    "status": "passed",
+    "ms": 1459
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "급여일의 봉투: 빠듯한 달에만 나오고, 누르면 바로 넘어가며, 움직임을 끄면 나오지 않는다",
+    "status": "passed",
+    "ms": 6351
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "1.6에서 하던 판을 열면 폭풍과 맞수 없이 그때 그대로 이어진다",
+    "status": "passed",
+    "ms": 2114
+   },
+   {
+    "file": "storm.spec.ts",
+    "title": "예전 규칙으로 둔 판과 연습판은 무엇이 나오지 않는지 알려 주고, 목록에도 이름표가 붙는다",
+    "status": "passed",
+    "ms": 4092
+   }
+  ]
+ }
+}

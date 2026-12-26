@@ -1,0 +1,297 @@
+{
+ "note": "같은 덱 375팀 전수, 월 운영은 신중 봇. 정답 목록이 아니라 조합에 따라 결과가 얼마나 달라지는지 보는 자료",
+ "rows": [
+  {
+   "seed": "DAWN-1001",
+   "sector": "b2b",
+   "teams": 375,
+   "survive12": 74,
+   "survive12by": [
+    100,
+    99,
+    54
+   ],
+   "okEnd": 15,
+   "okBy": [
+    2,
+    13,
+    18
+   ],
+   "cash12": {
+    "p10": 0,
+    "mid": 1539,
+    "p90": 3407
+   },
+   "distinctEnd": 268,
+   "endings": {
+    "insolvent": 320,
+    "acquired": 49,
+    "moat": 2,
+    "bootstrap": 4
+   },
+   "withPerson": {
+    "lowest": 8,
+    "highest": 26
+   }
+  },
+  {
+   "seed": "DAWN-1001",
+   "sector": "gov",
+   "teams": 375,
+   "survive12": 98,
+   "survive12by": [
+    100,
+    100,
+    96
+   ],
+   "okEnd": 47,
+   "okBy": [
+    2,
+    30,
+    66
+   ],
+   "cash12": {
+    "p10": 532,
+    "mid": 4531,
+    "p90": 9279
+   },
+   "distinctEnd": 360,
+   "endings": {
+    "insolvent": 199,
+    "acquired": 139,
+    "publicAx": 20,
+    "bootstrap": 16,
+    "moat": 1
+   },
+   "withPerson": {
+    "lowest": 39,
+    "highest": 63
+   }
+  },
+  {
+   "seed": "DAWN-1001",
+   "sector": "consumer",
+   "teams": 375,
+   "survive12": 33,
+   "survive12by": [
+    100,
+    48,
+    10
+   ],
+   "okEnd": 8,
+   "okBy": [
+    16,
+    13,
+    3
+   ],
+   "cash12": {
+    "p10": 0,
+    "mid": 0,
+    "p90": 872
+   },
+   "distinctEnd": 78,
+   "endings": {
+    "insolvent": 345,
+    "funded": 29,
+    "acquired": 1
+   },
+   "withPerson": {
+    "lowest": 2,
+    "highest": 17
+   }
+  },
+  {
+   "seed": "WEEK-A7Q2",
+   "sector": "b2b",
+   "teams": 375,
+   "survive12": 77,
+   "survive12by": [
+    100,
+    100,
+    59
+   ],
+   "okEnd": 9,
+   "okBy": [
+    0,
+    12,
+    9
+   ],
+   "cash12": {
+    "p10": 0,
+    "mid": 531,
+    "p90": 2604
+   },
+   "distinctEnd": 208,
+   "endings": {
+    "insolvent": 342,
+    "acquired": 33
+   },
+   "withPerson": {
+    "lowest": 0,
+    "highest": 18
+   }
+  },
+  {
+   "seed": "WEEK-A7Q2",
+   "sector": "gov",
+   "teams": 375,
+   "survive12": 97,
+   "survive12by": [
+    100,
+    100,
+    95
+   ],
+   "okEnd": 26,
+   "okBy": [
+    2,
+    26,
+    31
+   ],
+   "cash12": {
+    "p10": 1229,
+    "mid": 4054,
+    "p90": 7567
+   },
+   "distinctEnd": 364,
+   "endings": {
+    "insolvent": 277,
+    "acquired": 96,
+    "bootstrap": 2
+   },
+   "withPerson": {
+    "lowest": 18,
+    "highest": 47
+   }
+  },
+  {
+   "seed": "WEEK-A7Q2",
+   "sector": "consumer",
+   "teams": 375,
+   "survive12": 70,
+   "survive12by": [
+    100,
+    95,
+    49
+   ],
+   "okEnd": 25,
+   "okBy": [
+    2,
+    38,
+    22
+   ],
+   "cash12": {
+    "p10": 0,
+    "mid": 364,
+    "p90": 6449
+   },
+   "distinctEnd": 183,
+   "endings": {
+    "insolvent": 282,
+    "funded": 71,
+    "acquired": 22
+   },
+   "withPerson": {
+    "lowest": 15,
+    "highest": 43
+   }
+  },
+  {
+   "seed": "WEEK-F9H3",
+   "sector": "b2b",
+   "teams": 375,
+   "survive12": 49,
+   "survive12by": [
+    100,
+    99,
+    9
+   ],
+   "okEnd": 19,
+   "okBy": [
+    49,
+    36,
+    3
+   ],
+   "cash12": {
+    "p10": 0,
+    "mid": 160,
+    "p90": 2832
+   },
+   "distinctEnd": 128,
+   "endings": {
+    "insolvent": 303,
+    "acquired": 65,
+    "moat": 2,
+    "bootstrap": 5
+   },
+   "withPerson": {
+    "lowest": 9,
+    "highest": 25
+   }
+  },
+  {
+   "seed": "WEEK-F9H3",
+   "sector": "gov",
+   "teams": 375,
+   "survive12": 98,
+   "survive12by": [
+    100,
+    100,
+    97
+   ],
+   "okEnd": 51,
+   "okBy": [
+    11,
+    37,
+    69
+   ],
+   "cash12": {
+    "p10": 0,
+    "mid": 2623,
+    "p90": 6104
+   },
+   "distinctEnd": 341,
+   "endings": {
+    "acquired": 111,
+    "bootstrap": 44,
+    "insolvent": 182,
+    "publicAx": 38
+   },
+   "withPerson": {
+    "lowest": 47,
+    "highest": 74
+   }
+  },
+  {
+   "seed": "WEEK-F9H3",
+   "sector": "consumer",
+   "teams": 375,
+   "survive12": 34,
+   "survive12by": [
+    100,
+    66,
+    2
+   ],
+   "okEnd": 6,
+   "okBy": [
+    11,
+    15,
+    0
+   ],
+   "cash12": {
+    "p10": 0,
+    "mid": 0,
+    "p90": 1465
+   },
+   "distinctEnd": 72,
+   "endings": {
+    "insolvent": 351,
+    "funded": 13,
+    "acquired": 11
+   },
+   "withPerson": {
+    "lowest": 2,
+    "highest": 10
+   }
+  }
+ ]
+}

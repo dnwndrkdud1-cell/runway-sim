@@ -1,0 +1,3780 @@
+{
+ "note": "정책 봇의 결과다. 사람의 플레이 결과도, 실제 창업 생존율도 아니다.",
+ "engine": "2.0.1",
+ "node": "v22.24.0",
+ "seedsMain": 1000,
+ "seedsSide": 300,
+ "seconds": 357,
+ "target": {
+  "random": [
+   5,
+   20
+  ],
+  "balanced": [
+   35,
+   60
+  ],
+  "expert": [
+   65,
+   85
+  ]
+ },
+ "main": {
+  "random": {
+   "games": 1000,
+   "survive12": 42.4,
+   "survive60": 0.6,
+   "acquired": 1.1,
+   "nonFail": 1.7,
+   "medianDeath": 11,
+   "failByYear": [
+    57.6,
+    79.5,
+    68.2,
+    42.9,
+    30
+   ],
+   "waveWon": [
+    19.1,
+    22.7,
+    25,
+    14.3
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 41812,
+   "lastYearRevenue": 36592,
+   "score": 190,
+   "noInvestSurvivors": 0,
+   "investedInsolvent": 28,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 983,
+    "acquired": 11,
+    "funded": 5,
+    "publicAx": 1
+   },
+   "sector": {
+    "consumer": {
+     "games": 200,
+     "nonFail": 0,
+     "medianEnd": 10
+    },
+    "b2b": {
+     "games": 200,
+     "nonFail": 2,
+     "medianEnd": 12
+    },
+    "gov": {
+     "games": 200,
+     "nonFail": 5,
+     "medianEnd": 15
+    },
+    "mfg": {
+     "games": 200,
+     "nonFail": 0,
+     "medianEnd": 12
+    },
+    "research": {
+     "games": 200,
+     "nonFail": 1.5,
+     "medianEnd": 11
+    }
+   },
+   "storm": {
+    "duels": 1.1,
+    "won": 21.5,
+    "ropes": 1.1,
+    "held": 0.83,
+    "stood": 98.7,
+    "back": 20.2,
+    "backLived": 2,
+    "relics": 1.9,
+    "ults": 0.8,
+    "races": 23.1
+   }
+  },
+  "balanced": {
+   "games": 1000,
+   "survive12": 99,
+   "survive60": 38.1,
+   "acquired": 28.7,
+   "nonFail": 66.6,
+   "medianDeath": 29,
+   "failByYear": [
+    1,
+    11.4,
+    11.7,
+    10.7,
+    10.8
+   ],
+   "waveWon": [
+    28.7,
+    42.9,
+    44.2,
+    36.5
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 25207,
+   "lastYearRevenue": 54016,
+   "score": 678,
+   "noInvestSurvivors": 261,
+   "investedInsolvent": 18,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 334,
+    "acquired": 287,
+    "funded": 67,
+    "research": 99,
+    "bootstrap": 75,
+    "recurring": 45,
+    "moat": 74,
+    "publicAx": 18,
+    "steady": 1
+   },
+   "sector": {
+    "consumer": {
+     "games": 200,
+     "nonFail": 65.5,
+     "medianEnd": 60
+    },
+    "b2b": {
+     "games": 200,
+     "nonFail": 74.5,
+     "medianEnd": 47
+    },
+    "gov": {
+     "games": 200,
+     "nonFail": 45,
+     "medianEnd": 33
+    },
+    "mfg": {
+     "games": 200,
+     "nonFail": 70.5,
+     "medianEnd": 46
+    },
+    "research": {
+     "games": 200,
+     "nonFail": 77.5,
+     "medianEnd": 60
+    }
+   },
+   "storm": {
+    "duels": 3.6,
+    "won": 37.7,
+    "ropes": 0.96,
+    "held": 0.96,
+    "stood": 48.8,
+    "back": 82.5,
+    "backLived": 39.3,
+    "relics": 4.6,
+    "ults": 3.4,
+    "races": 35.7
+   }
+  },
+  "expert": {
+   "games": 1000,
+   "survive12": 100,
+   "survive60": 83.7,
+   "acquired": 11.8,
+   "nonFail": 95.4,
+   "medianDeath": 34,
+   "failByYear": [
+    0,
+    1.1,
+    2,
+    1,
+    0.8
+   ],
+   "waveWon": [
+    26,
+    58.4,
+    59.9,
+    64.8
+   ],
+   "minCashSurvivors": 828,
+   "cashSurvivors": 67324,
+   "lastYearRevenue": 95750,
+   "score": 904,
+   "noInvestSurvivors": 4,
+   "investedInsolvent": 12,
+   "moneyErrors": 0,
+   "endings": {
+    "funded": 147,
+    "moat": 206,
+    "research": 122,
+    "recurring": 159,
+    "publicAx": 151,
+    "acquired": 118,
+    "steady": 50,
+    "insolvent": 46,
+    "bootstrap": 1
+   },
+   "sector": {
+    "consumer": {
+     "games": 200,
+     "nonFail": 96.5,
+     "medianEnd": 60
+    },
+    "b2b": {
+     "games": 200,
+     "nonFail": 98,
+     "medianEnd": 60
+    },
+    "gov": {
+     "games": 200,
+     "nonFail": 96,
+     "medianEnd": 60
+    },
+    "mfg": {
+     "games": 200,
+     "nonFail": 95.5,
+     "medianEnd": 60
+    },
+    "research": {
+     "games": 200,
+     "nonFail": 91,
+     "medianEnd": 60
+    }
+   },
+   "storm": {
+    "duels": 4.6,
+    "won": 78,
+    "ropes": 0.32,
+    "held": 0.32,
+    "stood": 9.3,
+    "back": 99,
+    "backLived": 51.6,
+    "relics": 5.6,
+    "ults": 4.6,
+    "races": 46.9
+   }
+  }
+ },
+ "pairs": {
+  "신중 대 무작위": {
+   "longer": 96.6,
+   "same": 1,
+   "shorter": 2.4
+  },
+  "숙련 대 신중": {
+   "longer": 32.9,
+   "same": 64.5,
+   "shorter": 2.6
+  }
+ },
+ "others": {
+  "specialist": {
+   "games": 300,
+   "survive12": 90.7,
+   "survive60": 11.3,
+   "acquired": 27.7,
+   "nonFail": 38.7,
+   "medianDeath": 20,
+   "failByYear": [
+    9.3,
+    33.8,
+    24,
+    17.3,
+    20.8
+   ],
+   "waveWon": [
+    19.6,
+    33.8,
+    41.8,
+    40
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 17098,
+   "lastYearRevenue": 52891,
+   "score": 408,
+   "noInvestSurvivors": 32,
+   "investedInsolvent": 3,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 184,
+    "acquired": 83,
+    "bootstrap": 8,
+    "funded": 1,
+    "research": 12,
+    "moat": 6,
+    "publicAx": 4,
+    "recurring": 2
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 15,
+     "medianEnd": 17
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 41.7,
+     "medianEnd": 25
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 46.7,
+     "medianEnd": 30
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 48.3,
+     "medianEnd": 30
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 41.7,
+     "medianEnd": 25
+    }
+   },
+   "storm": {
+    "duels": 2.5,
+    "won": 38.8,
+    "ropes": 1.31,
+    "held": 1.31,
+    "stood": 73.3,
+    "back": 75.5,
+    "backLived": 23.2,
+    "relics": 3.4,
+    "ults": 2.5,
+    "races": 45
+   }
+  },
+  "bootstrap": {
+   "games": 300,
+   "survive12": 100,
+   "survive60": 6.3,
+   "acquired": 25.7,
+   "nonFail": 32,
+   "medianDeath": 25,
+   "failByYear": [
+    0,
+    32.7,
+    49.5,
+    20.5,
+    10.7
+   ],
+   "waveWon": [
+    22.7,
+    38.8,
+    53.6,
+    36.8
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 22128,
+   "lastYearRevenue": 57980,
+   "score": 293,
+   "noInvestSurvivors": 19,
+   "investedInsolvent": 0,
+   "moneyErrors": 0,
+   "endings": {
+    "recurring": 14,
+    "insolvent": 204,
+    "research": 1,
+    "acquired": 77,
+    "bootstrap": 3,
+    "moat": 1
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 45,
+     "medianEnd": 26
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 30,
+     "medianEnd": 26
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 31.7,
+     "medianEnd": 26
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 35,
+     "medianEnd": 27
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 18.3,
+     "medianEnd": 27
+    }
+   },
+   "storm": {
+    "duels": 2.5,
+    "won": 73.1,
+    "ropes": 1.58,
+    "held": 1.58,
+    "stood": 84.3,
+    "back": 100,
+    "backLived": 19.4,
+    "relics": 3.4,
+    "ults": 2.1,
+    "races": 7.9
+   }
+  },
+  "growth": {
+   "games": 300,
+   "survive12": 82.3,
+   "survive60": 67.3,
+   "acquired": 6.3,
+   "nonFail": 73.7,
+   "medianDeath": 11,
+   "failByYear": [
+    17.7,
+    10.5,
+    0,
+    0,
+    0
+   ],
+   "waveWon": [
+    57.7,
+    78.9,
+    72.4,
+    68.3
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 172642,
+   "lastYearRevenue": 189895,
+   "score": 915,
+   "noInvestSurvivors": 0,
+   "investedInsolvent": 7,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 79,
+    "publicAx": 52,
+    "moat": 66,
+    "funded": 24,
+    "acquired": 19,
+    "recurring": 33,
+    "research": 27
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 58.3,
+     "medianEnd": 60
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 81.7,
+     "medianEnd": 60
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 96.7,
+     "medianEnd": 60
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 80,
+     "medianEnd": 60
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 51.7,
+     "medianEnd": 24
+    }
+   },
+   "storm": {
+    "duels": 3.8,
+    "won": 88.1,
+    "ropes": 1.02,
+    "held": 1.02,
+    "stood": 59.3,
+    "back": 71.4,
+    "backLived": 79.8,
+    "relics": 4.7,
+    "ults": 4.5,
+    "races": 95.7
+   }
+  },
+  "service": {
+   "games": 300,
+   "survive12": 100,
+   "survive60": 48.7,
+   "acquired": 32.7,
+   "nonFail": 81.3,
+   "medianDeath": 31,
+   "failByYear": [
+    0,
+    2,
+    11.6,
+    7.1,
+    3.1
+   ],
+   "waveWon": [
+    50.7,
+    62.2,
+    65.6,
+    66.9
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 42583,
+   "lastYearRevenue": 111108,
+   "score": 771,
+   "noInvestSurvivors": 146,
+   "investedInsolvent": 0,
+   "moneyErrors": 0,
+   "endings": {
+    "recurring": 51,
+    "insolvent": 56,
+    "acquired": 98,
+    "research": 30,
+    "publicAx": 25,
+    "bootstrap": 17,
+    "moat": 23
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 96.7,
+     "medianEnd": 60
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 78.3,
+     "medianEnd": 36
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 80,
+     "medianEnd": 34
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 73.3,
+     "medianEnd": 48
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 78.3,
+     "medianEnd": 60
+    }
+   },
+   "storm": {
+    "duels": 3.8,
+    "won": 79.1,
+    "ropes": 0.73,
+    "held": 0.73,
+    "stood": 23.7,
+    "back": 100,
+    "backLived": 23.9,
+    "relics": 4.8,
+    "ults": 3.9,
+    "races": 57.3
+   }
+  },
+  "vc": {
+   "games": 300,
+   "survive12": 99.3,
+   "survive60": 34.7,
+   "acquired": 19.7,
+   "nonFail": 54.3,
+   "medianDeath": 24,
+   "failByYear": [
+    0.7,
+    23.5,
+    24.2,
+    7.1,
+    2.7
+   ],
+   "waveWon": [
+    15.5,
+    24.6,
+    34.8,
+    45.7
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 60304,
+   "lastYearRevenue": 123476,
+   "score": 532,
+   "noInvestSurvivors": 0,
+   "investedInsolvent": 60,
+   "moneyErrors": 0,
+   "endings": {
+    "funded": 46,
+    "insolvent": 137,
+    "acquired": 59,
+    "research": 12,
+    "recurring": 28,
+    "publicAx": 6,
+    "moat": 12
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 91.7,
+     "medianEnd": 60
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 38.3,
+     "medianEnd": 29
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 45,
+     "medianEnd": 28
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 56.7,
+     "medianEnd": 33
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 40,
+     "medianEnd": 28
+    }
+   },
+   "storm": {
+    "duels": 3.2,
+    "won": 81.3,
+    "ropes": 1.5,
+    "held": 1.5,
+    "stood": 72,
+    "back": 100,
+    "backLived": 36.6,
+    "relics": 4.2,
+    "ults": 3.2,
+    "races": 43.1
+   }
+  }
+ },
+ "levels": {
+  "story": {
+   "random": {
+    "games": 300,
+    "survive12": 53.7,
+    "survive60": 1.7,
+    "acquired": 4.3,
+    "nonFail": 6,
+    "medianDeath": 13,
+    "failByYear": [
+     46.3,
+     67.7,
+     51.9,
+     42.9,
+     16.7
+    ],
+    "waveWon": [
+     35,
+     13.3,
+     0,
+     16.7
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 26346,
+    "lastYearRevenue": 8520,
+    "score": 217,
+    "noInvestSurvivors": 0,
+    "investedInsolvent": 10,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 282,
+     "acquired": 13,
+     "funded": 4,
+     "research": 1
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 1.7,
+      "medianEnd": 10
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 5,
+      "medianEnd": 13
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 10,
+      "medianEnd": 23
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 5,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 8.3,
+      "medianEnd": 14
+     }
+    },
+    "storm": {
+     "duels": 1.3,
+     "won": 54.2,
+     "ropes": 1.16,
+     "held": 0.86,
+     "stood": 96,
+     "back": 32.1,
+     "backLived": 6.3,
+     "relics": 2.2,
+     "ults": 1.1,
+     "races": 41.7
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 100,
+    "survive60": 69.7,
+    "acquired": 17,
+    "nonFail": 86.7,
+    "medianDeath": 35,
+    "failByYear": [
+     0,
+     2.7,
+     4.9,
+     5.4,
+     2.3
+    ],
+    "waveWon": [
+     63.8,
+     67.5,
+     65,
+     53.3
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 52597,
+    "lastYearRevenue": 76026,
+    "score": 863,
+    "noInvestSurvivors": 146,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "recurring": 51,
+     "bootstrap": 49,
+     "publicAx": 7,
+     "insolvent": 40,
+     "research": 47,
+     "acquired": 51,
+     "moat": 44,
+     "funded": 10,
+     "steady": 1
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 60
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 91.7,
+      "medianEnd": 60
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 53.3,
+      "medianEnd": 35
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 96.7,
+      "medianEnd": 60
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 93.3,
+      "medianEnd": 60
+     }
+    },
+    "storm": {
+     "duels": 4.4,
+     "won": 83.6,
+     "ropes": 0.58,
+     "held": 0.58,
+     "stood": 30.7,
+     "back": 100,
+     "backLived": 56.5,
+     "relics": 5.3,
+     "ults": 4.3,
+     "races": 80.2
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 100,
+    "survive60": 92.7,
+    "acquired": 5,
+    "nonFail": 97.7,
+    "medianDeath": 33,
+    "failByYear": [
+     0,
+     0,
+     1.4,
+     1.1,
+     0
+    ],
+    "waveWon": [
+     53.3,
+     82.6,
+     79.2,
+     76.6
+    ],
+    "minCashSurvivors": 1880,
+    "cashSurvivors": 110262,
+    "lastYearRevenue": 134806,
+    "score": 937,
+    "noInvestSurvivors": 3,
+    "investedInsolvent": 4,
+    "moneyErrors": 0,
+    "endings": {
+     "recurring": 58,
+     "funded": 10,
+     "publicAx": 51,
+     "moat": 88,
+     "research": 53,
+     "bootstrap": 2,
+     "acquired": 15,
+     "steady": 16,
+     "insolvent": 7
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 60
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 91.7,
+      "medianEnd": 60
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 60
+     }
+    },
+    "storm": {
+     "duels": 4.8,
+     "won": 99.6,
+     "ropes": 0.12,
+     "held": 0.12,
+     "stood": 2.7,
+     "back": 100,
+     "backLived": 12.5,
+     "relics": 5.8,
+     "ults": 4.8,
+     "races": 84.9
+    }
+   }
+  },
+  "hard": {
+   "random": {
+    "games": 300,
+    "survive12": 37.3,
+    "survive60": 0,
+    "acquired": 0.3,
+    "nonFail": 0.3,
+    "medianDeath": 11,
+    "failByYear": [
+     62.7,
+     88.4,
+     91.7,
+     0,
+     100
+    ],
+    "waveWon": [
+     42.9,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 0,
+    "lastYearRevenue": 0,
+    "score": 184,
+    "noInvestSurvivors": 0,
+    "investedInsolvent": 6,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 299,
+     "acquired": 1
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 10
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 1.7,
+      "medianEnd": 13
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 11
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 11
+     }
+    },
+    "storm": {
+     "duels": 0.9,
+     "won": 17.9,
+     "ropes": 1.02,
+     "held": 0.76,
+     "stood": 99.7,
+     "back": 15.7,
+     "backLived": 0,
+     "relics": 1.8,
+     "ults": 0.7,
+     "races": 20.5
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 96.3,
+    "survive60": 15,
+    "acquired": 33.3,
+    "nonFail": 47.7,
+    "medianDeath": 24,
+    "failByYear": [
+     3.7,
+     23.5,
+     18.5,
+     20.2,
+     23.9
+    ],
+    "waveWon": [
+     22.8,
+     27.9,
+     26,
+     23.5
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 16730,
+    "lastYearRevenue": 47835,
+    "score": 483,
+    "noInvestSurvivors": 31,
+    "investedInsolvent": 11,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 157,
+     "acquired": 100,
+     "bootstrap": 10,
+     "publicAx": 3,
+     "moat": 4,
+     "research": 12,
+     "funded": 12,
+     "recurring": 2
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 38.3,
+      "medianEnd": 24
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 48.3,
+      "medianEnd": 30
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 51.7,
+      "medianEnd": 39
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 45,
+      "medianEnd": 33
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 55,
+      "medianEnd": 31
+     }
+    },
+    "storm": {
+     "duels": 3,
+     "won": 21.2,
+     "ropes": 0.88,
+     "held": 0.88,
+     "stood": 67.3,
+     "back": 72.5,
+     "backLived": 32.9,
+     "relics": 3.9,
+     "ults": 2.7,
+     "races": 31
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 100,
+    "survive60": 66,
+    "acquired": 22,
+    "nonFail": 88,
+    "medianDeath": 30,
+    "failByYear": [
+     0,
+     1.7,
+     7.5,
+     3.6,
+     1
+    ],
+    "waveWon": [
+     16.5,
+     39.7,
+     45.2,
+     49.7
+    ],
+    "minCashSurvivors": 362,
+    "cashSurvivors": 45628,
+    "lastYearRevenue": 75507,
+    "score": 846,
+    "noInvestSurvivors": 0,
+    "investedInsolvent": 15,
+    "moneyErrors": 0,
+    "endings": {
+     "funded": 76,
+     "acquired": 66,
+     "publicAx": 44,
+     "recurring": 25,
+     "steady": 15,
+     "moat": 24,
+     "insolvent": 36,
+     "research": 14
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 90,
+      "medianEnd": 60
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 90,
+      "medianEnd": 60
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 91.7,
+      "medianEnd": 60
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 90,
+      "medianEnd": 60
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 78.3,
+      "medianEnd": 60
+     }
+    },
+    "storm": {
+     "duels": 4.2,
+     "won": 61.2,
+     "ropes": 0.44,
+     "held": 0.44,
+     "stood": 20,
+     "back": 94,
+     "backLived": 43.9,
+     "relics": 5.2,
+     "ults": 4,
+     "races": 32.4
+    }
+   }
+  },
+  "nightmare": {
+   "random": {
+    "games": 300,
+    "survive12": 15.3,
+    "survive60": 0,
+    "acquired": 0,
+    "nonFail": 0,
+    "medianDeath": 9,
+    "failByYear": [
+     84.7,
+     95.7,
+     100,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 0,
+    "lastYearRevenue": 0,
+    "score": 146,
+    "noInvestSurvivors": 0,
+    "investedInsolvent": 3,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 300
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 9
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 9
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 10
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 9
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 9
+     }
+    },
+    "storm": {
+     "duels": 0.7,
+     "won": 8.4,
+     "ropes": 1,
+     "held": 0.77,
+     "stood": 3,
+     "back": 11.1,
+     "backLived": 0,
+     "relics": 1.5,
+     "ults": 0.3,
+     "races": 8.6
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 79.7,
+    "survive60": 0.7,
+    "acquired": 12.3,
+    "nonFail": 12.7,
+    "medianDeath": 18,
+    "failByYear": [
+     20.3,
+     62.8,
+     43.6,
+     65.2,
+     25
+    ],
+    "waveWon": [
+     17.9,
+     21.7,
+     12.5,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 4064,
+    "lastYearRevenue": 28696,
+    "score": 289,
+    "noInvestSurvivors": 2,
+    "investedInsolvent": 6,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 262,
+     "acquired": 37,
+     "bootstrap": 1
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 12
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 8.3,
+      "medianEnd": 19
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 41.7,
+      "medianEnd": 25
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 10,
+      "medianEnd": 22
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 3.3,
+      "medianEnd": 18
+     }
+    },
+    "storm": {
+     "duels": 1.8,
+     "won": 10.6,
+     "ropes": 0.96,
+     "held": 0.96,
+     "stood": 11.3,
+     "back": 47.1,
+     "backLived": 6.3,
+     "relics": 2.7,
+     "ults": 1.5,
+     "races": 25.3
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 99.3,
+    "survive60": 26.3,
+    "acquired": 22.3,
+    "nonFail": 48.3,
+    "medianDeath": 22,
+    "failByYear": [
+     0.7,
+     32.2,
+     20.4,
+     12,
+     6.9
+    ],
+    "waveWon": [
+     7.6,
+     16.2,
+     34.8,
+     40
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 33303,
+    "lastYearRevenue": 57081,
+    "score": 456,
+    "noInvestSurvivors": 0,
+    "investedInsolvent": 58,
+    "moneyErrors": 0,
+    "endings": {
+     "acquired": 67,
+     "insolvent": 155,
+     "funded": 40,
+     "publicAx": 26,
+     "moat": 4,
+     "research": 2,
+     "steady": 4,
+     "recurring": 2
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 18.3,
+      "medianEnd": 23
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 55,
+      "medianEnd": 27
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 75,
+      "medianEnd": 60
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 53.3,
+      "medianEnd": 32
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 40,
+      "medianEnd": 25
+     }
+    },
+    "storm": {
+     "duels": 3,
+     "won": 40.2,
+     "ropes": 0.77,
+     "held": 0.77,
+     "stood": 6.7,
+     "back": 70,
+     "backLived": 35.7,
+     "relics": 3.9,
+     "ults": 2.6,
+     "races": 15.7
+    }
+   }
+  }
+ },
+ "short": {
+  "story": {
+   "random": {
+    "games": 300,
+    "survive12": 36.7,
+    "survive60": 36.7,
+    "acquired": 0,
+    "nonFail": 36.7,
+    "medianDeath": 10,
+    "failByYear": [
+     63.3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 2050,
+    "lastYearRevenue": 9715,
+    "score": 476,
+    "noInvestSurvivors": 110,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 190,
+     "oneYear": 110
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 21.7,
+      "medianEnd": 10
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 40,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 55,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 38.3,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 28.3,
+      "medianEnd": 12
+     }
+    },
+    "storm": {
+     "duels": 1.8,
+     "won": 59,
+     "ropes": 0.86,
+     "held": 0.63,
+     "stood": 58.3,
+     "back": 29.5,
+     "backLived": 64,
+     "relics": 2.7,
+     "ults": 0.9,
+     "races": 47.4
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 83,
+    "survive60": 83,
+    "acquired": 0,
+    "nonFail": 83,
+    "medianDeath": 12,
+    "failByYear": [
+     17,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 867,
+    "cashSurvivors": 3358,
+    "lastYearRevenue": 17750,
+    "score": 725,
+    "noInvestSurvivors": 249,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 51,
+     "oneYear": 249
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 58.3,
+      "medianEnd": 12
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 93.3,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 95,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 85,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 83.3,
+      "medianEnd": 12
+     }
+    },
+    "storm": {
+     "duels": 2,
+     "won": 84.7,
+     "ropes": 0.32,
+     "held": 0.32,
+     "stood": 11.3,
+     "back": 100,
+     "backLived": 100,
+     "relics": 3,
+     "ults": 1,
+     "races": 90
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 94.7,
+    "survive60": 94.7,
+    "acquired": 0,
+    "nonFail": 94.7,
+    "medianDeath": 12,
+    "failByYear": [
+     5.3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 2663,
+    "cashSurvivors": 4387,
+    "lastYearRevenue": 13949,
+    "score": 690,
+    "noInvestSurvivors": 283,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 16,
+     "oneYear": 284
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 78.3,
+      "medianEnd": 12
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 12
+     }
+    },
+    "storm": {
+     "duels": 2,
+     "won": 99.7,
+     "ropes": 0.06,
+     "held": 0.06,
+     "stood": 0,
+     "back": 0,
+     "backLived": 0,
+     "relics": 3,
+     "ults": 1,
+     "races": 79
+    }
+   }
+  },
+  "normal": {
+   "random": {
+    "games": 300,
+    "survive12": 15.3,
+    "survive60": 15.3,
+    "acquired": 0,
+    "nonFail": 15.3,
+    "medianDeath": 10,
+    "failByYear": [
+     84.7,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 1347,
+    "lastYearRevenue": 8063,
+    "score": 377,
+    "noInvestSurvivors": 46,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 254,
+     "oneYear": 46
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 6.7,
+      "medianEnd": 8
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 18.3,
+      "medianEnd": 11
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 33.3,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 11.7,
+      "medianEnd": 10
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 6.7,
+      "medianEnd": 11
+     }
+    },
+    "storm": {
+     "duels": 1.6,
+     "won": 25.2,
+     "ropes": 0.95,
+     "held": 0.72,
+     "stood": 74,
+     "back": 17.7,
+     "backLived": 35,
+     "relics": 2.5,
+     "ults": 0.8,
+     "races": 19.8
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 66,
+    "survive60": 66,
+    "acquired": 0,
+    "nonFail": 66,
+    "medianDeath": 12,
+    "failByYear": [
+     34,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 2092,
+    "lastYearRevenue": 14128,
+    "score": 621,
+    "noInvestSurvivors": 198,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 102,
+     "oneYear": 198
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 53.3,
+      "medianEnd": 12
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 73.3,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 83.3,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 66.7,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 53.3,
+      "medianEnd": 12
+     }
+    },
+    "storm": {
+     "duels": 2,
+     "won": 36.3,
+     "ropes": 0.68,
+     "held": 0.68,
+     "stood": 19.7,
+     "back": 81.7,
+     "backLived": 87.5,
+     "relics": 3,
+     "ults": 1.1,
+     "races": 51.7
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 78.3,
+    "survive60": 78.3,
+    "acquired": 0,
+    "nonFail": 78.3,
+    "medianDeath": 12,
+    "failByYear": [
+     21.7,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 890,
+    "cashSurvivors": 3051,
+    "lastYearRevenue": 10760,
+    "score": 602,
+    "noInvestSurvivors": 235,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 65,
+     "oneYear": 235
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 36.7,
+      "medianEnd": 12
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 88.3,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 95,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 85,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 86.7,
+      "medianEnd": 12
+     }
+    },
+    "storm": {
+     "duels": 2,
+     "won": 78.5,
+     "ropes": 0.32,
+     "held": 0.32,
+     "stood": 0.7,
+     "back": 100,
+     "backLived": 100,
+     "relics": 3,
+     "ults": 1,
+     "races": 27.7
+    }
+   }
+  },
+  "hard": {
+   "random": {
+    "games": 300,
+    "survive12": 8.7,
+    "survive60": 8.7,
+    "acquired": 0,
+    "nonFail": 8.7,
+    "medianDeath": 9,
+    "failByYear": [
+     91.3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 1263,
+    "lastYearRevenue": 9360,
+    "score": 327,
+    "noInvestSurvivors": 26,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 274,
+     "oneYear": 26
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 5,
+      "medianEnd": 8
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 6.7,
+      "medianEnd": 10
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 16.7,
+      "medianEnd": 11
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 6.7,
+      "medianEnd": 9
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 8.3,
+      "medianEnd": 10
+     }
+    },
+    "storm": {
+     "duels": 1.5,
+     "won": 14.4,
+     "ropes": 0.98,
+     "held": 0.77,
+     "stood": 85,
+     "back": 14.2,
+     "backLived": 18.9,
+     "relics": 2.3,
+     "ults": 0.7,
+     "races": 13.8
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 54.7,
+    "survive60": 54.7,
+    "acquired": 0,
+    "nonFail": 54.7,
+    "medianDeath": 12,
+    "failByYear": [
+     45.3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 1574,
+    "lastYearRevenue": 11795,
+    "score": 555,
+    "noInvestSurvivors": 164,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 136,
+     "oneYear": 164
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 30,
+      "medianEnd": 12
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 63.3,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 80,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 55,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 45,
+      "medianEnd": 12
+     }
+    },
+    "storm": {
+     "duels": 2,
+     "won": 17.9,
+     "ropes": 0.85,
+     "held": 0.85,
+     "stood": 30.7,
+     "back": 62.9,
+     "backLived": 61,
+     "relics": 3,
+     "ults": 1.1,
+     "races": 35.4
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 79,
+    "survive60": 79,
+    "acquired": 0,
+    "nonFail": 79,
+    "medianDeath": 12,
+    "failByYear": [
+     21,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 167,
+    "cashSurvivors": 2205,
+    "lastYearRevenue": 9490,
+    "score": 561,
+    "noInvestSurvivors": 237,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 63,
+     "oneYear": 237
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 43.3,
+      "medianEnd": 12
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 90,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 96.7,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 81.7,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 83.3,
+      "medianEnd": 12
+     }
+    },
+    "storm": {
+     "duels": 2,
+     "won": 55.5,
+     "ropes": 0.52,
+     "held": 0.52,
+     "stood": 8.3,
+     "back": 70.4,
+     "backLived": 52.9,
+     "relics": 3,
+     "ults": 1,
+     "races": 24.6
+    }
+   }
+  },
+  "nightmare": {
+   "random": {
+    "games": 300,
+    "survive12": 2,
+    "survive60": 2,
+    "acquired": 0,
+    "nonFail": 2,
+    "medianDeath": 7,
+    "failByYear": [
+     98,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 1109,
+    "lastYearRevenue": 11379,
+    "score": 236,
+    "noInvestSurvivors": 6,
+    "investedInsolvent": 1,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 294,
+     "oneYear": 6
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 6
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 7
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 10,
+      "medianEnd": 9
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 7
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 7
+     }
+    },
+    "storm": {
+     "duels": 1.1,
+     "won": 5.9,
+     "ropes": 0.99,
+     "held": 0.75,
+     "stood": 3.3,
+     "back": 0,
+     "backLived": 0,
+     "relics": 1.7,
+     "ults": 0.3,
+     "races": 15.8
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 25.3,
+    "survive60": 25.3,
+    "acquired": 0,
+    "nonFail": 25.3,
+    "medianDeath": 10,
+    "failByYear": [
+     74.7,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 878,
+    "lastYearRevenue": 9688,
+    "score": 404,
+    "noInvestSurvivors": 76,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 224,
+     "oneYear": 76
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 1.7,
+      "medianEnd": 8
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 20,
+      "medianEnd": 11
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 76.7,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 20,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 8.3,
+      "medianEnd": 10
+     }
+    },
+    "storm": {
+     "duels": 1.7,
+     "won": 9.2,
+     "ropes": 0.94,
+     "held": 0.94,
+     "stood": 8.3,
+     "back": 36,
+     "backLived": 44.4,
+     "relics": 2.6,
+     "ults": 0.8,
+     "races": 16.9
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 56,
+    "survive60": 56,
+    "acquired": 0,
+    "nonFail": 56,
+    "medianDeath": 11,
+    "failByYear": [
+     44,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 1561,
+    "lastYearRevenue": 7943,
+    "score": 452,
+    "noInvestSurvivors": 168,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 132,
+     "oneYear": 168
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 5,
+      "medianEnd": 10
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 65,
+      "medianEnd": 12
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 86.7,
+      "medianEnd": 12
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 66.7,
+      "medianEnd": 12
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 56.7,
+      "medianEnd": 12
+     }
+    },
+    "storm": {
+     "duels": 1.9,
+     "won": 35.9,
+     "ropes": 0.79,
+     "held": 0.79,
+     "stood": 3.7,
+     "back": 81.8,
+     "backLived": 55.6,
+     "relics": 2.8,
+     "ults": 0.9,
+     "races": 7.2
+    }
+   }
+  }
+ },
+ "capitals": {
+  "3000": {
+   "random": {
+    "games": 300,
+    "survive12": 12.7,
+    "survive60": 0.3,
+    "acquired": 0,
+    "nonFail": 0.3,
+    "medianDeath": 7,
+    "failByYear": [
+     87.3,
+     89.5,
+     75,
+     0,
+     0
+    ],
+    "waveWon": [
+     0,
+     0,
+     100,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 13030,
+    "lastYearRevenue": 30583,
+    "score": 118,
+    "noInvestSurvivors": 0,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 299,
+     "funded": 1
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 6
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 8
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 1.7,
+      "medianEnd": 8
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 7
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 7
+     }
+    },
+    "storm": {
+     "duels": 0.4,
+     "won": 27,
+     "ropes": 1.05,
+     "held": 0.72,
+     "stood": 100,
+     "back": 26.1,
+     "backLived": 1.3,
+     "relics": 1.3,
+     "ults": 0.3,
+     "races": 5.7
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 96.7,
+    "survive60": 0.7,
+    "acquired": 7,
+    "nonFail": 7.7,
+    "medianDeath": 19,
+    "failByYear": [
+     3.3,
+     71.7,
+     63.6,
+     53.8,
+     50
+    ],
+    "waveWon": [
+     4.3,
+     14.3,
+     16.7,
+     0
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 13888,
+    "lastYearRevenue": 29596,
+    "score": 187,
+    "noInvestSurvivors": 2,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 277,
+     "acquired": 21,
+     "research": 1,
+     "bootstrap": 1
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 0,
+      "medianEnd": 15
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 10,
+      "medianEnd": 22
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 1.7,
+      "medianEnd": 19
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 10,
+      "medianEnd": 25
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 16.7,
+      "medianEnd": 22
+     }
+    },
+    "storm": {
+     "duels": 1.8,
+     "won": 26.4,
+     "ropes": 1.52,
+     "held": 1.52,
+     "stood": 95.7,
+     "back": 78.3,
+     "backLived": 4.4,
+     "relics": 2.7,
+     "ults": 1.4,
+     "races": 4.6
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 99.3,
+    "survive60": 35,
+    "acquired": 16.7,
+    "nonFail": 51.7,
+    "medianDeath": 22,
+    "failByYear": [
+     0.7,
+     27.2,
+     19.4,
+     11.6,
+     5.1
+    ],
+    "waveWon": [
+     6.9,
+     25,
+     37.3,
+     53.3
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 39846,
+    "lastYearRevenue": 51808,
+    "score": 488,
+    "noInvestSurvivors": 0,
+    "investedInsolvent": 34,
+    "moneyErrors": 0,
+    "endings": {
+     "funded": 39,
+     "acquired": 50,
+     "insolvent": 145,
+     "steady": 10,
+     "research": 13,
+     "recurring": 14,
+     "publicAx": 10,
+     "moat": 19
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 38.3,
+      "medianEnd": 33
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 70,
+      "medianEnd": 44
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 35,
+      "medianEnd": 29
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 60,
+      "medianEnd": 54
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 55,
+      "medianEnd": 29
+     }
+    },
+    "storm": {
+     "duels": 3.3,
+     "won": 75.1,
+     "ropes": 1.44,
+     "held": 1.44,
+     "stood": 64.7,
+     "back": 100,
+     "backLived": 25.3,
+     "relics": 4.2,
+     "ults": 2.9,
+     "races": 14
+    }
+   }
+  },
+  "30000": {
+   "random": {
+    "games": 300,
+    "survive12": 98.7,
+    "survive60": 6.3,
+    "acquired": 11.3,
+    "nonFail": 17.7,
+    "medianDeath": 26,
+    "failByYear": [
+     1.3,
+     37.2,
+     37.9,
+     48.9,
+     51.2
+    ],
+    "waveWon": [
+     12.3,
+     21.7,
+     6.8,
+     5
+    ],
+    "minCashSurvivors": 0,
+    "cashSurvivors": 12229,
+    "lastYearRevenue": 10746,
+    "score": 398,
+    "noInvestSurvivors": 3,
+    "investedInsolvent": 43,
+    "moneyErrors": 0,
+    "endings": {
+     "insolvent": 247,
+     "acquired": 34,
+     "funded": 14,
+     "bootstrap": 2,
+     "research": 1,
+     "moat": 2
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 10,
+      "medianEnd": 21
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 13.3,
+      "medianEnd": 31
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 33.3,
+      "medianEnd": 38
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 16.7,
+      "medianEnd": 30
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 15,
+      "medianEnd": 25
+     }
+    },
+    "storm": {
+     "duels": 2.6,
+     "won": 26.8,
+     "ropes": 0.97,
+     "held": 0.73,
+     "stood": 84.7,
+     "back": 29.4,
+     "backLived": 10.8,
+     "relics": 3.5,
+     "ults": 2.2,
+     "races": 31.7
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 100,
+    "survive60": 76.3,
+    "acquired": 20.3,
+    "nonFail": 96.7,
+    "medianDeath": 46,
+    "failByYear": [
+     0,
+     1,
+     0.3,
+     1.1,
+     1.2
+    ],
+    "waveWon": [
+     29.2,
+     53.8,
+     41.1,
+     36.1
+    ],
+    "minCashSurvivors": 6540,
+    "cashSurvivors": 30053,
+    "lastYearRevenue": 65790,
+    "score": 853,
+    "noInvestSurvivors": 174,
+    "investedInsolvent": 2,
+    "moneyErrors": 0,
+    "endings": {
+     "funded": 36,
+     "moat": 62,
+     "acquired": 61,
+     "bootstrap": 37,
+     "research": 47,
+     "publicAx": 28,
+     "insolvent": 10,
+     "recurring": 19
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 93.3,
+      "medianEnd": 60
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 60
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 95,
+      "medianEnd": 60
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 96.7,
+      "medianEnd": 60
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     }
+    },
+    "storm": {
+     "duels": 4.6,
+     "won": 43.1,
+     "ropes": 0.12,
+     "held": 0.12,
+     "stood": 6.3,
+     "back": 77.3,
+     "backLived": 66.7,
+     "relics": 5.6,
+     "ults": 4.5,
+     "races": 58.6
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 100,
+    "survive60": 98,
+    "acquired": 1.3,
+    "nonFail": 99.3,
+    "medianDeath": 60,
+    "failByYear": [
+     0,
+     0,
+     0,
+     0,
+     0.7
+    ],
+    "waveWon": [
+     40,
+     63.5,
+     63.2,
+     61.4
+    ],
+    "minCashSurvivors": 14118,
+    "cashSurvivors": 85755,
+    "lastYearRevenue": 119170,
+    "score": 928,
+    "noInvestSurvivors": 0,
+    "investedInsolvent": 1,
+    "moneyErrors": 0,
+    "endings": {
+     "funded": 43,
+     "moat": 83,
+     "publicAx": 59,
+     "research": 48,
+     "recurring": 51,
+     "steady": 10,
+     "acquired": 4,
+     "insolvent": 2
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 96.7,
+      "medianEnd": 60
+     }
+    },
+    "storm": {
+     "duels": 5,
+     "won": 81.3,
+     "ropes": 0.01,
+     "held": 0.01,
+     "stood": 0.7,
+     "back": 50,
+     "backLived": 0,
+     "relics": 6,
+     "ults": 5.1,
+     "races": 64
+    }
+   }
+  },
+  "100000": {
+   "random": {
+    "games": 300,
+    "survive12": 100,
+    "survive60": 51.7,
+    "acquired": 37.7,
+    "nonFail": 88.3,
+    "medianDeath": 46,
+    "failByYear": [
+     0,
+     0.3,
+     2.1,
+     5.6,
+     7.9
+    ],
+    "waveWon": [
+     8.3,
+     14.1,
+     13.3,
+     8.3
+    ],
+    "minCashSurvivors": 32607,
+    "cashSurvivors": 39181,
+    "lastYearRevenue": 12324,
+    "score": 712,
+    "noInvestSurvivors": 55,
+    "investedInsolvent": 15,
+    "moneyErrors": 0,
+    "endings": {
+     "acquired": 113,
+     "funded": 83,
+     "bootstrap": 38,
+     "insolvent": 35,
+     "moat": 14,
+     "research": 14,
+     "recurring": 2,
+     "steady": 1
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 71.7,
+      "medianEnd": 55
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 90,
+      "medianEnd": 60
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 60
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 91.7,
+      "medianEnd": 60
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 90,
+      "medianEnd": 60
+     }
+    },
+    "storm": {
+     "duels": 4.2,
+     "won": 28.5,
+     "ropes": 0.13,
+     "held": 0.1,
+     "stood": 12,
+     "back": 16.7,
+     "backLived": 33.3,
+     "relics": 5.2,
+     "ults": 3.5,
+     "races": 31.2
+    }
+   },
+   "balanced": {
+    "games": 300,
+    "survive12": 100,
+    "survive60": 99.7,
+    "acquired": 0.3,
+    "nonFail": 99.7,
+    "medianDeath": 60,
+    "failByYear": [
+     0,
+     0,
+     0,
+     0,
+     0.3
+    ],
+    "waveWon": [
+     18,
+     47.3,
+     40.7,
+     34.7
+    ],
+    "minCashSurvivors": 60108,
+    "cashSurvivors": 81693,
+    "lastYearRevenue": 74991,
+    "score": 894,
+    "noInvestSurvivors": 232,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "funded": 51,
+     "moat": 107,
+     "publicAx": 51,
+     "research": 60,
+     "bootstrap": 15,
+     "insolvent": 1,
+     "recurring": 14,
+     "acquired": 1
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 98.3,
+      "medianEnd": 60
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     }
+    },
+    "storm": {
+     "duels": 5,
+     "won": 46.1,
+     "ropes": 0,
+     "held": 0,
+     "stood": 0,
+     "back": 0,
+     "backLived": 0,
+     "relics": 6,
+     "ults": 5.2,
+     "races": 67.2
+    }
+   },
+   "expert": {
+    "games": 300,
+    "survive12": 100,
+    "survive60": 100,
+    "acquired": 0,
+    "nonFail": 100,
+    "medianDeath": 0,
+    "failByYear": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "waveWon": [
+     32.7,
+     55,
+     60.3,
+     60
+    ],
+    "minCashSurvivors": 79078,
+    "cashSurvivors": 140354,
+    "lastYearRevenue": 119640,
+    "score": 929,
+    "noInvestSurvivors": 2,
+    "investedInsolvent": 0,
+    "moneyErrors": 0,
+    "endings": {
+     "funded": 58,
+     "moat": 80,
+     "publicAx": 59,
+     "research": 47,
+     "recurring": 45,
+     "steady": 11
+    },
+    "sector": {
+     "consumer": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "b2b": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "gov": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "mfg": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     },
+     "research": {
+      "games": 60,
+      "nonFail": 100,
+      "medianEnd": 60
+     }
+    },
+    "storm": {
+     "duels": 5,
+     "won": 81.7,
+     "ropes": 0,
+     "held": 0,
+     "stood": 0,
+     "back": 0,
+     "backLived": 0,
+     "relics": 6,
+     "ults": 5.1,
+     "races": 64.9
+    }
+   }
+  }
+ },
+ "teams": {
+  "봇이 맞춘 조합": {
+   "games": 300,
+   "survive12": 98.3,
+   "survive60": 36.7,
+   "acquired": 29,
+   "nonFail": 65.7,
+   "medianDeath": 30,
+   "failByYear": [
+    1.7,
+    11.2,
+    12.4,
+    11.2,
+    11.1
+   ],
+   "waveWon": [
+    29.5,
+    42.2,
+    41.7,
+    33.6
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 26193,
+   "lastYearRevenue": 55080,
+   "score": 663,
+   "noInvestSurvivors": 72,
+   "investedInsolvent": 5,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 103,
+    "acquired": 87,
+    "funded": 24,
+    "research": 29,
+    "bootstrap": 22,
+    "recurring": 13,
+    "moat": 17,
+    "publicAx": 5
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 66.7,
+     "medianEnd": 60
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 68.3,
+     "medianEnd": 48
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 55,
+     "medianEnd": 33
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 66.7,
+     "medianEnd": 41
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 71.7,
+     "medianEnd": 59
+    }
+   },
+   "storm": {
+    "duels": 3.6,
+    "won": 39.9,
+    "ropes": 0.99,
+    "held": 0.99,
+    "stood": 50,
+    "back": 86,
+    "backLived": 36.6,
+    "relics": 4.6,
+    "ults": 3.5,
+    "races": 36.8
+   }
+  },
+  "개발 1 + 영업·기획 1": {
+   "games": 300,
+   "survive12": 99.7,
+   "survive60": 9.7,
+   "acquired": 22,
+   "nonFail": 31.7,
+   "medianDeath": 27,
+   "failByYear": [
+    0.3,
+    30.4,
+    43.4,
+    32.4,
+    15.4
+   ],
+   "waveWon": [
+    3.2,
+    16.2,
+    38.5,
+    26.7
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 16308,
+   "lastYearRevenue": 41210,
+   "score": 301,
+   "noInvestSurvivors": 8,
+   "investedInsolvent": 12,
+   "moneyErrors": 0,
+   "endings": {
+    "funded": 17,
+    "insolvent": 205,
+    "acquired": 66,
+    "research": 8,
+    "recurring": 3,
+    "publicAx": 1
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 41.7,
+     "medianEnd": 29
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 30,
+     "medianEnd": 30
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 1.7,
+     "medianEnd": 22
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 35,
+     "medianEnd": 31
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 50,
+     "medianEnd": 30
+    }
+   },
+   "storm": {
+    "duels": 2.6,
+    "won": 29.8,
+    "ropes": 1.3,
+    "held": 1.3,
+    "stood": 77.7,
+    "back": 80.4,
+    "backLived": 14.9,
+    "relics": 3.6,
+    "ults": 2.1,
+    "races": 9.5
+   }
+  },
+  "개발 1 + 영업 1 + 검증 1": {
+   "games": 300,
+   "survive12": 94.7,
+   "survive60": 28,
+   "acquired": 31.7,
+   "nonFail": 59.3,
+   "medianDeath": 24,
+   "failByYear": [
+    5.3,
+    16.2,
+    12.1,
+    9.6,
+    15.9
+   ],
+   "waveWon": [
+    32.1,
+    36.5,
+    35.6,
+    34.1
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 18618,
+   "lastYearRevenue": 51715,
+   "score": 615,
+   "noInvestSurvivors": 59,
+   "investedInsolvent": 6,
+   "moneyErrors": 0,
+   "endings": {
+    "funded": 17,
+    "insolvent": 122,
+    "bootstrap": 21,
+    "acquired": 95,
+    "publicAx": 6,
+    "research": 21,
+    "moat": 11,
+    "recurring": 7
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 46.7,
+     "medianEnd": 27
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 68.3,
+     "medianEnd": 32
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 65,
+     "medianEnd": 43
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 63.3,
+     "medianEnd": 45
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 53.3,
+     "medianEnd": 41
+    }
+   },
+   "storm": {
+    "duels": 3.3,
+    "won": 40,
+    "ropes": 1.11,
+    "held": 1.11,
+    "stood": 56.7,
+    "back": 77.7,
+    "backLived": 40.2,
+    "relics": 4.3,
+    "ults": 3.3,
+    "races": 40.5
+   }
+  },
+  "개발자만 2명": {
+   "games": 300,
+   "survive12": 99.7,
+   "survive60": 0.7,
+   "acquired": 10.7,
+   "nonFail": 11.3,
+   "medianDeath": 22,
+   "failByYear": [
+    0.3,
+    57.5,
+    70.2,
+    61.5,
+    0
+   ],
+   "waveWon": [
+    0.7,
+    14.3,
+    20,
+    0
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 17468,
+   "lastYearRevenue": 24527,
+   "score": 218,
+   "noInvestSurvivors": 1,
+   "investedInsolvent": 12,
+   "moneyErrors": 0,
+   "endings": {
+    "acquired": 32,
+    "insolvent": 266,
+    "research": 1,
+    "funded": 1
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 8.3,
+     "medianEnd": 20
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 10,
+     "medianEnd": 24
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 8.3,
+     "medianEnd": 22
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 13.3,
+     "medianEnd": 26
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 16.7,
+     "medianEnd": 22
+    }
+   },
+   "storm": {
+    "duels": 2,
+    "won": 28.3,
+    "ropes": 1.45,
+    "held": 1.45,
+    "stood": 92,
+    "back": 77.7,
+    "backLived": 4.7,
+    "relics": 2.9,
+    "ults": 1.4,
+    "races": 3.5
+   }
+  },
+  "개발자만 3명": {
+   "games": 300,
+   "survive12": 88.7,
+   "survive60": 5.3,
+   "acquired": 14.3,
+   "nonFail": 19.7,
+   "medianDeath": 19,
+   "failByYear": [
+    11.3,
+    48.5,
+    47.2,
+    36.6,
+    18.2
+   ],
+   "waveWon": [
+    7.9,
+    18.6,
+    13,
+    27.8
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 15777,
+   "lastYearRevenue": 51114,
+   "score": 291,
+   "noInvestSurvivors": 7,
+   "investedInsolvent": 15,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 241,
+    "funded": 8,
+    "acquired": 43,
+    "research": 2,
+    "bootstrap": 2,
+    "moat": 2,
+    "publicAx": 1,
+    "recurring": 1
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 23.3,
+     "medianEnd": 18
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 16.7,
+     "medianEnd": 21
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 25,
+     "medianEnd": 28
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 13.3,
+     "medianEnd": 22
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 20,
+     "medianEnd": 21
+    }
+   },
+   "storm": {
+    "duels": 2.1,
+    "won": 34.8,
+    "ropes": 1.42,
+    "held": 1.42,
+    "stood": 91,
+    "back": 70.2,
+    "backLived": 16.8,
+    "relics": 3,
+    "ults": 1.9,
+    "races": 28.9
+   }
+  },
+  "영업·기획만 2명": {
+   "games": 300,
+   "survive12": 100,
+   "survive60": 4,
+   "acquired": 12.3,
+   "nonFail": 16.3,
+   "medianDeath": 23,
+   "failByYear": [
+    0,
+    49.3,
+    54.9,
+    46.3,
+    27.8
+   ],
+   "waveWon": [
+    4.3,
+    16.3,
+    15.8,
+    41.7
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 39213,
+   "lastYearRevenue": 42246,
+   "score": 224,
+   "noInvestSurvivors": 3,
+   "investedInsolvent": 2,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 251,
+    "acquired": 37,
+    "funded": 6,
+    "recurring": 3,
+    "research": 3
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 18.3,
+     "medianEnd": 21
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 15,
+     "medianEnd": 28
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 0,
+     "medianEnd": 21
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 18.3,
+     "medianEnd": 30
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 30,
+     "medianEnd": 26
+    }
+   },
+   "storm": {
+    "duels": 2.3,
+    "won": 29.3,
+    "ropes": 1.3,
+    "held": 1.3,
+    "stood": 89.3,
+    "back": 75.1,
+    "backLived": 8,
+    "relics": 3.2,
+    "ults": 1.5,
+    "races": 6.5
+   }
+  },
+  "가장 싼 2명": {
+   "games": 300,
+   "survive12": 100,
+   "survive60": 12.7,
+   "acquired": 27.3,
+   "nonFail": 39.3,
+   "medianDeath": 27,
+   "failByYear": [
+    0,
+    23,
+    36.7,
+    27.3,
+    19.6
+   ],
+   "waveWon": [
+    5.9,
+    19.8,
+    28.3,
+    28.9
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 19119,
+   "lastYearRevenue": 41793,
+   "score": 326,
+   "noInvestSurvivors": 19,
+   "investedInsolvent": 5,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 182,
+    "research": 10,
+    "acquired": 82,
+    "funded": 16,
+    "moat": 1,
+    "bootstrap": 6,
+    "recurring": 3
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 38.3,
+     "medianEnd": 25
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 48.3,
+     "medianEnd": 32
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 10,
+     "medianEnd": 24
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 41.7,
+     "medianEnd": 36
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 58.3,
+     "medianEnd": 32
+    }
+   },
+   "storm": {
+    "duels": 2.8,
+    "won": 33.1,
+    "ropes": 1.16,
+    "held": 1.16,
+    "stood": 72.7,
+    "back": 78.2,
+    "backLived": 20.5,
+    "relics": 3.8,
+    "ults": 2.1,
+    "races": 9
+   }
+  },
+  "가장 비싼 2명": {
+   "games": 300,
+   "survive12": 100,
+   "survive60": 0,
+   "acquired": 9,
+   "nonFail": 9,
+   "medianDeath": 21,
+   "failByYear": [
+    0,
+    59.7,
+    73.7,
+    66.7,
+    66.7
+   ],
+   "waveWon": [
+    1.5,
+    6.7,
+    0,
+    0
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 0,
+   "lastYearRevenue": 0,
+   "score": 231,
+   "noInvestSurvivors": 0,
+   "investedInsolvent": 10,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 273,
+    "acquired": 27
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 8.3,
+     "medianEnd": 17
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 3.3,
+     "medianEnd": 23
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 10,
+     "medianEnd": 26
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 11.7,
+     "medianEnd": 24
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 11.7,
+     "medianEnd": 23
+    }
+   },
+   "storm": {
+    "duels": 2,
+    "won": 29.4,
+    "ropes": 1.51,
+    "held": 1.51,
+    "stood": 95.3,
+    "back": 78.2,
+    "backLived": 5.8,
+    "relics": 2.9,
+    "ults": 1.5,
+    "races": 8.8
+   }
+  },
+  "가장 비싼 3명": {
+   "games": 300,
+   "survive12": 77.3,
+   "survive60": 4,
+   "acquired": 19,
+   "nonFail": 23,
+   "medianDeath": 16,
+   "failByYear": [
+    22.7,
+    43.1,
+    28.8,
+    41.7,
+    39.1
+   ],
+   "waveWon": [
+    17.4,
+    12.2,
+    21.7,
+    25
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 10764,
+   "lastYearRevenue": 46665,
+   "score": 298,
+   "noInvestSurvivors": 8,
+   "investedInsolvent": 8,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 231,
+    "acquired": 57,
+    "publicAx": 1,
+    "research": 3,
+    "bootstrap": 4,
+    "moat": 1,
+    "funded": 3
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 8.3,
+     "medianEnd": 13
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 26.7,
+     "medianEnd": 22
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 40,
+     "medianEnd": 29
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 15,
+     "medianEnd": 23
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 25,
+     "medianEnd": 15
+    }
+   },
+   "storm": {
+    "duels": 2,
+    "won": 36.5,
+    "ropes": 1.36,
+    "held": 1.36,
+    "stood": 85,
+    "back": 64.4,
+    "backLived": 15.8,
+    "relics": 2.9,
+    "ults": 1.9,
+    "races": 43.9
+   }
+  },
+  "무작위 2~4명": {
+   "games": 300,
+   "survive12": 81.3,
+   "survive60": 10.3,
+   "acquired": 20,
+   "nonFail": 30,
+   "medianDeath": 22,
+   "failByYear": [
+    18.7,
+    27.5,
+    38.4,
+    12.9,
+    28.3
+   ],
+   "waveWon": [
+    18.7,
+    26.3,
+    25.5,
+    48.6
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 19607,
+   "lastYearRevenue": 45708,
+   "score": 288,
+   "noInvestSurvivors": 23,
+   "investedInsolvent": 4,
+   "moneyErrors": 0,
+   "endings": {
+    "acquired": 60,
+    "insolvent": 210,
+    "funded": 5,
+    "moat": 3,
+    "research": 8,
+    "publicAx": 2,
+    "recurring": 3,
+    "bootstrap": 9
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 20,
+     "medianEnd": 16
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 30,
+     "medianEnd": 27
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 35,
+     "medianEnd": 25
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 40,
+     "medianEnd": 31
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 25,
+     "medianEnd": 25
+    }
+   },
+   "storm": {
+    "duels": 2.4,
+    "won": 35.8,
+    "ropes": 1.27,
+    "held": 1.27,
+    "stood": 80,
+    "back": 60.8,
+    "backLived": 21.7,
+    "relics": 3.3,
+    "ults": 2.1,
+    "races": 30.1
+   }
+  },
+  "열 명 모두": {
+   "games": 300,
+   "survive12": 0,
+   "survive60": 0,
+   "acquired": 0,
+   "nonFail": 0,
+   "medianDeath": 5,
+   "failByYear": [
+    100,
+    0,
+    0,
+    0,
+    0
+   ],
+   "waveWon": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "minCashSurvivors": 0,
+   "cashSurvivors": 0,
+   "lastYearRevenue": 0,
+   "score": 138,
+   "noInvestSurvivors": 0,
+   "investedInsolvent": 0,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 300
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 0,
+     "medianEnd": 5
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 0,
+     "medianEnd": 5
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 0,
+     "medianEnd": 5
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 0,
+     "medianEnd": 5
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 0,
+     "medianEnd": 5
+    }
+   },
+   "storm": {
+    "duels": 0,
+    "won": 0,
+    "ropes": 1,
+    "held": 1,
+    "stood": 100,
+    "back": 8.2,
+    "backLived": 0,
+    "relics": 1,
+    "ults": 0,
+    "races": 0
+   }
+  }
+ },
+ "rich": {
+  "열 명 모두, 자본 10억": {
+   "games": 300,
+   "survive12": 100,
+   "survive60": 33.3,
+   "acquired": 16.3,
+   "nonFail": 49.7,
+   "medianDeath": 21,
+   "failByYear": [
+    0,
+    42,
+    12.7,
+    2.7,
+    1
+   ],
+   "waveWon": [
+    24.2,
+    72.6,
+    58.8,
+    49.5
+   ],
+   "minCashSurvivors": 16070,
+   "cashSurvivors": 80207,
+   "lastYearRevenue": 147072,
+   "score": 646,
+   "noInvestSurvivors": 96,
+   "investedInsolvent": 44,
+   "moneyErrors": 0,
+   "endings": {
+    "insolvent": 151,
+    "moat": 34,
+    "publicAx": 54,
+    "acquired": 49,
+    "research": 7,
+    "recurring": 3,
+    "bootstrap": 2
+   },
+   "sector": {
+    "consumer": {
+     "games": 60,
+     "nonFail": 11.7,
+     "medianEnd": 23
+    },
+    "b2b": {
+     "games": 60,
+     "nonFail": 51.7,
+     "medianEnd": 27
+    },
+    "gov": {
+     "games": 60,
+     "nonFail": 100,
+     "medianEnd": 60
+    },
+    "mfg": {
+     "games": 60,
+     "nonFail": 61.7,
+     "medianEnd": 31
+    },
+    "research": {
+     "games": 60,
+     "nonFail": 23.3,
+     "medianEnd": 20
+    }
+   },
+   "storm": {
+    "duels": 3,
+    "won": 57.8,
+    "ropes": 0.7,
+    "held": 0.7,
+    "stood": 62.3,
+    "back": 43.6,
+    "backLived": 45.1,
+    "relics": 4,
+    "ults": 3.7,
+    "races": 96.1
+   }
+  }
+ }
+}

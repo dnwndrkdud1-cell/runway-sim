@@ -1,0 +1,64 @@
+{
+  "app": "runway",
+  "schema": 1,
+  "id": "old-1",
+  "savedAt": "2026-12-20T09:00:00Z",
+  "config": {
+    "scenarioVersion": "season1-v1.0",
+    "seed": "OLDS-0001",
+    "difficulty": "normal",
+    "cash": 10000
+  },
+  "setup": {
+    "companyName": "옛날회사",
+    "sector": "b2b",
+    "context": 1,
+    "founderPoints": {
+      "SALES": 15,
+      "DOMAIN": 10,
+      "PM": 5
+    },
+    "founderPay": 250,
+    "interviews": [],
+    "samples": [],
+    "rerolls": 0,
+    "hires": [
+      {
+        "id": "RN-008@1",
+        "offer": "standard"
+      }
+    ],
+    "alloc": {
+      "founder": {
+        "build": 0,
+        "sell": 60,
+        "deliver": 20,
+        "secure": 0,
+        "care": 10,
+        "finance": 10
+      },
+      "RN-008@1": {
+        "build": 100,
+        "sell": 0,
+        "deliver": 0,
+        "secure": 0,
+        "care": 0,
+        "finance": 0
+      }
+    },
+    "priority": "balanced",
+    "side": "education",
+    "ad": 0,
+    "applyLoan": false
+  },
+  "months": [
+    {
+      "focus": "interview"
+    },
+    {},
+    {
+      "ad": 100
+    },
+    {}
+  ]
+}
