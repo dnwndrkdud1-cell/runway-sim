@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 export const CODE = 'R4-DAWN-1001-N1'
 /** 화면 오류와 외부 요청을 모두 적어 둔다 */
@@ -6,7 +6,13 @@ export function watch(page: Page) {
   const errors: string[] = [], outside: string[] = []
   page.on('pageerror', e => errors.push(String(e)))
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
-  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/127\.0\.0\.1:4173|data:|blob:|file:)/.test(u)) outside.push(u) })
+  // 다른 작업공간과 포트를 나눠도 해당 시험의 로컬 서버만 허용한다.
+  const origin = new URL(test.info().project.use.baseURL ?? 'http://127.0.0.1:4173').origin
+  page.on('request', r => {
+    const url = r.url()
+    if (/^(data:|blob:|file:)/.test(url)) return
+    if (!origin.startsWith('http://127.0.0.1:') || new URL(url).origin !== origin) outside.push(url)
+  })
   return { errors, outside }
 }
 /** 서류철의 색인표를 연다 */
