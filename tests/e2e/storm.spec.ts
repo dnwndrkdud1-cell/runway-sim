@@ -288,7 +288,14 @@ test('오늘의 한 판: 열두 달 안에 끝나고, 결과와 이어 한 날�
   await snap(page, `${info.project.name}-33-daily-end`, false)
   await btn(page, /결과 복사해서 자랑하기/).click()
   const clip = await page.evaluate(() => Promise.race([navigator.clipboard.readText().catch(() => ''), new Promise<string>(r => setTimeout(() => r(''), 800))]))
-  if (clip) { expect(clip).toContain('오늘의 한 판, 12월 28일(월) 표준'); expect(clip).toContain('#daily'); expect([...clip.split('\n')[1].replace(/\uFE0F/g, '')]).toHaveLength(12) }
+  if (clip) {
+    expect(clip).toContain('오늘의 한 판, 12월 28일(월) 표준')
+    expect(clip).toContain('#daily')
+    // Windows 클립보드의 CRLF와 다른 운영체제의 LF 모두 줄 경계로 읽는다.
+    const grid = clip.split(/\r?\n/)[1].replace(/\uFE0F/g, '')
+    expect([...grid]).toHaveLength(12)
+    info.annotations.push({ type: '일일 공유', description: (clip.includes('\r\n') ? 'CRLF' : 'LF') + ' · 12칸' })
+  }
   await btn(page, '처음 화면으로').click()
   await btn(page, /^오늘의 한 판/).click()
   await expect(sheet).toContainText('첫 판')
