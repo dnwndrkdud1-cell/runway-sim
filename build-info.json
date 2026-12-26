@@ -1,0 +1,24 @@
+{
+  "name": "RUNWAY(가칭)",
+  "version": "2.0.1",
+  "sha256": "1886f7143711e8a830cfbbac70b0596d508050684eb34f297a00bc48fd9ebacd",
+  "sizeKB": {
+    "html": 1152,
+    "htmlGzip": 457,
+    "jsGzip": 251,
+    "textGzip": 86,
+    "cssGzipWithoutFonts": 22,
+    "fonts": 94
+  },
+  "textHosts": [
+    "www.w3.org",
+    "m.korea.kr",
+    "www.mods.go.kr",
+    "hai.stanford.edu",
+    "mois.go.kr",
+    "www.law.go.kr",
+    "ecos.bok.or.kr",
+    "www.nist.gov"
+  ],
+  "externalRequests": 0
+}
