@@ -26,7 +26,7 @@ for (const bad of ['XMLHttpRequest', 'WebSocket(', 'EventSource(', 'sendBeacon',
 if (/[^.\w]fetch\(/.test(js)) problems.push('코드에 fetch 호출이 있습니다')
 if (/url\(["']?https?:/i.test(css)) problems.push('스타일이 외부 주소를 부릅니다')
 const evidence = JSON.parse(readFileSync('data/evidence.v1.json', 'utf8')).entries.map(e => new URL(e.sourceUrl).host)
-const allowed = new Set([...evidence, 'www.w3.org'])
+const allowed = new Set([...evidence, 'www.w3.org', 'kind.krx.co.kr', 'www.konantech.com', 'www.saltlux.com', 'www.sec.gov'])
 // 묶은 글은 눈으로 읽히지 않으므로 원래 자료에서 주소를 찾는다
 const source = [...readdirSync('data').map(f => `data/${f}`), ...readdirSync('src/content/roster').map(f => `src/content/roster/${f}`)].filter(f => /\.(json|ts)$/.test(f)).map(f => readFileSync(f, 'utf8')).join('\n')
 const hosts = [...new Set([...(html + source).matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map(m => m[1].toLowerCase()))]

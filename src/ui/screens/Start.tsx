@@ -85,7 +85,7 @@ export function Start({ code, daily }: { code?: string; daily?: boolean }) {
           <button type="button" aria-pressed={app.prefs.sound} onClick={() => set(a => ({ ...a, prefs: { ...a.prefs, sound: !a.prefs.sound } }))}><Icon n={app.prefs.sound ? 'sound' : 'mute'} />소리 {app.prefs.sound ? '켜짐' : '꺼짐'}</button>
         </nav>
         <claude-share />
-        <p className="tiny">인물·회사·금액은 모두 만든 이야기입니다<br />기획 세종AI연구센터 · v{ENGINE_VERSION}</p>
+        <p className="tiny">게임 속 인물과 사건은 허구입니다. 공시 비교는 별도입니다.<br />기획 세종AI연구센터 · v{ENGINE_VERSION}</p>
       </div>
       {ask === 'ranking' && <RankingSheet onClose={() => setAsk(null)} />}
       {ask === 'daily' && <DailySheet today={now} onStart={beginDaily} onClose={() => setAsk(null)} />}

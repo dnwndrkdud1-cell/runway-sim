@@ -1,3 +1,4 @@
+import { GrowthComparison } from '../components/GrowthComparison'
 import { useMemo, useState } from 'react'
 import { causalChain, knownThen, lastOf, type Impact } from '../../engine'
 import { Btn, Dock, IndexTabs, Meter, Shell, Talk } from '../components/common'
@@ -69,6 +70,7 @@ export function Autopsy() {
             <p className="sub" style={{ margin: '6px 0 8px' }}>회사 운영을 여섯 항목으로 나눈 값입니다. 사람에 대한 평가가 아닙니다.</p>
             <div className="parts">{o.parts.map(q => <Meter key={q.id} name={q.label} value={(100 * q.value) / q.max} text={`${q.value}/${q.max}`} />)}</div>
           </section>
+          <div className="sec"><GrowthComparison state={s} /></div>
           {last && <section className="sec"><h2 className="hd2">{len}개월의 질문</h2><ul className="stack sm" style={{ gap: 12 }}>{last.answers.map(q => <li key={q.key} className="row" style={{ alignItems: 'flex-start' }}><Pix a={q.ok ? 'star' : 'star0'} /><span><b>{tpl((COPY.review as Record<string, string>)[`q.${q.key}`], q.p)}</b><br /><span className="sub">{reviewText(q.key, q.ok, q.p)}</span></span></li>)}</ul></section>}
           <section className="sec"><h2>여럿이 함께 돌아보기</h2><p className="sub">같은 도전 코드로 시작한 사람들과 비교할 때 쓰는 표입니다. 고른 이유와 다음 실험은 빈칸으로 둡니다. 이름은 들어가지 않습니다.</p><div style={{ marginTop: 10 }}><Btn small onClick={() => file('워크시트', worksheetCsv(g, out))} disabled={!out}>워크시트 CSV 저장</Btn></div></section>
         </>

@@ -1,0 +1,17 @@
+.growth { min-width: 0; container-type: inline-size }
+.growth h2 { color: var(--navy); margin-bottom: 4px }
+.growth-group { margin: 14px 0 }
+.growth-group h3 { border-left: 5px solid var(--navy); padding-left: 7px; margin-bottom: 6px }
+.growth-group + .growth-group h3 { border-color: #a46614 }
+.growth-group ol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.growth-group li { padding: 9px 10px; background: #f2ead6 }
+.growth-group b { font: 12px var(--mini); text-shadow: var(--thick) 0 currentColor; color: var(--navy); margin-right: 4px }
+.growth p + p { margin-top: 6px }
+.growth details { border-top: 2px dashed var(--line); margin-top: 6px }
+.growth .kv { grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 }
+.growth-source { padding: 10px; border: 2px solid var(--line2) }
+.growth-source span { display: block; margin: 8px 0; color: var(--ink2); font: 13px/1.4 monospace; word-break: break-all; user-select: all }
+@container (max-width: 450px) {
+  .growth-group ol { grid-template-columns: 1fr; gap: 6px }
+  .growth .kv { font: 12px/1.6 var(--mini) }
+}

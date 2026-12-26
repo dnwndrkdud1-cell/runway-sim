@@ -1,0 +1,101 @@
+{
+  "publicProduct": {
+    "alias": "코난은 살아있다 테크놀로지",
+    "route": "공공 구축과 자체 제품",
+    "source": {
+      "issuer": "코난테크놀로지",
+      "period": "2023~2024년",
+      "report": "제26기 사업보고서 · 2025.03.21",
+      "url": "https://kind.krx.co.kr/external/2025/03/21/000208/20250321000924/11011.htm",
+      "sections": "사업 개요와 주요 제품, 매출 및 수주상황, 현금흐름표",
+      "crossCheck": {
+        "report": "제27기 사업보고서 · 2024년 매출 비교 열",
+        "url": "https://www.konantech.com/download/file/387#page=27"
+      },
+      "growth": "연말 수주 잔고가 150억 300만 원에서 186억 8천만 원으로 늘었다. 매출은 244억 2,800만 원에서 263억 1,800만 원으로 늘었다.",
+      "model": "2024년 6월 공공 발전사의 생성형 AI 구축·학습 용역을 수주했다.",
+      "product": "검색·챗봇 등 자체 제품을 공급했다.",
+      "scope": "텍스트와 비전 AI를 합쳐 8개 제품을 운영했다.",
+      "customers": "공공·국방과 민간 기업을 함께 대상으로 삼았다.",
+      "development": "언어·음성과 비전 연구소를 두고 공공 업무용 AI 검증 과제를 수행했다.",
+      "capital": "2024년 현금흐름표에 유상증자 유입 3억 4,200만 원을 기록했다."
+    }
+  },
+  "deployment": {
+    "alias": "소금룩스",
+    "route": "도입 검증과 맞춤 구축",
+    "source": {
+      "issuer": "솔트룩스",
+      "period": "2023~2024년",
+      "report": "제44기 사업보고서 · 2025.03.19",
+      "url": "https://kind.krx.co.kr/external/2025/03/19/000492/20250319002468/11011.htm",
+      "sections": "사업의 내용 1·2·4·6, 증자(감자)현황",
+      "crossCheck": {
+        "report": "제43기 사업보고서 · 개념검증 사업과 연구개발비",
+        "url": "https://www.saltlux.com/wp-content/uploads/2024/03/%EC%86%94%ED%8A%B8%EB%A3%A9%EC%8A%A4%EC%82%AC%EC%97%85%EB%B3%B4%EA%B3%A0%EC%84%9C2024.03.21.pdf#page=28"
+      },
+      "growth": "용역 매출이 약 268억 원에서 386억 원으로 늘었다.",
+      "model": "AI 고객센터와 데이터 플랫폼을 구축했다. 2024년 용역 매출 비중은 84%였다.",
+      "expansion": "일부 업무에 먼저 적용하고 효과를 검증한 뒤 도입 범위를 넓혔다.",
+      "customers": "공공기관과 금융·제조·유통 고객을 함께 상대했다.",
+      "product": "자체 언어 모델과 스튜디오 제품 9종을 바탕으로 구독 서비스도 확대했다.",
+      "development": "2024년 연결 연구개발비는 매출의 25.8%였다.",
+      "capital": "2023년 11월 제3자배정 유상증자로 보통주 678,373주를 발행했다.",
+      "pilot": "공공·금융 분야에서 본사업을 앞두고 기술의 적용 가능성을 검증했다."
+    }
+  },
+  "platform": {
+    "alias": "팔방티어",
+    "route": "도입 검증과 고객 다변화",
+    "source": {
+      "issuer": "Palantir Technologies Inc.",
+      "period": "2023~2024년",
+      "report": "SEC Form 10-K · 2024.12.31 결산",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165525000022/pltr-20241231.htm",
+      "sections": "Items 1·7·8 / Our Customers, Operating Activities, 주요 고객 매출 집중도",
+      "growth": "연간 매출을 인식한 고객이 497곳에서 711곳으로 늘었다.",
+      "model": "클라우드와 고객사 환경에서 플랫폼 구독과 운영 지원을 제공했다.",
+      "pilot": "고객 업무로 시범 도입을 진행했고 보통 공급사가 비용을 댔다.",
+      "customers": "2024년 매출은 정부 55%, 민간 45%였다.",
+      "concentration": "한 고객이 연매출의 10% 이상을 차지한 경우가 없었다.",
+      "cash": "2024년 영업활동으로 약 12억 달러가 순유입됐다.",
+      "development": "2024년 연구개발비는 전년보다 26% 늘었다."
+    }
+  },
+  "subscription": {
+    "alias": "서비스바로지금",
+    "route": "유료 구독과 제품 개선",
+    "source": {
+      "issuer": "ServiceNow, Inc.",
+      "period": "2023~2024년",
+      "report": "SEC Form 10-K · 2024.12.31 결산",
+      "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231.htm",
+      "sections": "Items 1·7 / Workflows, Key Business Metrics, Subscription Revenues, Liquidity",
+      "growth": "구독 매출이 86억 8천만 달러에서 106억 4,600만 달러로 늘었다.",
+      "model": "업무용 플랫폼을 구독으로 제공했다. 2024년 공시 기준 갱신율은 98%였다.",
+      "duration": "구독 계약 기간은 통상 3년이었다.",
+      "customers": "연간 계약액이 100만 달러를 넘는 고객이 2024년 말 2,109곳이었다.",
+      "product": "기업용 업무 흐름에 생성형 AI 기능을 추가했다.",
+      "cash": "2024년 영업활동 현금 순유입은 약 43억 달러였다.",
+      "development": "연구개발비가 전년보다 20% 늘었다."
+    }
+  },
+  "support": {
+    "alias": "유아이패스권",
+    "route": "제품 공급 뒤에도 이어진 유지관리",
+    "source": {
+      "issuer": "UiPath, Inc.",
+      "period": "2024·2025년 1월 결산",
+      "report": "SEC Form 10-K · 2025.01.31 결산",
+      "url": "https://www.sec.gov/Archives/edgar/data/1734722/000173472225000007/path-20250131.htm",
+      "sections": "Items 1·7·8 / Employees, Revenue, Revenue Recognition, Significant Customers",
+      "growth": "두 결산기 사이 구독 서비스 매출이 약 6억 5천만 달러에서 8억 200만 달러로 늘었다.",
+      "model": "소프트웨어 라이선스와 전문 서비스를 함께 제공했다.",
+      "maintenance": "유지보수·지원과 SaaS 매출을 서비스 기간에 걸쳐 인식했다.",
+      "mix": "유지보수와 SaaS를 구독 서비스 매출로 묶고 라이선스 매출을 따로 집계했다.",
+      "concentration": "단일 고객 매출 비중은 모두 10% 미만이었다.",
+      "organization": "2025년 1월 말 전일제 직원은 3,868명이었다.",
+      "development": "해당 회계연도 연구개발비는 전년보다 15% 늘었다."
+    }
+  }
+}
