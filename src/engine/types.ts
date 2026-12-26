@@ -56,6 +56,7 @@ export interface FixtureOverrides {
 export interface HirePlan { id: string; offer: OfferKind }
 
 export interface SetupPlan {
+  appointment?: import('./governance').Appointment
   companyName: string
   sector: SectorId
   context: number
@@ -74,6 +75,7 @@ export interface SetupPlan {
 }
 
 export interface MonthPlan {
+  appointment?: import('./governance').Appointment
   month: number
   alloc?: Record<string, RoleAlloc>
   priority?: Priority
@@ -396,6 +398,7 @@ export interface Policies {
 }
 
 export interface GameState {
+  governance?: import('./governance').Governance
   schemaVersion: number
   engineVersion: string
   scenarioVersion: string

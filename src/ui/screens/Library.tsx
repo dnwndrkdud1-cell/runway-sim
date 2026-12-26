@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import evidence from '../../../data/evidence.v1.json' with { type: 'json' }
 import { ARCHETYPES, BOTTLENECK_META, BREAK, COEF, CORE_COUNT, DIFFICULTIES, RELICS, RIVALS, SKILL_NAMES, STORM, SUITS, SYNERGY_RULES, TWISTS, coreId, difficultyOf, effectTags, sectorOf, type SectorId } from '../../engine'
-import { ENGINE_VERSION, SCENARIO_VERSION, SCHEMA_VERSION } from '../../engine/version'
+import { ENGINE_VERSION, GOVERNANCE_SCENARIO, SCENARIO_VERSION, SCHEMA_VERSION } from '../../engine/version'
 import { MAX_BYTES, decodeSave, encodeSave } from '../../state/save'
 import type { SlotInfo } from '../../state/storage'
 import { Blank, Btn, IndexTabs, Sheet, Shell, Switch, Talk, cx } from '../components/common'
@@ -194,7 +194,7 @@ export function Sources() {
       {p === 'fair' && (
         <>
           <section className="sec"><h2>같은 시드, 같은 시장</h2><p>시장과 외부 사건은 시드와 달로만 정해집니다. 팀이나 선택을 보고 바꾸지 않습니다. 같은 시드에 같은 결정을 넣으면 언제나 같은 결과가 나옵니다. 난이도는 수요, 계약, 지급 지연, 비용, 사건과 파도의 세기, 기회와 악재의 수만 바꾸고 이력서를 속이지 않습니다.</p>
-            <p className="tiny num" style={{ marginTop: 8 }}>난이도별 계약 확률 보정: {DIFFICULTIES.map(d => `${d.name} ${d.win > 0 ? '+' : ''}${Math.round(d.win * 100)}%p`).join(', ')}. 엔진 {ENGINE_VERSION}, 시나리오 {SCENARIO_VERSION}, 저장 형식 {SCHEMA_VERSION}.</p></section>
+            <p className="tiny num" style={{ marginTop: 8 }}>난이도별 계약 확률 보정: {DIFFICULTIES.map(d => `${d.name} ${d.win > 0 ? '+' : ''}${Math.round(d.win * 100)}%p`).join(', ')}. 엔진 {ENGINE_VERSION}, 일반 판 {GOVERNANCE_SCENARIO}, 오늘의 한 판과 R4 {SCENARIO_VERSION}, 저장 형식 {SCHEMA_VERSION}.</p></section>
           <section className="sec"><h2>사람에 대해</h2><p>이력서 {num(CORE_COUNT)}장은 직무 {ARCHETYPES.length}가지, 일하는 방식 다섯 가지, 증거 다섯 가지로 만든 가상 인물입니다. 이력서 서식 {Object.keys(FORMS).length}가지는 보기에만 다르고 계산에는 들어가지 않습니다. 학력, 나이, 성별, 지역, 얼굴은 데이터에 없습니다. 점수는 회사 운영의 결과이며 사람의 가치가 아닙니다. 실제 채용이나 투자 판단에 쓰지 마세요.</p></section>
         </>
       )}

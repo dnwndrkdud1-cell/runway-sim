@@ -27,7 +27,7 @@ export function cardData(s: GameState, title: string, causes: string[]): CardDat
     ],
     causes: causes.slice(0, 2),
     grid: Array.from({ length: len }, (_, i) => { const m = s.months[i]; return !m ? 'none' : i === s.turn - 1 && dead ? 'dead' : m.payable > 0 ? 'cris' : m.opNet >= 0 ? 'up' : 'down' }),
-    code: encodeChallenge({ seed: s.config.seed, difficulty: s.config.difficulty, capital: s.config.capital, ...(len === 12 ? { months: 12 as const } : {}) }),
+    code: encodeChallenge(s.config),
     scenario: `${contextOf(s.context).name}, ${difficultyOf(s.config.difficulty).name}${s.config.tutorial ? ', 연습판' : ''}`, good: !dead,
     scene: dead ? 'dark' : o.ending === 'windDown' ? 'close' : o.ending === 'acquired' ? 'sold' : 'fly', months: o.month,
   }

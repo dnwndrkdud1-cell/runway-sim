@@ -3,7 +3,8 @@ import {
   SCENARIO, autoPlan, dealDeck, estimateSkills, floorOf, founderSkills, monthBrief, normalizeSeed, offerAccepted, postingIds, seedFromNumber, startGame, suggestAlloc, tick,
   type DifficultyId, type EvidenceLevel, type GameConfig, type GameState, type MonthPlan, type OfferKind, type PaceId, type Priority, type Role, type RoleAlloc, type Run, type SectorId, type SetupPlan, type SideKind, type Skill, type SkillVec,
 } from '../engine'
-import { SCENARIO_VERSION } from '../engine/version'
+import { appointmentFor, boardAgenda, readAppointment, type Appointment } from '../engine/governance'
+import { GOVERNANCE_SCENARIO, SCENARIO_VERSION } from '../engine/version'
 import { cleanName, makeSave, type SaveFile } from '../state/save'
 import type { Vault } from '../state/storage'
 
@@ -12,6 +13,8 @@ export type Tab = 'decide' | 'people' | 'market' | 'ledger'
 
 /** 아직 시작하지 않은 판. 새로고침해도 이력서 책상이 그대로 남도록 저장한다. */
 export interface Draft {
+  scenarioVersion?: string
+  appointment?: Appointment
   seed: string; difficulty: DifficultyId; capital: number; pace: PaceId; tutorial: boolean
   /** 열두 달짜리 판이면 12 */ months?: 12
   /** 오늘의 한 판이면 그 날짜 */ daily?: string
@@ -56,12 +59,12 @@ export const randomSeed = () => {
 export function newDraft(x: Partial<Draft> = {}): Draft {
   const p = SCENARIO.founderPresets[1]
   return {
-    seed: randomSeed(), difficulty: 'normal', capital: 10000, pace: 'standard', tutorial: false, companyName: '', preset: p.id, points: { ...p.points } as Draft['points'], founderPay: 250,
+    scenarioVersion: GOVERNANCE_SCENARIO, seed: randomSeed(), difficulty: 'normal', capital: 10000, pace: 'standard', tutorial: false, companyName: '', preset: p.id, points: { ...p.points } as Draft['points'], founderPay: 250,
     sector: 'b2b', context: 1, opened: [], interviews: [], samples: [], rerolls: 0, picks: [], refused: {}, alloc: {}, touched: false, priority: 'balanced', side: 'diagnosis', ad: 0, applyLoan: true, flex: true, ...x,
   }
 }
 
-export const configOf = (d: Draft): GameConfig => ({ scenarioVersion: SCENARIO_VERSION, seed: normalizeSeed(d.seed) ?? 'RUNW-0001', difficulty: d.difficulty, capital: d.capital, ...(d.tutorial ? { tutorial: true } : {}), ...(d.months ? { months: d.months, ...(d.daily ? { daily: d.daily } : {}) } : {}) })
+export const configOf = (d: Draft): GameConfig => ({ scenarioVersion: !d.daily && d.scenarioVersion === GOVERNANCE_SCENARIO ? GOVERNANCE_SCENARIO : SCENARIO_VERSION, seed: normalizeSeed(d.seed) ?? 'RUNW-0001', difficulty: d.difficulty, capital: d.capital, ...(d.tutorial ? { tutorial: true } : {}), ...(d.months ? { months: d.months, ...(d.daily ? { daily: d.daily } : {}) } : {}) })
 export const deskOf = (d: Draft): string[] => {
   const c = configOf(d), deck = dealDeck(c, d.context).ids
   const more = Array.from({ length: d.rerolls }, (_, i) => postingIds(c, d.context, `re${i + 1}`, deck)).flat()
@@ -73,7 +76,8 @@ export const founderOf = (d: Draft): SkillVec => founderSkills(SCENARIO.founderB
 /** 세부 시장이 바뀌면 후보의 문맥(@n)도 함께 바꾼다. */
 export const recontext = (d: Draft, context: number): Partial<Draft> => {
   const f = (id: string) => `${id.split('@')[0]}@${context}`
-  return { context, opened: d.opened.map(f), interviews: d.interviews.map(f), samples: d.samples.map(f), picks: d.picks.map(p => ({ ...p, id: f(p.id) })), refused: Object.fromEntries(Object.entries(d.refused).map(([k, v]) => [f(k), v])), alloc: {}, touched: false }
+  const seat = readAppointment(d.appointment)
+  return { context, ...(seat ? { appointment: { ...seat, id: f(seat.id) } } : {}), opened: d.opened.map(f), interviews: d.interviews.map(f), samples: d.samples.map(f), picks: d.picks.map(p => ({ ...p, id: f(p.id) })), refused: Object.fromEntries(Object.entries(d.refused).map(([k, v]) => [f(k), v])), alloc: {}, touched: false }
 }
 
 export function suggested(d: Draft): Record<string, RoleAlloc> {
@@ -83,7 +87,9 @@ export function suggested(d: Draft): Record<string, RoleAlloc> {
 export function setupPlan(d: Draft): SetupPlan {
   const alloc = d.touched ? d.alloc : suggested(d)
   const ids = ['founder', ...d.picks.map(p => p.id)]
+  const appointment = configOf(d).scenarioVersion === GOVERNANCE_SCENARIO && appointmentFor(d.picks, d.appointment)
   return {
+    ...(appointment ? { appointment } : {}),
     companyName: cleanName(d.companyName) || '이름 없는 회사', sector: d.sector, context: d.context, founderPoints: d.points, founderPay: d.founderPay, interviews: d.interviews, samples: d.samples, rerolls: d.rerolls,
     hires: d.picks, alloc: Object.fromEntries(ids.filter(i => alloc[i]).map(i => [i, alloc[i]])), priority: d.priority, side: d.side, ad: d.ad, applyLoan: d.applyLoan, flex: d.flex,
   }
@@ -99,9 +105,9 @@ export function previewState(d: Draft, settled = true): GameState {
 
 export const emptyPlan = (s: GameState): MonthPlan => ({ month: s.turn + 1, events: {}, offers: {}, seen: s.contracts.filter(c => c.stage === 'offer').map(c => c.id) })
 
-export type Stop = 'stand' | 'rope' | 'eve' | 'duel' | 'storm' | 'relic' | 'held' | 'break' | 'flash' | 'net' | 'move' | 'hr' | 'gone' | 'grant' | 'crisis' | 'term' | 'sale' | 'event' | 'offer' | 'release' | 'raise' | 'low' | 'quit' | 'year'
+export type Stop = 'board' | 'stand' | 'rope' | 'eve' | 'duel' | 'storm' | 'relic' | 'held' | 'break' | 'flash' | 'net' | 'move' | 'hr' | 'gone' | 'grant' | 'crisis' | 'term' | 'sale' | 'event' | 'offer' | 'release' | 'raise' | 'low' | 'quit' | 'year'
 export const STOP_NAME: Record<Stop, string> = {
-  stand: '마지막 승부가 남았습니다', rope: '동아줄이 내려왔습니다', eve: '폭풍이 다가옵니다', duel: '맞수가 승부를 걸어 왔습니다', storm: '폭풍 한가운데입니다', relic: '비법을 고를 때입니다',
+  board: '대표가 결정할 안건이 있습니다', stand: '마지막 승부가 남았습니다', rope: '동아줄이 내려왔습니다', eve: '폭풍이 다가옵니다', duel: '맞수가 승부를 걸어 왔습니다', storm: '폭풍 한가운데입니다', relic: '비법을 고를 때입니다',
   held: '급여 줄 돈이 빠듯해 서명하지 않은 제안이 있습니다', break: '깨질 수 있는 계약이 있습니다',
   flash: '지금 답해야 할 일이 터졌습니다', net: '모임에서 연락이 왔습니다', move: '인사이동의 달입니다', hr: '인사 시즌이 왔습니다', gone: '함께 일하던 사람이 떠났습니다', grant: '지원사업 모집이 떴습니다', crisis: '지급하지 못한 돈이 생겼습니다', term: '투자 제안이 왔습니다', sale: '회사를 사겠다는 제안이 왔습니다', event: '답해야 할 사건이 생겼습니다', offer: '계약 제안이 왔습니다', release: '제품을 내놓을 준비가 됐습니다',
   raise: '급여를 정할 때가 됐습니다', low: '통장에 두 달치가 남지 않았습니다', quit: '떠나려는 팀원이 있습니다', year: '한 해가 끝났습니다',
@@ -113,6 +119,8 @@ export const STOP_NAME: Record<Stop, string> = {
 export function stopFor(before: GameState, now: GameState, pace: PaceId): Stop | null {
   const a = monthBrief(before), b = monthBrief(now), fast = pace === 'fast', has = (x: typeof b, id: string) => x.warnings.some(w => w.id === id), live = b.events.filter(e => !e.noop)
   if (b.stand) return 'stand'
+  const board = boardAgenda(now)
+  if (board && (board.elect || board.cases.length)) return 'board'
   if (live.some(e => e.def.rope)) return 'rope'
   if (b.crisis) return 'crisis'
   if (b.term) return 'term'

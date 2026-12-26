@@ -25,7 +25,7 @@ import { People, PersonSheet } from './tabs/People'
 /** 이미 보여 준 달. 다른 화면에 다녀와도 같은 장면을 다시 틀지 않는다. */
 const shown = new Set<string>()
 /** 답할 서류가 하나일 때 도장 위에 적는 말 */
-const ASK: Record<string, string> = { stand: '마지막 승부', duel: '맞대결', relic: '비법 고르기', hr: '인사 시즌', move: '인사이동', 'ev-L0': '동아줄' }
+const ASK: Record<string, string> = { board: '대표 결정', stand: '마지막 승부', duel: '맞대결', relic: '비법 고르기', hr: '인사 시즌', move: '인사이동', 'ev-L0': '동아줄' }
 const askNote = (wait: string[]) => (wait.length === 1 ? ASK[wait[0]] ?? '사건 1건' : `서류 ${wait.length}장`)
 /** 봉투를 뒤집는 장면이 걸리는 시간(초) */
 const payTime = (p: PaydayData | null) => (p ? 2.2 + p.slips.length * 0.46 : 0)
@@ -76,7 +76,7 @@ export function Play() {
     if (wait.length) {
       set(a => ({ ...a, tab: 'decide' }))
       setLeaf({ turn: s.turn, id: wait[0] })
-      setTimeout(() => document.querySelector<HTMLElement>(wait[0] === 'hr' || wait[0] === 'move' ? `#${wait[0]} .seg button:not(:disabled)` : wait[0] === 'duel' ? '#duel .btn' : `#${wait[0]} [role=radio]`)?.focus({ preventScroll: true }), 60)
+      setTimeout(() => document.querySelector<HTMLElement>(wait[0] === 'hr' || wait[0] === 'move' ? `#${wait[0]} .seg button:not(:disabled)` : wait[0] === 'duel' ? '#duel .btn' : wait[0] === 'board' ? '#board [role=radio], #board button' : `#${wait[0]} [role=radio]`)?.focus({ preventScroll: true }), 60)
       return
     }
     busy.current = true
@@ -114,9 +114,9 @@ export function Play() {
   const danger = s.phase === 'crisis', still = !app.prefs.motion
   // 파도, 기회, 악재, 인사 시즌이 온 달에는 그 서류부터 편다. 돈이 밀렸거나 사람이 떠난 달에는 결산이 먼저다.
   const grave = danger || s.log.some(l => (l.kind === 'quit' || l.kind === 'scouted') && l.month === s.turn)
-  const at = leaf.turn === s.turn ? leaf.id : leaves.find(l => l.kind === 'stand' || l.event?.def.rope)?.id || (!grave && leaves.find(l => l.event?.def.twist || l.event?.def.wave || l.event?.def.flash || l.kind === 'duel' || l.kind === 'relic' || l.kind === 'hr' || l.kind === 'move')?.id) || 'report'
+  const at = leaf.turn === s.turn ? leaf.id : leaves.find(l => l.kind === 'stand' || l.event?.def.rope)?.id || (!grave && leaves.find(l => (l.kind === 'board' && (d.board?.elect || d.board?.cases.length)) || l.event?.def.twist || l.event?.def.wave || l.event?.def.flash || l.kind === 'duel' || l.kind === 'relic' || l.kind === 'hr' || l.kind === 'move')?.id) || 'report'
   // 답해야 하는 서류를 펼치면 카메라가 사람들 쪽으로 내려가고 서류가 그만큼 올라온다
-  const asking = app.tab === 'decide' && ['stand', 'duel', 'relic', 'crisis', 'event', 'hr', 'move', 'offer', 'offers', 'term', 'release'].includes(leaves.find(l => l.id === at)?.kind ?? '')
+  const asking = app.tab === 'decide' && ['board', 'stand', 'duel', 'relic', 'crisis', 'event', 'hr', 'move', 'offer', 'offers', 'term', 'release'].includes(leaves.find(l => l.id === at)?.kind ?? '')
   const note = sealNote(d.next, fast), now = leaves.find(l => l.id === at), hot = asking && (!!now?.event?.def.flash || !!now?.event?.def.twist || !!now?.event?.def.rope || ['hr', 'move', 'stand', 'duel', 'relic'].includes(now?.kind ?? '')), storm = stormAt(s.config, t)
   const open = (x: Tab) => set(a => ({ ...a, tab: x }))
   return (

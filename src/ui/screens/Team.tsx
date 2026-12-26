@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { GRADE_NAME, ROLES, ROLE_NAMES, bottlenecks, contextOf, fixedCosts, offerAccepted, offerChance, offerSalary, resolveCandidate, ruleViews, runway, seatPrice, teamMetrics, type OfferKind, type Role, type RoleAlloc } from '../../engine'
 import { Btn, Dock, IndexTabs, Sheet, Shell, Switch, Talk } from '../components/common'
+import { StartingDirector } from '../components/Governance'
 import { Bottlenecks, Recipes } from '../components/Recipes'
 import { LEVEL_NAME } from '../components/Resume'
 import { CoverageWhy, RoleBoard } from '../components/RoleBoard'
@@ -50,6 +51,7 @@ export function Team() {
       dock={<Dock note={<>매달 {num(t.f.total)}만원<br />{t.rw.months === null ? '지출 없음' : `${t.rw.months.toFixed(1)}개월 버팀`}</>}><Btn main onClick={() => go('budget')}>{n ? '예산 짜기' : '혼자 예산 짜기'}</Btn></Dock>}>
       {leaf === 'sum' && (
         <>
+          <StartingDirector s={t.s} />
           <section className="sec">
             <h2>나 포함 {n + 1}명</h2>
             <dl className="kv num" style={{ marginTop: 6 }}>

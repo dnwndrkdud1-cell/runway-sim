@@ -37,7 +37,8 @@ export function Start({ code, daily }: { code?: string; daily?: boolean }) {
     const r = decodeChallenge(text)
     if (!r.ok) return setErr(r.why)
     setAsk(null)
-    begin(r.value)
+    // 기존 R4 코드에는 버전 필드가 없으므로 새 초안의 기본값을 덮어쓴다.
+    begin({ scenarioVersion: undefined, ...r.value })
   }
   const wk = weeklySeed(new Date()), [now] = useState(() => dayKey(new Date())), day = dailyOf(now), run = streakOf(readDaily(vault), now)
   const beginDaily = () => { set(a => ({ ...a, draft: newDraft({ pace: 'standard', seed: day.config.seed, difficulty: day.config.difficulty, capital: day.config.capital, months: 12, daily: now, sector: day.sector, context: day.context }) })); go('founder') }

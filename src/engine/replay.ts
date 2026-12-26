@@ -60,6 +60,7 @@ export function digest(s: GameState): string {
     t: s.turn, c: s.cash, r: s.restricted, p: s.payables.map(p => [p.id, p.amount, p.since]), l: s.loans.map(l => [l.id, l.balance, l.rate]),
     k: s.contracts.map(c => [c.id, c.stage, c.amount, c.received, c.buildDone, c.deliverDone, c.buildNeed, c.deliverNeed, c.due]), m: s.maintenance.map(m => [m.id, m.fee]), z: s.saas, d: s.product, e: [s.evidence, s.fit, s.reputation, s.clarity, s.docs, s.diff],
     // 폭풍이 있는 판에서만 더한다. 옛 저장의 값이 바뀌지 않는다.
+    ...(s.governance ? { governance: s.governance } : {}),
     ...(s.rival ? { v: [s.relics.map(r => r.id), s.duels.map(d => [d.id, d.play, d.won]), s.heat, s.rival.sum] } : {}),
     b: s.cap, st: s.staff.map(p => [p.id, p.salary, p.fatigue, p.morale, p.skills, p.alloc]), led: s.ledger.length, mon: s.months.map(m => [m.closing, m.revenue, m.opNet]), o: s.outcome?.ending ?? '',
   }

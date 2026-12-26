@@ -11,7 +11,7 @@ const q = (x: string | number) => `"${String(x).replace(/"/g, '""')}"`
 export function worksheetCsv(g: Game, out: Autopsy | null): string {
   const s = g.state, o = s.outcome!, rows: (string | number)[][] = [['구분', '항목', '내용', '내가 고른 이유(직접 적기)']]
   const add = (...r: (string | number)[]) => rows.push([...r, ...Array(4 - r.length).fill('')])
-  add('시작', '도전 코드', encodeChallenge({ seed: s.config.seed, difficulty: s.config.difficulty, capital: s.config.capital }))
+  add('시작', '도전 코드', encodeChallenge(s.config))
   add('시작', '사업', `${contextOf(s.context).name}, ${difficultyOf(s.config.difficulty).name}, 자본 ${s.config.capital}만원`)
   for (const h of g.run.setup.hires) { const c = resolveCandidate(h.id)!; add('첫 팀', c.archetypeName, `월 ${c.salary}만원, ${c.spec}`) }
   add('결과', '결말', `${o.month}개월, ${endingOf(s).title}`)

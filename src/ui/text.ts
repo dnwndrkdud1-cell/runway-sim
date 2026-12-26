@@ -43,6 +43,7 @@ export function tpl(t: string, p: P = {}): string {
 
 const sub = (group: Record<string, string>, key: unknown, p: P) => tpl(group[String(key)] ?? '', p)
 export function logText(e: LogEntry): string {
+  if (e.kind === 'board') return String(e.p.text)
   const t = (copy.log as Record<string, string>)[e.kind]
   if (!t) return e.kind
   const p: P = { ...e.p }
@@ -118,5 +119,10 @@ export function endingText(s: GameState): { title: string; line: string; lesson:
   const p: P = { race: foe ? `번 돈은 맞수 ${foe.name}${earned(s) >= s.rival!.sum ? '보다 많았습니다' : '에 못 미쳤습니다'}.` : '', cash: s.cash, month: o.month, pre: s.product.released ? '제품은 나왔지만 ' : s.paidWins + s.sideDone > 0 ? '고객은 있었지만 ' : '', price: o.exitPrice, mrr: end?.mrr ?? 0, ar, spent, got: spent + o.netCash, loss: Math.abs(o.netCash), last: Math.abs(last) }
   // 오래 버텼어도 사람이 떠났다면 그 이야기를 빼놓지 않는다
   const gone = s.alumni.filter(a => a.reason !== 'plan').length, left = gone >= 2 && o.ending !== 'insolvent' ? ' ' + tpl(s.staff.length ? copy.endingLeft.some : copy.endingLeft.all, { n: gone, m: s.staff.length }) : ''
+  // 신규 판에 시작 투자자가 있으면 이후의 추가 투자와 구분한다. 결말 판정과 점수는 그대로다.
+  if (s.governance && o.ending === 'bootstrap' && s.cap.some(h => h.id === 'inv0')) {
+    const lesson = kind === 'Thin' ? tpl(e.lessonThin, p) : '운영으로 들어온 돈이 나간 돈 이상이었습니다.'
+    return { title: '첫 투자로 버틴 5년', line: `${o.month}개월. 시작할 때 받은 투자 이후 추가 투자 없이 버텼습니다.`, lesson: lesson + left }
+  }
   return { title: e.title, line: tpl(e['line' + kind] ?? e.line, p), lesson: tpl(e['lesson' + kind] ?? e.lesson, p) + left }
 }

@@ -6,7 +6,8 @@ import { validAlloc } from '../engine/team'
 import { SKILLS, type GameState, type MonthPlan, type PaceId, type RoleAlloc, type SetupPlan } from '../engine/types'
 import { DUELS, RELICS, STANDS } from '../engine/relic'
 import { HAGGLE_MAX } from '../engine/pipeline'
-import { CALM_SCENARIO, ENGINE_VERSION, OLD_SCENARIO, SCENARIO_VERSION, SCHEMA_VERSION } from '../engine/version'
+import { readAppointment } from '../engine/governance'
+import { GOVERNANCE_SCENARIO, CALM_SCENARIO, ENGINE_VERSION, OLD_SCENARIO, SCENARIO_VERSION, SCHEMA_VERSION } from '../engine/version'
 
 export const MAX_BYTES = 2 * 1024 * 1024
 export interface SaveFile {
@@ -157,14 +158,25 @@ export function validateRun(x: unknown): Run {
   need(!!seed, '시드가 올바르지 않습니다')
   need(oneOf(r.config.difficulty, ['story', 'normal', 'hard', 'nightmare']) && SCENARIO.capitals.some(c => c.id === r.config.capital), '난이도나 자본금이 올바르지 않습니다')
   // 옛 시나리오로 시작한 판은 그 시나리오로 이어 간다
-  const scenarioVersion = oneOf(r.config.scenarioVersion, [SCENARIO_VERSION, CALM_SCENARIO] as const) ? r.config.scenarioVersion : OLD_SCENARIO
-  const fresh = scenarioVersion === SCENARIO_VERSION, short = fresh && r.config.months === 12
+  const scenarioVersion = oneOf(r.config.scenarioVersion, [GOVERNANCE_SCENARIO, SCENARIO_VERSION, CALM_SCENARIO] as const) ? r.config.scenarioVersion : OLD_SCENARIO
+  const governed = scenarioVersion === GOVERNANCE_SCENARIO
+  const fresh = governed || scenarioVersion === SCENARIO_VERSION, short = fresh && r.config.months === 12
+  need(!governed || !r.config.daily, '오늘의 한 판과 일반 판의 기록이 섞여 있습니다')
   need(fresh || r.config.difficulty !== 'nightmare', '난이도가 올바르지 않습니다')
   need(Array.isArray(r.plans) && r.plans.length <= (short ? 12 : 60), '월별 기록이 올바르지 않습니다')
+  const setup = setupOf(r.setup)
+  const plans = (r.plans as unknown[]).map((p, i) => planOf(p, i + 1))
+  if (governed) {
+    const seat = readAppointment((r.setup as Record<string, unknown>).appointment)
+    if (seat) setup.appointment = seat
+    for (const [i, p] of plans.entries()) {
+      const next = readAppointment((r.plans as Record<string, unknown>[])[i].appointment)
+      if (next) p.appointment = next
+    }
+  }
   return {
     config: { scenarioVersion, seed: seed!, difficulty: r.config.difficulty as Run['config']['difficulty'], capital: r.config.capital as number, ...(r.config.tutorial === true ? { tutorial: true } : {}), ...(short ? { months: 12 as const, ...(str(r.config.daily, 10, /^20\d\d-\d\d-\d\d$/) ? { daily: r.config.daily } : {}) } : {}) },
-    setup: setupOf(r.setup),
-    plans: (r.plans as unknown[]).map((p, i) => planOf(p, i + 1)),
+    setup, plans,
   }
 }
 
