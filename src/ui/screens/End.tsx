@@ -1,3 +1,4 @@
+import { GrowthComparison } from '../components/GrowthComparison'
 import { useEffect, useState } from 'react'
 import { type GameState, type Impact, chancesMet, earned, eventOf, metPeople, setsOf, stormTally, wavesMet } from '../../engine'
 import { Btn, Talk, cx } from '../components/common'
@@ -69,6 +70,7 @@ export function End() {
           {!out && <Progress pct={pct} />}
           {out && <ul>{top.map(i => <li key={i.point.id} className="sec"><p><span className="tag">{whenOf(i.point)}</span> <b>{i.point.title}</b></p><p className="sub">다른 길: {i.point.alt}. 그랬다면 {impactLine(i, s)}. {whyText(i.why)}</p></li>)}</ul>}
         </section>
+        <div className="sheet"><GrowthComparison state={s} /></div>
         <Btn main wide onClick={() => go('autopsy')}>부검 보고서 보기</Btn>
         <div className="row"><Btn wide onClick={() => go('share')}>결과 공유</Btn><Btn wide onClick={again} aria-label="같은 이력서 10장으로 다시 도전">다시 도전</Btn></div>
         <button type="button" className="link onnight" onClick={() => { set(a => ({ ...a, game: null })); go('start', { back: [] }) }}>처음 화면으로</button>
