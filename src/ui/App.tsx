@@ -28,7 +28,7 @@ function boot(vault: Vault, durable: boolean, hot: unknown): AppState {
   const saved = vault.read<Partial<Draft> | null>('draft', null)
   const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   const base: AppState = {
-    screen: 'start', back: [], tab: 'decide', draft: ok(saved, ['seed', 'picks', 'points', 'opened']) ? { ...newDraft(), ...saved } : newDraft(), game: null, plan: null, codex, prefs: { ...prefs, motion: prefs.motion && !still }, durable, notice: null, printed: 0,
+    screen: 'start', back: [], tab: 'decide', draft: ok(saved, ['seed', 'picks', 'points', 'opened']) ? newDraft({ scenarioVersion: undefined, ...saved }) : newDraft(), game: null, plan: null, codex, prefs: { ...prefs, motion: prefs.motion && !still }, durable, notice: null, printed: 0,
   }
   if (ok(hot, ['screen', 'draft', 'codex', 'prefs', 'back'])) return { ...base, ...(hot as AppState), notice: null }
   return base

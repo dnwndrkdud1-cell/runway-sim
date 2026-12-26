@@ -4,6 +4,7 @@ import {
   type AutoSign, type Contract, type CrisisAction, type EventInstance, type Focus, type GameState, type MonthPlan, type OfferDecision, type PivotId, type WorkMode,
 } from '../../../engine'
 import { Btn, Chips, IndexTabs, Sheaf, Meter, Options, Seg, Sheet, Switch, Tags, Talk, cx, type TabItem } from '../../components/common'
+import { BoardCard, boardLine } from '../../components/Governance'
 import { MonthSum, riskOf, shakyOf } from '../../components/MonthSum'
 import { goalsOf } from '../../badges'
 import { blocker, byDefault, dodged, type Derived } from '../../derive'
@@ -19,12 +20,13 @@ import { DuelCard, EveCard, Haggle, HeatButton, HeatSheet, RelicCard, RelicRow, 
 type P = { d: Derived; plan: MonthPlan }
 
 /* ───────── 이번 달 서류철 ───────── */
-export interface Leaf extends TabItem { kind: 'report' | 'stand' | 'crisis' | 'duel' | 'relic' | 'event' | 'offer' | 'offers' | 'term' | 'release' | 'hr' | 'move' | 'plan' | 'ops'; event?: EventInstance; contract?: Contract }
+export interface Leaf extends TabItem { kind: 'report' | 'board' | 'stand' | 'crisis' | 'duel' | 'relic' | 'event' | 'offer' | 'offers' | 'term' | 'release' | 'hr' | 'move' | 'plan' | 'ops'; event?: EventInstance; contract?: Contract }
 /** 결산과 위기 다음에는 치고 들어온 일이 온다 */
 const first = (l: Leaf) => (l.kind === 'report' ? 0 : l.kind === 'stand' ? 0.5 : l.kind === 'crisis' ? 1 : l.event?.def.rope ? 1.2 : l.event?.def.twist ? 1.4 : l.kind === 'duel' ? 1.6 : l.event?.def.wave || l.event?.def.flash ? 2 : l.kind === 'relic' ? 2.2 : 3)
 /** 이번 달에 볼 서류를 순서대로 늘어놓는다. 맨 앞은 지난달 결산이다. */
 export function leavesOf(s: GameState, d: Derived, plan: MonthPlan): Leaf[] {
   const b = d.brief, l: Leaf[] = [{ id: 'report', kind: 'report', name: s.turn ? '결산' : '첫날', icon: 'bank' }]
+  if (d.board) l.push({ id: 'board', kind: 'board', name: d.board.elect ? '선임' : d.board.ally ? '조력자' : d.board.field ? '현장' : '이사', icon: 'flag', badge: d.boardMissing ? 1 : undefined, done: !d.boardMissing && (d.board.elect || d.board.cases.length > 0) })
   if (b.stand) l.push({ id: 'stand', kind: 'stand', name: '마지막', icon: 'flame', badge: 1, done: !!plan.stand })
   if (b.duel) l.push({ id: 'duel', kind: 'duel', name: '맞대결', icon: 'duel', badge: 1, done: plan.play !== undefined })
   if (b.draft) l.push({ id: 'relic', kind: 'relic', name: '비법', icon: 'scroll', badge: 1, done: !!plan.relic })
@@ -48,6 +50,13 @@ interface Voice { name: string; who?: string; npc?: NpcId; look?: Look; expr: Ex
 /** 서류마다 말을 꺼내는 사람 */
 function voiceOf(l: Leaf, s: GameState, d: Derived, printed: number, plan: MonthPlan): Voice {
   const me = (text: string, expr: Expr = 'talk'): Voice => ({ name: '대표(나)', who: 'founder', expr, text })
+  if (l.kind === 'board') {
+    const a = d.board!, p = s.staff.find(x => x.id === s.governance?.seat?.id)
+    if (a.elect) return me('올해의 미션과 책임을 누구에게 맡길까?')
+    if (a.ally) return me('첫인상보다 확인한 기록을 보자. 마지막 판단은 내 몫이다.', 'focus')
+    if (p && s.governance?.seat) return { name: p.alias + ' · 사내이사', who: p.id, expr: 'talk', text: boardLine(s) }
+    return me('어떤 일부터 풀어야 할까?')
+  }
   if (l.kind === 'report') {
     if (!s.turn) return me(`통장에 ${won(s.config.capital)}. ${s.staff.length ? `${s.staff.map(p => `${p.alias}님`).join(', ')}이 출근했다.` : '혼자 출근했다.'} 첫 급여일까지 25일.`)
     const n = Math.max(1, Math.min(printed || 1, s.turn)), net = s.months.slice(-n).reduce((x, m) => x + m.opNet, 0), k = s.staff.slice().sort((x, y) => y.alloc.finance - x.alloc.finance)[0]
@@ -129,6 +138,7 @@ export function Decide({ d, plan, wait, at, onAt, onPerson }: P & { wait: string
         <IndexTabs label="이번 달 서류" panel="sheet" list={list} at={l.id} onPick={onAt} />
         <Sheaf name={l.name} tab k={`${s.turn}${l.id}`}><div className="card">
           {l.kind === 'report' && (s.turn > 0 ? <LastMonth d={d} /> : <><FirstDay d={d} /><Short d={d} /><News d={d} /></>)}
+          {l.kind === 'board' && <BoardCard s={s} plan={plan} />}
           {l.kind === 'stand' && <StandCard d={d} plan={plan} missing={wait.includes(l.id)} />}
           {l.kind === 'duel' && <DuelCard d={d} plan={plan} missing={wait.includes(l.id)} />}
           {l.kind === 'relic' && <RelicCard d={d} plan={plan} />}
@@ -151,7 +161,7 @@ export function Decide({ d, plan, wait, at, onAt, onPerson }: P & { wait: string
 
 /* ───────── 지난달 ───────── */
 /** 결산에서 먼저 보일 일. 숫자가 작을수록 위에 온다. */
-const FIRST: Record<string, number> = { stand: 0, standCall: 0, standWon: 0, duelWon: 0, duelLost: 0, raceWon: 0, raceLost: 0, rope: 1, relicSet: 1, stormOut: 1, relic: 2, haggleLost: 1, haggled: 2, ult: 2, offerHeld: 1, insolvent: 0, crisis: 0, crisisStill: 0, crisisOver: 0, quit: 0, scouted: 0, windDown: 0, scammed: 0, scamSeen: 1, netWon: 1, netMissed: 2, scamGone: 2, moved: 2, moveBroken: 2, walkin: 4, betWon: 1, betLost: 1, betMissed: 2, betDodged: 2, starNo: 1, scoutStay: 1, hrPromote: 2, incident: 1, quitWarn: 2, canceled: 1, release: 1, beta: 1, loanOk: 1, loanNo: 1, bridge: 1, factoring: 1, termIn: 1, pitchNo: 1, grantOk: 1, grantNo: 1, firstPaid: 1, payDelay: 1, claimNo: 1, hired: 2, accepted: 2, rework: 2, synergy: 3, maintain: 3, maintainEnd: 3 }
+const FIRST: Record<string, number> = { board: 1, stand: 0, standCall: 0, standWon: 0, duelWon: 0, duelLost: 0, raceWon: 0, raceLost: 0, rope: 1, relicSet: 1, stormOut: 1, relic: 2, haggleLost: 1, haggled: 2, ult: 2, offerHeld: 1, insolvent: 0, crisis: 0, crisisStill: 0, crisisOver: 0, quit: 0, scouted: 0, windDown: 0, scammed: 0, scamSeen: 1, netWon: 1, netMissed: 2, scamGone: 2, moved: 2, moveBroken: 2, walkin: 4, betWon: 1, betLost: 1, betMissed: 2, betDodged: 2, starNo: 1, scoutStay: 1, hrPromote: 2, incident: 1, quitWarn: 2, canceled: 1, release: 1, beta: 1, loanOk: 1, loanNo: 1, bridge: 1, factoring: 1, termIn: 1, pitchNo: 1, grantOk: 1, grantNo: 1, firstPaid: 1, payDelay: 1, claimNo: 1, hired: 2, accepted: 2, rework: 2, synergy: 3, maintain: 3, maintainEnd: 3 }
 const SAME = ['offerHeld', 'moved', 'quitWarn', 'late', 'payDelay', 'leadLost', 'dealLost', 'offerExpired', 'declined', 'signed', 'offer', 'accepted', 'delivered', 'maintain', 'maintainEnd', 'repeatLead', 'advanceNo', 'advanceWon', 'sideSigned']
 const TONE_ART: Record<string, ArtId> = { good: 'ok', bad: 'no', warn: 'warn', info: 'note' }
 function LastMonth({ d }: { d: Derived }) {

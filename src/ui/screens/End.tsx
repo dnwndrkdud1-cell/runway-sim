@@ -1,3 +1,4 @@
+import { BoardResult } from '../components/Governance'
 import { useEffect, useState } from 'react'
 import { type GameState, type Impact, chancesMet, earned, eventOf, metPeople, setsOf, stormTally, wavesMet } from '../../engine'
 import { Btn, Talk, cx } from '../components/common'
@@ -28,7 +29,7 @@ export function End() {
   useEffect(() => { if (dead || o.ending === 'windDown') sfx.over(); else sfx.fanfare() }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (n >= o.month) return; const t = setTimeout(() => setN(v => Math.min(o.month, v + Math.max(1, Math.ceil(o.month / 24)))), 45); return () => clearTimeout(t) }, [n, o.month])
   const { pct, out } = useAutopsy(g)
-  const again = () => { set(a => ({ ...a, draft: newDraft({ seed: g.run.config.seed, difficulty: g.run.config.difficulty, capital: g.run.config.capital, tutorial: !!g.run.config.tutorial, pace: g.pace, sector: g.run.setup.sector, context: g.run.setup.context, points: g.run.setup.founderPoints, preset: 'own', ...(g.run.config.months === 12 ? { months: 12 as const } : {}), ...(g.run.config.daily ? { daily: g.run.config.daily } : {}), companyName: g.run.setup.companyName }), game: null })); go('resume', { back: ['start'] }) }
+  const again = () => { set(a => ({ ...a, draft: newDraft({ scenarioVersion: g.run.config.scenarioVersion, seed: g.run.config.seed, difficulty: g.run.config.difficulty, capital: g.run.config.capital, tutorial: !!g.run.config.tutorial, pace: g.pace, sector: g.run.setup.sector, context: g.run.setup.context, points: g.run.setup.founderPoints, preset: 'own', ...(g.run.config.months === 12 ? { months: 12 as const } : {}), ...(g.run.config.daily ? { daily: g.run.config.daily } : {}), companyName: g.run.setup.companyName }), game: null })); go('resume', { back: ['start'] }) }
   const v = o.valuation, t = stormTally(s), day = !g.parent && s.config.daily, mark = day ? markOf(s) : null, run = day ? streakOf(readDaily(vault), dayKey(new Date())) : 0
   const copyDay = async () => { const ok = await copyText(dailyText(day as string, mark!, { won: t.won, all: t.duels }, dailyLink())); set(a => ({ ...a, notice: { text: ok ? '결과를 복사했습니다. 메신저에 붙여 넣어 보세요' : '복사하지 못했습니다', tone: ok ? 'info' : 'bad' } })) }
   const top = out?.worst.length ? out.worst : out?.best ?? []
@@ -62,6 +63,7 @@ export function End() {
             <dt>회사의 값(가상, 통장 빼고)</dt><dd>{v.na ? '산정 불가' : `${wonShort(v.evLow)}~${wonShort(v.evHigh)}원`}</dd>
           </dl>
         </section>
+        <BoardResult s={s} />
         {s.rival && <section className="sheet"><RivalTally s={s} title="모두 합쳐 번 돈" mine={earned(s)} theirs={s.rival.sum} say="end" /></section>}
         {s.relics.length > 0 && <section className="sheet"><h2>손에 넣은 비법 {s.relics.length}개{setsOf(s).length ? `, 한 벌 ${setsOf(s).length}` : ''}</h2><div style={{ marginTop: 10 }}><MyRelics s={s} /></div></section>}
         <section className="sheet" aria-live="polite">

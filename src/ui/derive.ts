@@ -1,4 +1,5 @@
 import { ROLES, ROLE_NAMES, available, bonusOf, bottlenecks, capacityLoad, currentNeed, fixedCosts, fresh, lastOf, monthBrief, movedTeam, movesOf, offerSalary, previewMonth, resolveCandidate, roleSkill, ruleViews, runway, seatMore, suggestAlloc, teamMetrics, UNANSWERED, QUIT_LINE, floorOf, hookOf, inWork, oddsNow, quitRisk, settleOf, type EventInstance, type EvidenceLevel, type GameId, type GameState, type MonthPlan, type MonthPreview, type Person, type Role, type RoleAlloc, type Run } from '../engine'
+import { boardAgenda, boardPending } from '../engine/governance'
 import type { Game } from './store'
 import { won } from './text'
 
@@ -22,10 +23,12 @@ export function derive(s: GameState, plan: MonthPlan | null, fast = false) {
   // 반드시 답해야 하는데 아직 고르지 않은 서류는 값을 넣지 않고 셈한다. 고르지도 않은 답의 값을 몰래 빼 두면 화면의 수가 제 말을 뒤집는다.
   const events = { ...plan?.events }
   for (const e of brief.events) if (mustAnswer(e, plan, fast) && !events[e.id]) events[e.id] = UNANSWERED
+  const board = boardAgenda(s)
+  for (const c of board?.cases ?? []) if (!events[c.id]) events[c.id] = UNANSWERED
   const draft: Partial<MonthPlan> = { ...plan, events, ...(brief.draft && !plan?.relic ? { relic: UNANSWERED } : {}), ...(brief.stand && !plan?.stand ? { stand: { how: UNANSWERED as GameId } } : {}) }
   const hireCost = (plan?.hires ?? []).reduce((a, h) => { const c = resolveCandidate(h.id); return a + (c ? Math.round(offerSalary(c.salary, h.offer) * 1.12) : 0) }, 0) + seatMore(s, plan?.hires?.length ?? 0)
   const next = previewMonth(s, draft)
-  return { v, brief, m, odds: oddsNow(s, plan ?? {}), bonus: bonusOf(s.activeSynergies), fixed: f, draft, next, points: next.points, stay: stayOf(s, next, f.total), views: ruleViews(v, m), bott: bottlenecks(v, m, f.total), hireCost }
+  return { v, brief, board, boardMissing: boardPending(s, plan), m, odds: oddsNow(s, plan ?? {}), bonus: bonusOf(s.activeSynergies), fixed: f, draft, next, points: next.points, stay: stayOf(s, next, f.total), views: ruleViews(v, m), bott: bottlenecks(v, m, f.total), hireCost }
 }
 
 /** 얼마나 버티는가. 활주로 불빛, 위쪽 판, 결산의 말이 모두 이 한 값을 쓴다. */
@@ -101,6 +104,7 @@ export const dodged = (e: { def: { flash?: string } }, plan: MonthPlan | null) =
 const mustAnswer = (e: EventInstance, plan: MonthPlan | null, fast: boolean) => !e.noop && !dodged(e, plan) && (!fast || !!e.def.wave || !!e.def.flash || !!e.def.twist || !!e.def.rope)
 export const pending = (d: Derived, plan: MonthPlan | null, fast: boolean): string[] => [
   ...(d.brief.stand && !plan?.stand ? ['stand'] : []),
+  ...(d.boardMissing ? ['board'] : []),
   ...d.brief.events.filter(e => mustAnswer(e, plan, fast) && !plan?.events?.[e.id]).map(e => `ev-${e.id}`),
   ...(d.brief.duel && plan?.play === undefined ? ['duel'] : []),
   ...(d.brief.draft && !plan?.relic ? ['relic'] : []),

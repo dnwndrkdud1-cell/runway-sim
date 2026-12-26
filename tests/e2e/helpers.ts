@@ -54,6 +54,15 @@ export async function answer(page: Page, how = 0) {
   for (let i = 0, n = await tabs.count(); i < n; i++) {
     const t = tabs.nth(i)
     const id = (await t.getAttribute('id')) ?? ''
+    if (id === 'tab-board' && await t.locator('.bdg:not(.ok)').count()) {
+      await t.click()
+      const confirm = btn(page, '이 구성으로 선임과 미션 확인')
+      if (await confirm.count()) await confirm.click()
+      for (const group of await page.locator('#board [role=radiogroup]').all()) {
+        if (!(await group.locator('[aria-checked=true]').count())) await group.getByRole('radio').first().click()
+      }
+      continue
+    }
     if (!/^tab-(ev-|of-|offers|hr|move|duel|stand|relic)/.test(id) || (await t.locator('.ok').count())) continue
     await t.click()
     if (id === 'tab-offers') { await btn(page, '여력만큼 맡기').click(); continue }
