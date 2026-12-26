@@ -1,0 +1,293 @@
+{
+ "version": "2.2.0",
+ "htmlSha256": "9d4c923186dfb5b1b964a54fcaa6f8f30bee109a4d5deea7da26c7702e312dd7",
+ "viewport": {
+  "wide": [
+   1440,
+   900
+  ],
+  "touch": [
+   375,
+   812
+  ]
+ },
+ "passed": 46,
+ "tests": [
+  {
+   "file": "comparables.spec.ts",
+   "title": "60개월 실제 진행 후 성장 경로와 공식 자료를 열고 부검에서 같은 비교를 읽는다",
+   "project": "wide",
+   "ms": 94824
+  },
+  {
+   "file": "comparables.spec.ts",
+   "title": "60개월 실제 진행 후 성장 경로와 공식 자료를 열고 부검에서 같은 비교를 읽는다",
+   "project": "touch",
+   "ms": 94570
+  },
+  {
+   "file": "comparables.spec.ts",
+   "title": "피해 기록이 있는 판은 60개월 생존해도 일반 유형만 나온다",
+   "project": "wide",
+   "ms": 92891
+  },
+  {
+   "file": "comparables.spec.ts",
+   "title": "피해 기록이 있는 판은 60개월 생존해도 일반 유형만 나온다",
+   "project": "touch",
+   "ms": 92231
+  },
+  {
+   "file": "comparables.spec.ts",
+   "title": "공공 분야 저장 파일을 오프라인으로 열어 가상 별칭과 공시를 구분한다",
+   "project": "wide",
+   "ms": 7779
+  },
+  {
+   "file": "comparables.spec.ts",
+   "title": "공공 분야 저장 파일을 오프라인으로 열어 가상 별칭과 공시를 구분한다",
+   "project": "touch",
+   "ms": 8198
+  },
+  {
+   "file": "comparison-integration.spec.ts",
+   "title": "신규 12개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+   "project": "wide",
+   "ms": 21988
+  },
+  {
+   "file": "comparison-integration.spec.ts",
+   "title": "신규 12개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+   "project": "touch",
+   "ms": 20781
+  },
+  {
+   "file": "comparison-integration.spec.ts",
+   "title": "신규 60개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+   "project": "wide",
+   "ms": 66210
+  },
+  {
+   "file": "comparison-integration.spec.ts",
+   "title": "신규 60개월 · 성장 비교와 공식 출처 · 창업, 개인 순위, 저장 복원, 부검",
+   "project": "touch",
+   "ms": 67267
+  },
+  {
+   "file": "comparison-integration.spec.ts",
+   "title": "신규 12개월 · 기만 피해 일반 유형 · 창업, 개인 순위, 저장 복원, 부검",
+   "project": "wide",
+   "ms": 19638
+  },
+  {
+   "file": "comparison-integration.spec.ts",
+   "title": "신규 12개월 · 기만 피해 일반 유형 · 창업, 개인 순위, 저장 복원, 부검",
+   "project": "touch",
+   "ms": 19651
+  },
+  {
+   "file": "gameplay.spec.ts",
+   "title": "역할별 비교에서 면접하고 돌아오면 보던 사람에게 초점이 간다",
+   "project": "wide",
+   "ms": 1369
+  },
+  {
+   "file": "gameplay.spec.ts",
+   "title": "역할별 비교에서 면접하고 돌아오면 보던 사람에게 초점이 간다",
+   "project": "touch",
+   "ms": 1548
+  },
+  {
+   "file": "gameplay.spec.ts",
+   "title": "마지막 팀원을 빼기 전 취소하거나 다시 고르고, 혼자 시작할 수도 있다",
+   "project": "wide",
+   "ms": 2379
+  },
+  {
+   "file": "gameplay.spec.ts",
+   "title": "마지막 팀원을 빼기 전 취소하거나 다시 고르고, 혼자 시작할 수도 있다",
+   "project": "touch",
+   "ms": 2775
+  },
+  {
+   "file": "gameplay.spec.ts",
+   "title": "팀과 예산을 고친 뒤 새로고침해도 처우·역할·회사 방침이 실제 창업에 쓰인다",
+   "project": "wide",
+   "ms": 2827
+  },
+  {
+   "file": "gameplay.spec.ts",
+   "title": "팀과 예산을 고친 뒤 새로고침해도 처우·역할·회사 방침이 실제 창업에 쓰인다",
+   "project": "touch",
+   "ms": 3373
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "일반 판 · 이사 선임 → 기만 위험 경고와 손실 예방 → 다음 시즌 → 결말",
+   "project": "wide",
+   "ms": 61124
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "일반 판 · 이사 선임 → 기만 위험 경고와 손실 예방 → 다음 시즌 → 결말",
+   "project": "touch",
+   "ms": 65840
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "일반 판 · 이사 선임 → 검증된 귀인과 협업",
+   "project": "wide",
+   "ms": 4553
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "일반 판 · 이사 선임 → 검증된 귀인과 협업",
+   "project": "touch",
+   "ms": 4107
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "도전과 오늘의 한 판 규칙 분리 · R4-DAWN-1001-N1",
+   "project": "wide",
+   "ms": 1486
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "도전과 오늘의 한 판 규칙 분리 · R4-DAWN-1001-N1",
+   "project": "touch",
+   "ms": 1780
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "도전과 오늘의 한 판 규칙 분리 · R5-DAWN-1001-N1Y",
+   "project": "wide",
+   "ms": 1702
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "도전과 오늘의 한 판 규칙 분리 · R5-DAWN-1001-N1Y",
+   "project": "touch",
+   "ms": 1607
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "도전과 오늘의 한 판 규칙 분리 · daily",
+   "project": "wide",
+   "ms": 1294
+  },
+  {
+   "file": "governance.spec.ts",
+   "title": "도전과 오늘의 한 판 규칙 분리 · daily",
+   "project": "touch",
+   "ms": 1480
+  },
+  {
+   "file": "insolvency-comparison.spec.ts",
+   "title": "신규 일반 판에서 지급불능을 겪으면 결말과 부검에 기업명·별칭·공시가 없다",
+   "project": "wide",
+   "ms": 7885
+  },
+  {
+   "file": "insolvency-comparison.spec.ts",
+   "title": "신규 일반 판에서 지급불능을 겪으면 결말과 부검에 기업명·별칭·공시가 없다",
+   "project": "touch",
+   "ms": 7944
+  },
+  {
+   "file": "offline.spec.ts",
+   "title": "첫 로드 뒤 네트워크를 끊어도 새 판·저장·장부·공유가 된다",
+   "project": "wide",
+   "ms": 5813
+  },
+  {
+   "file": "offline.spec.ts",
+   "title": "첫 로드 뒤 네트워크를 끊어도 새 판·저장·장부·공유가 된다",
+   "project": "touch",
+   "ms": 6381
+  },
+  {
+   "file": "offline.spec.ts",
+   "title": "파일을 두 번 눌러 연 것처럼 file://로 열어도 되고, 밖으로 나가는 요청이 없다",
+   "project": "wide",
+   "ms": 1986
+  },
+  {
+   "file": "offline.spec.ts",
+   "title": "파일을 두 번 눌러 연 것처럼 file://로 열어도 되고, 밖으로 나가는 요청이 없다",
+   "project": "touch",
+   "ms": 2217
+  },
+  {
+   "file": "offline.spec.ts",
+   "title": "첫 화면과 결재 반응 속도를 잰다",
+   "project": "wide",
+   "ms": 3694
+  },
+  {
+   "file": "offline.spec.ts",
+   "title": "첫 화면과 결재 반응 속도를 잰다",
+   "project": "touch",
+   "ms": 4027
+  },
+  {
+   "file": "ranking.spec.ts",
+   "title": "실제 결산 → 랭킹 → 새로고침과 재열기 → 랭킹만 지우기 → 끝난 파일 가져오기",
+   "project": "wide",
+   "ms": 10425
+  },
+  {
+   "file": "ranking.spec.ts",
+   "title": "실제 결산 → 랭킹 → 새로고침과 재열기 → 랭킹만 지우기 → 끝난 파일 가져오기",
+   "project": "touch",
+   "ms": 10656
+  },
+  {
+   "file": "ranking.spec.ts",
+   "title": "오늘의 한 판은 별도 순위로 남고 랭킹을 지워도 달력이 남는다",
+   "project": "wide",
+   "ms": 12107
+  },
+  {
+   "file": "ranking.spec.ts",
+   "title": "오늘의 한 판은 별도 순위로 남고 랭킹을 지워도 달력이 남는다",
+   "project": "touch",
+   "ms": 12700
+  },
+  {
+   "file": "ranking.spec.ts",
+   "title": "오프라인 파일에서 59개월 저장을 이어 결산하고 꽉 찬 순위표를 본다",
+   "project": "wide",
+   "ms": 3620
+  },
+  {
+   "file": "ranking.spec.ts",
+   "title": "오프라인 파일에서 59개월 저장을 이어 결산하고 꽉 찬 순위표를 본다",
+   "project": "touch",
+   "ms": 5111
+  },
+  {
+   "file": "ranking.spec.ts",
+   "title": "브라우저 저장소를 쓸 수 없으면 임시 기록임을 알린다",
+   "project": "wide",
+   "ms": 665
+  },
+  {
+   "file": "ranking.spec.ts",
+   "title": "브라우저 저장소를 쓸 수 없으면 임시 기록임을 알린다",
+   "project": "touch",
+   "ms": 758
+  },
+  {
+   "file": "release.spec.ts",
+   "title": "한 브라우저의 12개월 네 난이도와 되감기 저장, 다른 브라우저의 빈 순위",
+   "project": "wide",
+   "ms": 47799
+  },
+  {
+   "file": "release.spec.ts",
+   "title": "한 브라우저의 12개월 네 난이도와 되감기 저장, 다른 브라우저의 빈 순위",
+   "project": "touch",
+   "ms": 47767
+  }
+ ]
+}

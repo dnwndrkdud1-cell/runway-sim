@@ -167,9 +167,13 @@ export function forecast(s: GameState, n = 6): Forecast {
     safe += due(t - 1)
     for (const c of s.contracts) {
       if (c.stage !== 'signed' && c.stage !== 'review') continue
-      const rest = c.amount - c.received
       const expect = Math.max(c.due, s.turn + 1) + c.payLag
-      if (expect === t) base += rest
+      if (expect === t) {
+        // 입금 일정에 따로 잡힌 이 계약의 선금·중도금만 뺀다. 협상 비율은 입금이 아니다.
+        const pending = s.schedule.reduce((sum, x) =>
+          x.kind === 'advance' && x.contractId === c.id && x.month > s.turn ? sum + x.amount : sum, 0)
+        base += c.amount - c.received - pending
+      }
       const months = Math.max(1, c.due - s.turn)
       const directLeft = Math.max(0, Math.round(c.amount * c.directRate) - c.directPaid)
       if (i <= months) { const d = Math.round(directLeft / months); base -= d; safe -= d }
