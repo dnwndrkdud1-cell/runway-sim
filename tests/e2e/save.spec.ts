@@ -19,7 +19,7 @@ test('내보내기 → 모두 지우기 → 불러오기 → 이어하기, 잘�
   await d.saveAs(file)
   expect(JSON.parse(readFileSync(file, 'utf8')).run).toEqual(JSON.parse(raw!).run)
   // 브라우저가 계산한 판과 Node가 다시 계산한 판이 끝자리까지 같다
-  const node = JSON.parse(execFileSync('npx', ['tsx', 'scripts/check-save.ts', file], { encoding: 'utf8' }))
+  const node = JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', 'scripts/check-save.ts', file], { encoding: 'utf8' }))
   expect(node).toMatchObject({ ok: true, same: true, digest: JSON.parse(raw!).digest, turn: 12, ledgerProblems: [] })
 
   const input = page.locator('input[type=file]')

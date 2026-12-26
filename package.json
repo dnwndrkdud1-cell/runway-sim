@@ -1,13 +1,13 @@
 {
   "name": "runway-sim",
-  "version": "2.0.1",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "description": "RUNWAY(가칭): 창업자 생존일지 — 가상 창업 시뮬레이션",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "vite build && node scripts/postbuild.mjs && node scripts/site.mjs https://runway-owner.github.io/runway-sim/ dist/pages",
+    "build": "vite build && node scripts/postbuild.mjs && node scripts/site.mjs https://dnwndrkdud1-cell.github.io/runway-sim/ dist/pages",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "candidates": "tsx scripts/generate-candidates.ts",

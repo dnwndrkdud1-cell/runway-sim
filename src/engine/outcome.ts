@@ -135,3 +135,7 @@ export function reviewYear(s: GameState): MilestoneReview {
     ],
   }
 }
+
+/** 신규 판에서는 초기 투자금만 있던 결말을 전액 자력 창업과 구분한다. */
+export const initialInvestmentOnly = (s: GameState) =>
+  !!s.governance && s.outcome?.ending === 'bootstrap' && s.cap.some(h => h.id === 'inv0')

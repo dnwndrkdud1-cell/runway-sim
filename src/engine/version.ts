@@ -1,4 +1,4 @@
-export const ENGINE_VERSION = '2.0.1'
+export const ENGINE_VERSION = '2.2.0'
 export const SCHEMA_VERSION = 2
 export const SCENARIO_VERSION = 'season1-v2.0'
 /** 새로 시작한 일반 판 전용. 오늘의 한 판과 기존 도전 코드는 2.0을 유지한다. */

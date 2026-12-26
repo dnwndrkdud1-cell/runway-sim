@@ -4,7 +4,7 @@ import { modeOf, topTen, type Mode } from '../../state/ranking'
 import { Blank, Btn, Seg, Sheet } from '../components/common'
 import { Pix } from '../pixel/Scenes'
 import { useApp, type Game } from '../store'
-import { COPY, num } from '../text'
+import { COPY, INITIAL_ONLY_TITLE, num } from '../text'
 import './ranking.css'
 
 const modes: { id: Mode; name: string }[] = [{ id: 'long', name: '60개월' }, { id: 'short', name: '12개월' }, { id: 'daily', name: '오늘의 한 판' }]
@@ -41,7 +41,7 @@ export function RankingSheet({ game, onClose }: { game?: Game; onClose: () => vo
               {list.map((r, i) => (
                 <li key={r.id} aria-current={r.id === game?.id ? 'true' : undefined}>
                   <span className="place">{i === 0 && <Pix a="trophy" s={1.5} />}{i + 1}위</span>
-                  <span><b>{COPY.ending[r.ending].title}</b>{r.id === game?.id && <> <span className="tag good">이 판</span></>}
+                  <span><b>{r.initialOnly ? INITIAL_ONLY_TITLE : COPY.ending[r.ending].title}</b>{r.id === game?.id && <> <span className="tag good">이 판</span></>}
                     <span className="sub">{r.month}개월 · {difficultyOf(r.difficulty).name} · {sectorOf(r.sector).short}</span>
                   </span>
                   <span className="price num">{num(r.score)}점</span>

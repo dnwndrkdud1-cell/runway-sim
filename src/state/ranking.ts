@@ -1,6 +1,7 @@
 import copy from '../../data/copy.ko.json' with { type: 'json' }
 import { DIFFICULTIES, SECTORS } from '../engine/data'
 import type { DifficultyId, EndingId, GameConfig, GameState, SectorId } from '../engine/types'
+import { initialInvestmentOnly } from '../engine/outcome'
 import type { Kv } from './storage'
 
 const KEY = 'runway.ranking.v1'
@@ -18,18 +19,19 @@ export interface Result {
   score: number
   month: number
   ending: EndingId
+  initialOnly?: true
 }
 
 const version = (x: unknown) => typeof x === 'string' && /^[a-zA-Z0-9._-]{1,40}$/.test(x)
 /** 저장소에서 읽은 값은 범위와 목록을 확인하고 필요한 항목만 남긴다. */
 function parse(x: unknown): Result | null {
   if (!x || typeof x !== 'object') return null
-  const { id, engine, scenario, mode, difficulty, sector, score, month, ending } = x as Result
+  const { id, engine, scenario, mode, difficulty, sector, score, month, ending, initialOnly } = x as Result
   if (typeof id !== 'string' || !/^[A-Za-z0-9@:+_-]{1,40}$/.test(id) || !version(engine) || !version(scenario)) return null
   if (!['long', 'short', 'daily'].includes(mode) || !DIFFICULTIES.some(d => d.id === difficulty) || !SECTORS.some(s => s.id === sector)) return null
   if (!Number.isInteger(score) || score < 0 || score > 1000 || !Number.isInteger(month) || month < 1 || month > (mode === 'long' ? 60 : 12)) return null
   if (typeof ending !== 'string' || !Object.hasOwn(copy.ending, ending)) return null
-  return { id, engine, scenario, mode, difficulty, sector, score, month, ending }
+  return { id, engine, scenario, mode, difficulty, sector, score, month, ending, ...(ending === 'bootstrap' && initialOnly === true ? { initialOnly: true } : {}) }
 }
 
 /** 동점이면 오래 버틴 판, 그마저 같으면 먼저 기록한 판이 앞선다. 정렬은 안정 정렬이다. */
@@ -67,7 +69,7 @@ export class Ranking {
   record(id: string, s: GameState) {
     const o = s.outcome
     if (s.phase !== 'ended' || !o || s.turn !== o.month || s.config.tutorial) return
-    const row = parse({ id, engine: s.engineVersion, scenario: s.scenarioVersion, mode: modeOf(s.config), difficulty: s.config.difficulty, sector: s.sector, score: o.score, month: o.month, ending: o.ending })
+    const row = parse({ id, engine: s.engineVersion, scenario: s.scenarioVersion, mode: modeOf(s.config), difficulty: s.config.difficulty, sector: s.sector, score: o.score, month: o.month, ending: o.ending, initialOnly: initialInvestmentOnly(s) })
     if (!row) return
     try {
       const rows = this.read()

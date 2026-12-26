@@ -92,5 +92,5 @@ for family, weight, path, chars in FACES:
     miss = {ord(c) for c in chars} - got
     if miss:
         missing[f'{family} {weight}'] = ''.join(chr(c) for c in sorted(miss))
-open(os.path.join(ROOT, 'src/ui/fonts.css'), 'w', encoding='utf-8').write('\n'.join(css) + '\n')
+open(os.path.join(ROOT, 'src/ui/fonts.css'), 'w', encoding='utf-8', newline='\n').write('\n'.join(css) + '\n')
 print(f'합계 {total / 1024:.0f}KB, 글꼴에 없는 글자: {json.dumps(missing, ensure_ascii=False)}')

@@ -4,6 +4,7 @@ import { josa, particle, type Josa } from '../engine/candidates'
 export { josa, particle }
 import type { Contrast } from '../engine/autopsy'
 import { payableOf, receivableOf, available } from '../engine/economy'
+import { initialInvestmentOnly } from '../engine/outcome'
 import { STORM } from '../engine/relic'
 import { earned, rivalOf } from '../engine/rival'
 import { isOld, isStormy } from '../engine/version'
@@ -109,6 +110,7 @@ export function whyText(c: Contrast): string {
   const list = c.gaps.filter(x => !(c.loan && x.key === 'loan')).slice(0, 2).map(x => tpl(g[x.key + (x.amount > 0 ? '+' : '-')], { v: Math.abs(x.amount) }))
   return [...flip, ...(list.length ? list : flip.length ? [] : [g.none])].join(' ')
 }
+export const INITIAL_ONLY_TITLE = '첫 투자로 버틴 5년'
 /** 결말의 말. 같은 결말이라도 장부의 숫자와 어긋나지 않는 문장을 고른다. */
 export function endingText(s: GameState): { title: string; line: string; lesson: string } {
   const o = s.outcome!, e = (copy.ending as Record<string, Record<string, string>>)[o.ending]
@@ -120,9 +122,9 @@ export function endingText(s: GameState): { title: string; line: string; lesson:
   // 오래 버텼어도 사람이 떠났다면 그 이야기를 빼놓지 않는다
   const gone = s.alumni.filter(a => a.reason !== 'plan').length, left = gone >= 2 && o.ending !== 'insolvent' ? ' ' + tpl(s.staff.length ? copy.endingLeft.some : copy.endingLeft.all, { n: gone, m: s.staff.length }) : ''
   // 신규 판에 시작 투자자가 있으면 이후의 추가 투자와 구분한다. 결말 판정과 점수는 그대로다.
-  if (s.governance && o.ending === 'bootstrap' && s.cap.some(h => h.id === 'inv0')) {
+  if (initialInvestmentOnly(s)) {
     const lesson = kind === 'Thin' ? tpl(e.lessonThin, p) : '운영으로 들어온 돈이 나간 돈 이상이었습니다.'
-    return { title: '첫 투자로 버틴 5년', line: `${o.month}개월. 시작할 때 받은 투자 이후 추가 투자 없이 버텼습니다.`, lesson: lesson + left }
+    return { title: INITIAL_ONLY_TITLE, line: `${o.month}개월. 시작할 때 받은 투자 이후 추가 투자 없이 버텼습니다.`, lesson: lesson + left }
   }
   return { title: e.title, line: tpl(e['line' + kind] ?? e.line, p), lesson: tpl(e['lesson' + kind] ?? e.lesson, p) + left }
 }
