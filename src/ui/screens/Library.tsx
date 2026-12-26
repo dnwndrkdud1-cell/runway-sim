@@ -131,7 +131,7 @@ export function Records() {
       )}
       {ask && (
         <Sheet title={ask.kind === 'wipe' ? '기록을 모두 지울까요' : `${ask.name} 기록을 지울까요`} onClose={() => setAsk(null)}>
-          <p>{ask.kind === 'wipe' ? '저장한 판, 도감, 설정이 모두 사라집니다. 되돌릴 수 없습니다. 남기고 싶은 판은 먼저 파일로 내보내 주세요.' : '이 판만 사라집니다. 되돌릴 수 없습니다.'}</p>
+          <p>{ask.kind === 'wipe' ? '저장한 판, 랭킹, 오늘의 한 판 기록, 도감, 설정이 모두 사라집니다. 되돌릴 수 없습니다. 남기고 싶은 판은 먼저 파일로 내보내 주세요.' : '이 판만 사라집니다. 되돌릴 수 없습니다.'}</p>
           <div className="row" style={{ marginTop: 14 }}><Btn wide onClick={() => setAsk(null)}>그대로 두기</Btn><Btn wide warn onClick={() => {
             if (ask.kind === 'wipe') { vault.wipe(); set(a => ({ ...a, game: null, plan: null, codex: NO_CODEX, prefs: NO_PREFS, draft: newDraft() })) } else { vault.remove(ask.id); if (app.game?.id === ask.id) set(a => ({ ...a, game: null, plan: null })) }
             setList(vault.list())

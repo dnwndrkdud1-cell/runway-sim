@@ -10,6 +10,7 @@ import { sfx } from '../sfx'
 import { newDraft, useApp } from '../store'
 import { COPY, endingText, metLine, num, whyText, won, wonShort } from '../text'
 import { useAutopsy } from '../useAutopsy'
+import { RankingSheet } from './Ranking'
 import { MyRelics, RivalTally } from './tabs/Storm'
 
 export const endingOf = endingText
@@ -24,6 +25,7 @@ export function End() {
   const { app, set, go, vault } = useApp()
   const g = app.game!, s = g.state, o = s.outcome!
   const e = endingOf(s), dead = o.ending === 'insolvent', gone = s.alumni.filter(a => a.reason !== 'plan').length, waves = wavesMet(s), luck = chancesMet(s), met = metPeople(s), moves = s.log.filter(l => l.kind === 'moved'), wished = moves.filter(l => Number(l.p.want)).length
+  const [ranking, setRanking] = useState(false)
   const [n, setN] = useState(app.prefs.motion ? 0 : o.month)
   useEffect(() => { if (dead || o.ending === 'windDown') sfx.over(); else sfx.fanfare() }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (n >= o.month) return; const t = setTimeout(() => setN(v => Math.min(o.month, v + Math.max(1, Math.ceil(o.month / 24)))), 45); return () => clearTimeout(t) }, [n, o.month])
@@ -35,6 +37,7 @@ export function End() {
   const still = !app.prefs.motion, line = e.line.replace(/^\d+개월\. /, '')
   return (
     <main className="ending">
+      {ranking && <RankingSheet game={g} onClose={() => setRanking(false)} />}
       <div className="view"><EndScene s={s} still={still} /><p className="sign" aria-hidden="true">{s.companyName}</p></div>
       <div className="result">
         <h1 tabIndex={-1}><span className="sr">{o.month}개월, {e.title}</span><span aria-hidden="true"><span className="months num"><span className="n">{n}</span>개월</span><span className={cx('fate', dead && 'bad')}>{e.title}</span></span></h1>
@@ -42,6 +45,8 @@ export function End() {
         {day && mark && <section className="sheet"><div className="row between wrap" style={{ gap: 8 }}><h2>오늘의 한 판, {dayName(day)}</h2>{run > 0 && <span className="tag good">{run}일째</span>}</div><div style={{ margin: '10px 0' }}><Grid12 m={mark} /></div><Btn wide main onClick={copyDay}><Pix a="mail" />결과 복사해서 자랑하기</Btn></section>}
         <section className="sheet">
           <div className="row between"><h2>마지막 장부</h2><p className="price num"><Pix a="trophy" />{num(o.score)}<span className="tiny">/ 1,000점</span></p></div>
+          <button className="link" type="button" onClick={() => setRanking(true)}>내 랭킹 보기</button>
+          {vault.ranking.failedId === g.id && <p role="alert">저장 공간을 확인해 주세요. 이번 점수를 랭킹에 남기지 못했습니다.</p>}
           <dl className="kv num" style={{ marginTop: 8 }}>
             {o.ending === 'acquired' && <><dt>매각 대금</dt><dd>{won(o.exitPrice)}</dd><dt>그중 내 몫(지분 {(o.founderBp / 100).toFixed(1)}%)</dt><dd>{won(Math.round((o.exitPrice * o.founderBp) / 10000))}</dd></>}
             <dt>{o.ending === 'windDown' ? '모두 갚고 남은 현금' : '마지막 현금'}</dt><dd>{won(o.finalCash)}</dd>
