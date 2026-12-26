@@ -62,10 +62,17 @@ export function boardAgenda(s: GameState) {
   const field = fieldBrief(s), ally = allyBrief(s)
   return { season, elect, field, ally, cases: [field, ally].filter((x): x is BoardCase => !!x) }
 }
+/** 이번 달 계약을 끝낼 사람은 다음 임기를 맡을 수 없다. */
+export const eligibleStaff = (s: GameState, plan: Partial<MonthPlan> | null) =>
+  plan?.letGo?.length ? s.staff.filter(p => !plan.letGo!.includes(p.id)) : s.staff
+
 export function boardPending(s: GameState, plan: Partial<MonthPlan> | null) {
   const a = boardAgenda(s)
-  return !!a && ((a.elect && !s.staff.some(p => p.id === readAppointment(plan?.appointment)?.id)) ||
-    a.cases.some(c => !c.choices.some(x => x.id === plan?.events?.[c.id])))
+  if (!a) return false
+  const eligible = eligibleStaff(s, plan), id = readAppointment(plan?.appointment)?.id
+  if (a.elect && eligible.length && !eligible.some(p => p.id === id)) return true
+  if (a.field && plan?.events?.[a.field.id] === 'advise' && !eligible.some(p => p.id === s.governance?.seat?.id)) return true
+  return a.cases.some(c => !c.choices.some(x => x.id === plan?.events?.[c.id]))
 }
 
 /** 분기마다 한 번. 같은 사람의 근속 효과는 여섯 달에서 멈춘다. */
@@ -81,7 +88,7 @@ function vacate(s: GameState, why: string) {
   g.seat = null
   g.service = 0
   g.trust = 65
-  log(s, s.turn, 'board', 'warn', { text: why + '으로 사내이사 자리가 비었습니다. 미확정 옵션은 소멸합니다.' })
+  log(s, s.turn, 'board', 'warn', { text: why + ' 후 사내이사 자리가 비었습니다. 미확정 옵션은 소멸합니다.' })
 }
 
 export function runBoard(s: GameState, prev: GameState, plan: MonthPlan, book: Book, holds: Holds) {

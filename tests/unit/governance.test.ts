@@ -94,6 +94,25 @@ describe('핵심 멤버와 대표의 결정', () => {
     expect(boardPending(y, { appointment: seat })).toBe(false)
     expect(tick(y, { month: 13, appointment: seat }).governance).toMatchObject({ seat, season: 2, service: 1 })
   })
+  it('선임과 계약 종료를 동시에 고르면 남는 사람 중에서 다시 선택한다', () => {
+    const { s } = begin()
+    const y = months(s, 12), id = directorOf(y)!.id
+    const plan = { appointment: y.governance!.seat!, letGo: [id] }
+    expect(boardPending(y, plan)).toBe(true)
+    expect(boardPending(y, { ...plan, letGo: y.staff.map(p => p.id) })).toBe(false)
+    const field = boardAgenda(s)!.field!
+    expect(boardPending(s, { letGo: [id], events: { [field.id]: 'advise' } })).toBe(true)
+  })
+  it('연간 조언은 한 번만 쓰며 옵션을 올려도 늘어난 차이만 희석된다', () => {
+    const { s } = begin()
+    const x = answer(s, 'advise', 'field')
+    expect(boardAgenda(months(x, 3))!.field!.choices.some(c => c.id === 'advise')).toBe(false)
+    const y = months(x, 12), id = directorOf(y)!.id
+    const z = tick(y, { month: 13, appointment: { id, bp: 100, mission: 'reuse' } })
+    expect(z.governance!.granted[id]).toBe(100)
+    expect(y.cap[0].bp - z.cap[0].bp).toBe(50)
+    expect(boardAgenda(z)!.field!.choices.some(c => c.id === 'advise')).toBe(true)
+  })
   it('계약 종료로 미확정 옵션과 직책이 사라진다', () => {
     const { s } = begin()
     const x = tick(months(s, 5), { month: 6, letGo: [s.staff[1].id] })
