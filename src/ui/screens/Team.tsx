@@ -7,6 +7,7 @@ import { CoverageWhy, RoleBoard } from '../components/RoleBoard'
 import { Face, OfficeScene, Pix, Typed } from '../pixel/Scenes'
 import { lookOf } from '../pixel/people'
 import { configOf, levelOf, previewState, setDraft, suggested, useApp, type Draft } from '../store'
+import { useDraftSave } from './useDraftSave'
 import { josa, num } from '../text'
 
 export function useTeam(d: Draft) {
@@ -23,7 +24,10 @@ export function useTeam(d: Draft) {
 export function Team() {
   const { app, set, go, goBack } = useApp()
   const d = app.draft, c = configOf(d)
+  useDraftSave(d)
   const t = useTeam(d)
+  const [last, setLast] = useState(false)
+  const remove = (id: string) => setDraft(set, x => ({ picks: x.picks.filter(q => q.id !== id), touched: false }))
   const [why, setWhy] = useState<Role | null>(null)
   const alloc = d.touched ? { ...suggested(d), ...d.alloc } : suggested(d)
   const people = [{ id: 'founder', alias: '대표', job: '나' }, ...d.picks.map(p => { const k = resolveCandidate(p.id)!; return { id: p.id, alias: k.alias, job: k.archetypeName } })]
@@ -43,7 +47,7 @@ export function Team() {
       view={<OfficeScene s={t.s} plan={null} months={t.rw.months} still={still} label={`새 사무실. 대표와 팀원 ${n}명이 책상에 앉아 있다.`} />}
       talk={<Talk name="대표(나)" face={<Face look={lookOf('founder')} head s={2.4} expr={ready ? 'happy' : weak ? 'focus' : 'ok'} live={!still} />}><p><Typed text={line} still={still} /></p></Talk>}
       tabs={<IndexTabs label="팀 서류" panel="sheet" at={leaf} onPick={v => setLeaf(v as typeof leaf)} list={[{ id: 'sum', name: '한눈에', icon: 'star' }, { id: 'role', name: '역할', icon: 'check' }, { id: 'mix', name: '조합', icon: 'puzzle' }, { id: 'pay', name: '처우', icon: 'coin' }]} />}
-      dock={<Dock note={<>매달 {num(t.f.total)}만원<br />{t.rw.months === null ? '지출 없음' : `${t.rw.months.toFixed(1)}개월 버팀`}</>}><Btn main onClick={() => go('budget')}>예산 짜기</Btn></Dock>}>
+      dock={<Dock note={<>매달 {num(t.f.total)}만원<br />{t.rw.months === null ? '지출 없음' : `${t.rw.months.toFixed(1)}개월 버팀`}</>}><Btn main onClick={() => go('budget')}>{n ? '예산 짜기' : '혼자 예산 짜기'}</Btn></Dock>}>
       {leaf === 'sum' && (
         <>
           <section className="sec">
@@ -85,7 +89,13 @@ export function Team() {
           {t.bott.length > 0 && <section className="sec"><h2 className="hd2">병목</h2><Bottlenecks list={t.bott} /></section>}
         </>
       )}
-      {leaf === 'pay' && (
+      {leaf === 'pay' && !n && (
+        <section className="sec stack">
+          <h2>대표만 남았습니다</h2>
+          <Btn wide onClick={goBack}>이력서에서 팀원 고르기</Btn>
+        </section>
+      )}
+      {leaf === 'pay' && n > 0 && (
         <section className="sec">
           <h2>처우 제안</h2>
           <p className="sub">급여를 깎아도 능력은 그대로지만, 거절할 수 있습니다. 거절해도 원래 조건으로는 함께합니다.</p>
@@ -100,13 +110,23 @@ export function Team() {
                 <li key={p.id} style={{ borderTop: '2px dotted var(--line)', padding: '12px 0', marginTop: 10 }}>
                   <div className="row" style={{ marginBottom: 8 }}><span className="photo"><Face look={lookOf(p.id)} head expr={no.length && p.offer === 'standard' ? 'worry' : 'ok'} /></span><p><b>{k.alias}</b> <span className="sub">{k.archetypeName}</span><br /><span className="tiny">{GRADE_NAME[k.grade]}, 근거 {LEVEL_NAME[levelOf(d, p.id)]}</span></p></div>
                   <div className="seg" role="group" aria-label={`${k.alias} 처우`}>{row('standard', '희망대로')}{row('lean', '급여 −8%')}{row('equity', '−14%와 지분')}</div>
-                  <button type="button" className="link" onClick={() => setDraft(set, x => ({ picks: x.picks.filter(q => q.id !== p.id), touched: false }))}>{k.alias}님 빼기</button>
+                  <button type="button" className="link" onClick={() => n === 1 ? setLast(true) : remove(p.id)}>{k.alias}님 빼기</button>
                 </li>
               )
             })}
           </ul>
           <p className="tiny">지분을 고르면 1.5%를 나눠 줍니다. 지분은 급여를 대신하지 않습니다.</p>
         </section>
+      )}
+      {last && n === 1 && (
+        <Sheet title="마지막 팀원 빼기" onClose={() => setLast(false)}>
+          <div className="stack">
+            <p>{resolveCandidate(d.picks[0].id)!.alias}님을 빼면 대표 혼자 모든 일을 맡습니다. 어떻게 할까요?</p>
+            <Btn main wide onClick={() => setLast(false)}>그대로 두기</Btn>
+            <Btn wide onClick={() => { remove(d.picks[0].id); goBack() }}>빼고 이력서에서 다시 고르기</Btn>
+            <Btn wide onClick={() => { remove(d.picks[0].id); setLast(false); setLeaf('sum') }}>빼고 혼자 준비하기</Btn>
+          </div>
+        </Sheet>
       )}
       {why && <Sheet title={`${ROLE_NAMES[why]} 충족률`} onClose={() => setWhy(null)}><CoverageWhy m={t.m} role={why} sector={d.sector} ramp={false} /></Sheet>}
     </Shell>

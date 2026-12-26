@@ -8,6 +8,7 @@ import { sfx } from '../sfx'
 import { configOf, newId, persist, setDraft, setupPlan, useApp, type Game } from '../store'
 import { num, won } from '../text'
 import { useTeam } from './Team'
+import { useDraftSave } from './useDraftSave'
 
 export const SIDE: { id: SideKind; name: string; desc: string }[] = [
   { id: 'diagnosis', name: '현장 진단', desc: '200~620만원. 고객 근거가 가장 많이 쌓입니다.' },
@@ -25,6 +26,7 @@ export const PAY = [0, 150, 250, 350], AD = [0, 100, 300, 600]
 export function Budget() {
   const { app, set, go, goBack, vault } = useApp()
   const d = app.draft, t = useTeam(d)
+  useDraftSave(d)
   const first = COEF.cost.onboarding * d.picks.length
   const fc = useMemo(() => forecast(t.s, 6), [t.s])
   const pts = [{ m: 0, v: t.s.cash }, ...fc.points.map(p => ({ m: p.month, v: p.base - first }))]
